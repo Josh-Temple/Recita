@@ -1,1 +1,45 @@
 # Recita
+
+Recita is a lightweight oral retrieval trainer for high-frequency English formulaic expressions and short sentence frames.
+
+## MVP focus
+
+- Say expressions aloud from memory (no typing required)
+- Cue → recall → reveal → self-rate loop
+- Same-session reinsertion for hard/close items
+- Later-day review scheduling (easy: 4 days, close: 2 days, hard: 1 day)
+- Mobile-first UI with minimal friction
+
+## Tech stack
+
+- React + TypeScript + Vite
+- local-first persistence via `localStorage`
+- Repository/service layer to keep UI decoupled from persistence and content internals
+
+## Architecture
+
+- `ItemRepository`: published item retrieval/filtering
+- `ProgressRepository`: progress/events persistence and due/recent miss queries
+- `ReviewScheduler`: simple interval scheduling by self-rating
+- `SessionQueueBuilder`: session set construction and in-session reinsertion
+
+## Pages
+
+- Home
+- Recall (primary)
+- Review
+- Library
+- Detail
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+```
