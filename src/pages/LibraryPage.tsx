@@ -11,11 +11,11 @@ export function LibraryPage({ items, onOpenItem, onBack }: LibraryPageProps): JS
   const types: ItemType[] = ['frame', 'sentence', 'pair'];
 
   return (
-    <Layout title="Library" actions={<button onClick={onBack}>Home</button>}>
+    <Layout title="Library" subtitle="Reusable speaking patterns." actions={<button onClick={onBack}>Home</button>}>
       <div className="stack">
         {types.map((type) => (
-          <section className="card" key={type}>
-            <h2>{type}</h2>
+          <section className="stack page-divider" key={type}>
+            <p className="label">{type}</p>
             {items.filter((item) => item.itemType === type).map((item) => (
               <button key={item.id} onClick={() => onOpenItem(item.id)}>
                 {item.family.replace('_', ' ')} · {item.target}

@@ -1,44 +1,64 @@
 :root {
   font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   color: #111827;
-  background: #f3f4f6;
+  background: #fafafa;
 }
 
 * { box-sizing: border-box; }
 body { margin: 0; }
 button {
-  border: none;
-  border-radius: 12px;
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
   padding: 14px;
   font-size: 1rem;
-  background: #e5e7eb;
+  text-align: left;
+  background: #fff;
+  min-height: 48px;
 }
-button.primary { background: #2563eb; color: #fff; }
-button:active { transform: scale(0.99); }
+button.primary {
+  background: #111827;
+  color: #fff;
+  border-color: #111827;
+  font-weight: 700;
+}
+button:active { transform: scale(0.995); }
 
 .app-shell {
-  max-width: 480px;
+  max-width: 520px;
   margin: 0 auto;
-  padding: 16px 14px 28px;
+  padding: 16px 14px 32px;
 }
 
-.page-header h1 { margin: 0; font-size: 1.6rem; }
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.page-header h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.01em; }
 .page-header p { margin-top: 6px; color: #4b5563; }
 
 .stack { display: flex; flex-direction: column; gap: 12px; }
-.card {
-  background: #fff;
-  border-radius: 14px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.page-divider {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 12px;
 }
+
 .family-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.target { font-size: 1.2rem; font-weight: 700; margin: 0; }
+.target { font-size: 1.2rem; font-weight: 700; margin: 0; line-height: 1.35; }
 .ratings { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 .hint { margin: 0; font-weight: 600; }
 .muted { color: #6b7280; margin: 0; }
 .pair { margin: 0; color: #1d4ed8; }
-.cue p { margin: 0; }
-ul { margin: 0; padding-left: 20px; }
+.label { margin: 0; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: #374151; }
+.cue-intent { margin: 0; font-size: 1.05rem; font-weight: 700; text-transform: capitalize; }
+.recall-cue { gap: 6px; display: flex; flex-direction: column; }
+.reveal-block p { margin: 0; }
+
+@media (max-width: 420px) {
+  .family-grid,
+  .ratings { grid-template-columns: 1fr; }
+}

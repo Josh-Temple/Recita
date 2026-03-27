@@ -43,7 +43,8 @@ export default function App(): JSX.Element {
 
   const startSession = (focusedFamily?: ItemFamily, dueOnly = false): void => {
     const base = dueOnly ? dueItems : allItems;
-    const queue = queueBuilder.build(base, focusedFamily);
+    const priorityIds = dueOnly ? [] : [...dueIds, ...recentMisses.map((item) => item.id)];
+    const queue = queueBuilder.build(base, focusedFamily, priorityIds);
     setSessionQueue(queue);
     setSessionIndex(0);
     setHintLevel(0);
@@ -91,7 +92,7 @@ export default function App(): JSX.Element {
         onStartRecall={() => startSession()}
         onOpenReview={() => setRoute({ name: 'review' })}
         onOpenLibrary={() => setRoute({ name: 'library' })}
-        onContinue={() => (sessionQueue.length > 0 ? setRoute({ name: 'recall' }) : startSession())}
+        onContinue={() => (sessionQueue.length > sessionIndex ? setRoute({ name: 'recall' }) : startSession())}
         onFamilyDrill={(family) => startSession(family)}
       />
     );
@@ -116,8 +117,17 @@ export default function App(): JSX.Element {
   if (route.name === 'detail') {
     const item = itemRepo.getById(route.itemId);
     if (!item) {
-      setRoute({ name: 'home' });
-      return <></>;
+      return (
+        <HomePage
+          dueCount={dueItems.length}
+          recentMissesCount={recentMisses.length}
+          onStartRecall={() => startSession()}
+          onOpenReview={() => setRoute({ name: 'review' })}
+          onOpenLibrary={() => setRoute({ name: 'library' })}
+          onContinue={() => startSession()}
+          onFamilyDrill={(family) => startSession(family)}
+        />
+      );
     }
 
     return <DetailPage item={item} progress={progressMap[item.id]} onBack={() => setRoute({ name: 'library' })} />;
@@ -140,7 +150,7 @@ export default function App(): JSX.Element {
   return (
     <RecallPage
       item={currentItem}
-      progressLabel={`${sessionIndex + 1}/${sessionQueue.length}`}
+      progressLabel={`${sessionIndex + 1}/${sessionQueue.length}${currentCard.source === 'reinsertion' ? ' · retry' : ''}`}
       hintLevel={hintLevel}
       revealed={revealed}
       onHint={() => setHintLevel((prev) => Math.min(prev + 1, 2))}

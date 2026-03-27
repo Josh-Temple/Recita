@@ -20,14 +20,20 @@ const families: { id: ItemFamily; label: string }[] = [
 
 export function HomePage(props: HomePageProps): JSX.Element {
   return (
-    <Layout title="Recita" subtitle="Say it from memory.">
+    <Layout title="Recita" subtitle="Daily oral recall for reusable English frames.">
       <div className="stack">
-        <button className="primary" onClick={props.onStartRecall}>Start 3-minute recall</button>
-        <button onClick={props.onOpenReview}>Review due items ({props.dueCount})</button>
-        <button onClick={props.onContinue}>Continue where I left off</button>
-        <button onClick={props.onOpenLibrary}>Open library</button>
-        <section className="card">
-          <h2>Practice by family</h2>
+        <button className="primary" onClick={props.onStartRecall}>Start recall now</button>
+        <p className="muted">Fast loop: cue → say aloud → reveal → rate.</p>
+
+        <section className="stack page-divider">
+          <button onClick={props.onOpenReview}>Review due ({props.dueCount})</button>
+          <button onClick={props.onContinue}>Continue session</button>
+          <button onClick={props.onOpenLibrary}>Open library</button>
+          <p className="muted">Recent misses: {props.recentMissesCount}</p>
+        </section>
+
+        <section className="stack page-divider">
+          <p className="label">Practice by family</p>
           <div className="family-grid">
             {families.map((family) => (
               <button key={family.id} onClick={() => props.onFamilyDrill(family.id)}>
@@ -36,7 +42,6 @@ export function HomePage(props: HomePageProps): JSX.Element {
             ))}
           </div>
         </section>
-        <p className="muted">Recent misses: {props.recentMissesCount}</p>
       </div>
     </Layout>
   );
