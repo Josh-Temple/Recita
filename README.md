@@ -43,3 +43,16 @@ npm run dev
 ```bash
 npm run build
 ```
+
+## Deploy on Vercel (Vite preset)
+
+Recita is deployable as a static Vite frontend and does not require SSR, backend APIs, or custom Vercel rewrites for the current MVP.
+
+Use these Vercel settings:
+
+- Framework Preset: `Vite`
+- Install Command: `npm install`
+- Build Command: `npm run build`
+- Output Directory: `dist`
+
+No `vercel.json` is required for the current architecture.
