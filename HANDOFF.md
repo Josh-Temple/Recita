@@ -2,51 +2,53 @@
 
 ## What was completed
 
-- Ran a production-focused verification pass and confirmed `npm run build` succeeds cleanly.
-- Hardened persistence behavior in `ProgressRepository` so the app degrades safely to in-memory storage if `localStorage` is unavailable or throws (e.g., privacy/security-restricted contexts).
-- Refined session behavior while preserving lightweight architecture:
-  - Prioritizes due and recent-hard items in normal recall starts.
-  - Brings `hard` items back sooner than before.
-  - Reinserts `close` items sooner and avoids near-duplicate reinsertion.
-- Polished mobile-first flow and recall loop UX with small, focused UI updates:
-  - Stronger Recall emphasis from Home CTA and copy.
-  - Clearer cue hierarchy, clearer reveal state, and faster self-rating flow.
-  - Reduced card-heavy look in favor of minimal separators + typography + spacing.
-- Updated README for public repo presentation guidance (description/topics/website suggestion).
+- Ran a production reliability verification pass:
+  - confirmed `npm run build` completes successfully,
+  - confirmed preview serving of the production build via `npm run preview`,
+  - checked for production-fragile path/env assumptions in source with `rg`.
+- Kept architecture boundaries intact (`ItemRepository`, `ProgressRepository`, `ReviewScheduler`, `SessionQueueBuilder`) with no coupling changes across layers.
+- Refined the recall loop UX in a lightweight way:
+  - hint button now communicates progressive hint steps,
+  - hint action is disabled once all hints are shown,
+  - reveal state includes a compact transfer cue for pair items,
+  - self-rating labels are clearer and more tappable for fast mobile loops.
+- Improved family balance content depth by adding one tightly related pair item to each core family cluster:
+  - `soft_refusal_011`
+  - `clarification_011`
+  - `polite_request_011`
+  - `soft_opinion_011`
+- Lightly polished public presentation in `README.md`:
+  - added a clear live app link,
+  - set a concrete Website value in GitHub About recommendations.
 
 ## Build/test notes from this session
 
 Commands run:
 
-1. `npm install`
+1. `npm run build`
    - Succeeded.
-2. `npm run build`
-   - Succeeded.
+2. `npm run preview -- --host 127.0.0.1 --port 4173` + `curl -I http://127.0.0.1:4173`
+   - Succeeded (HTTP 200 and production HTML served).
+3. `rg "process\.env|import\.meta\.env|localhost|window\.|localStorage|/src/|\.\/\.\./" src vite.config.ts`
+   - Completed; only expected browser/localStorage usage found in `ProgressRepository`.
 
-## Key files changed
+## Files changed
 
-- `src/repositories/ProgressRepository.ts`
-- `src/services/SessionQueueBuilder.ts`
-- `src/App.tsx`
-- `src/components/Layout.tsx`
-- `src/pages/HomePage.tsx`
 - `src/pages/RecallPage.tsx`
-- `src/pages/ReviewPage.tsx`
-- `src/pages/LibraryPage.tsx`
-- `src/pages/DetailPage.tsx`
 - `src/styles.css`
+- `src/data/items.ts`
 - `README.md`
 
-## Suggested manual checks after deploy
+## Suggested manual checks after redeploy
 
-1. Run a short recall session on a phone viewport and verify the loop feels quick: cue → reveal → rate → next.
-2. Mark one item `hard` and confirm it comes back quickly in-session.
-3. Mark one item `close` and confirm reinsertion appears soon but not immediately repetitive.
-4. Refresh after ratings and confirm review/due counts persist.
-5. Test in a restrictive browser/privacy mode to confirm the app still runs even when `localStorage` is constrained.
+1. On mobile viewport, run a 3-minute recall session and verify step speed: cue → reveal → rate → next.
+2. Tap hint repeatedly and confirm progression (`frame` then `first words`) and disabled state after full hints.
+3. Practice pair items and confirm reveal helps transfer (same frame, swapped detail).
+4. Confirm new family pair additions appear in library and feel parallel across families.
+5. Rate several items, refresh, and verify progress persistence remains stable in localStorage-backed flow.
 
 ## Notes for next session
 
-- Keep scheduler logic lightweight and avoid full SRS complexity.
-- Preserve current repository/service boundaries (`ItemRepository`, `ProgressRepository`, `ReviewScheduler`, `SessionQueueBuilder`).
-- If you update GitHub About, copy values from README “GitHub About (recommended)”.
+- Keep additions focused on reusable clusters; avoid random phrase expansion.
+- Maintain lightweight scheduling and reinsertion logic (no heavy SRS).
+- If GitHub About is updated, mirror README recommendation values exactly.
