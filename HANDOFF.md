@@ -2,43 +2,51 @@
 
 ## What was completed
 
-- Verified deployment assumptions for Vercel align with current project architecture (`React + TypeScript + Vite`, static output to `dist`).
-- Confirmed app boot path remains standard Vite mount flow in `src/main.tsx` and state-based screen switching in `src/App.tsx`.
-- Confirmed MVP remains local-first (`localStorage`) and does not depend on SSR or backend APIs.
-- Added a minimal `.gitignore` to avoid committing local/build artifacts:
-  - `node_modules/`
-  - `dist/`
-  - `*.tsbuildinfo`
-  - `.DS_Store`
-- Updated `README.md` with a concise Vercel deployment section using existing settings and explicitly noting that `vercel.json` is not required.
+- Ran a production-focused verification pass and confirmed `npm run build` succeeds cleanly.
+- Hardened persistence behavior in `ProgressRepository` so the app degrades safely to in-memory storage if `localStorage` is unavailable or throws (e.g., privacy/security-restricted contexts).
+- Refined session behavior while preserving lightweight architecture:
+  - Prioritizes due and recent-hard items in normal recall starts.
+  - Brings `hard` items back sooner than before.
+  - Reinserts `close` items sooner and avoids near-duplicate reinsertion.
+- Polished mobile-first flow and recall loop UX with small, focused UI updates:
+  - Stronger Recall emphasis from Home CTA and copy.
+  - Clearer cue hierarchy, clearer reveal state, and faster self-rating flow.
+  - Reduced card-heavy look in favor of minimal separators + typography + spacing.
+- Updated README for public repo presentation guidance (description/topics/website suggestion).
 
 ## Build/test notes from this session
 
 Commands run:
 
 1. `npm install`
-   - Failed in this execution environment due to npm registry access policy (`403 Forbidden` from `registry.npmjs.org`), not due to app code.
+   - Succeeded.
 2. `npm run build`
-   - Failed for the same environment reason (dependencies not installable here), producing missing React/type module errors downstream.
+   - Succeeded.
 
-Because dependency installation is blocked in this environment, a full local production build could not be re-verified here. The project configuration and scripts remain aligned with a standard Vercel Vite deployment path.
+## Key files changed
 
-## Key files
+- `src/repositories/ProgressRepository.ts`
+- `src/services/SessionQueueBuilder.ts`
+- `src/App.tsx`
+- `src/components/Layout.tsx`
+- `src/pages/HomePage.tsx`
+- `src/pages/RecallPage.tsx`
+- `src/pages/ReviewPage.tsx`
+- `src/pages/LibraryPage.tsx`
+- `src/pages/DetailPage.tsx`
+- `src/styles.css`
+- `README.md`
 
-- `README.md`: deployment steps clarified for Vercel
-- `.gitignore`: new, minimal artifact ignores
-- `src/main.tsx`: unchanged boot entry
-- `src/App.tsx`: unchanged lightweight route/state flow
-- `src/repositories/ProgressRepository.ts`: unchanged localStorage persistence
+## Suggested manual checks after deploy
 
-## Next suggested steps
-
-1. Run `npm install` and `npm run build` in an environment with npm registry access to confirm clean build artifacts.
-2. Connect repository to Vercel and deploy with Vite preset + default commands listed in README.
-3. If future routing changes introduce URL-based navigation, then reassess whether SPA rewrite rules are needed (currently not needed).
+1. Run a short recall session on a phone viewport and verify the loop feels quick: cue → reveal → rate → next.
+2. Mark one item `hard` and confirm it comes back quickly in-session.
+3. Mark one item `close` and confirm reinsertion appears soon but not immediately repetitive.
+4. Refresh after ratings and confirm review/due counts persist.
+5. Test in a restrictive browser/privacy mode to confirm the app still runs even when `localStorage` is constrained.
 
 ## Notes for next session
 
-- Keep deployment configuration minimal unless new runtime requirements are introduced.
-- Avoid adding `vercel.json` unless a concrete need appears (e.g., custom headers/rewrites).
-- Preserve current MVP architecture (state-based navigation + localStorage persistence).
+- Keep scheduler logic lightweight and avoid full SRS complexity.
+- Preserve current repository/service boundaries (`ItemRepository`, `ProgressRepository`, `ReviewScheduler`, `SessionQueueBuilder`).
+- If you update GitHub About, copy values from README “GitHub About (recommended)”.

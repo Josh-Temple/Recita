@@ -3,21 +3,42 @@ import type { ItemProgress, ReviewEvent } from '../domain/types';
 const PROGRESS_KEY = 'recita.progress.v1';
 const EVENTS_KEY = 'recita.events.v1';
 
+let memoryProgress: Record<string, ItemProgress> = {};
+let memoryEvents: ReviewEvent[] = [];
+
+function canUseLocalStorage(): boolean {
+  try {
+    return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
+  } catch {
+    return false;
+  }
+}
+
 export class ProgressRepository {
   getAllProgress(): Record<string, ItemProgress> {
-    const raw = localStorage.getItem(PROGRESS_KEY);
-    if (!raw) return {};
+    if (!canUseLocalStorage()) return memoryProgress;
+
     try {
+      const raw = localStorage.getItem(PROGRESS_KEY);
+      if (!raw) return {};
       return JSON.parse(raw) as Record<string, ItemProgress>;
     } catch {
-      return {};
+      return memoryProgress;
     }
   }
 
   upsert(itemProgress: ItemProgress): void {
     const all = this.getAllProgress();
-    all[itemProgress.itemId] = itemProgress;
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(all));
+    const updated = { ...all, [itemProgress.itemId]: itemProgress };
+    memoryProgress = updated;
+
+    if (!canUseLocalStorage()) return;
+
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(updated));
+    } catch {
+      // Fallback to in-memory store if localStorage is unavailable.
+    }
   }
 
   getRecentMisses(limit = 8): string[] {
@@ -37,18 +58,27 @@ export class ProgressRepository {
   }
 
   getEvents(): ReviewEvent[] {
-    const raw = localStorage.getItem(EVENTS_KEY);
-    if (!raw) return [];
+    if (!canUseLocalStorage()) return memoryEvents;
+
     try {
+      const raw = localStorage.getItem(EVENTS_KEY);
+      if (!raw) return [];
       return JSON.parse(raw) as ReviewEvent[];
     } catch {
-      return [];
+      return memoryEvents;
     }
   }
 
   addEvent(event: ReviewEvent): void {
-    const events = this.getEvents();
-    events.push(event);
-    localStorage.setItem(EVENTS_KEY, JSON.stringify(events.slice(-500)));
+    const events = [...this.getEvents(), event].slice(-500);
+    memoryEvents = events;
+
+    if (!canUseLocalStorage()) return;
+
+    try {
+      localStorage.setItem(EVENTS_KEY, JSON.stringify(events));
+    } catch {
+      // Fallback to in-memory store if localStorage is unavailable.
+    }
   }
 }

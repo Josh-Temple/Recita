@@ -6,22 +6,26 @@ export interface SessionCard {
 }
 
 export class SessionQueueBuilder {
-  build(items: Item[], focusedFamily?: ItemFamily): SessionCard[] {
+  build(items: Item[], focusedFamily?: ItemFamily, priorityIds: string[] = []): SessionCard[] {
     const filtered = focusedFamily ? items.filter((item) => item.family === focusedFamily) : items;
-    const pool = this.shuffle([...filtered]);
+    const prioritizedSet = new Set(priorityIds);
 
-    if (!focusedFamily) {
-      pool.sort((a, b) => (a.family > b.family ? 1 : -1));
-    }
+    const prioritized = filtered.filter((item) => prioritizedSet.has(item.id));
+    const remaining = this.shuffle(filtered.filter((item) => !prioritizedSet.has(item.id)));
+
+    const pool = [...prioritized, ...remaining];
 
     return pool.slice(0, 12).map((item) => ({ itemId: item.id, source: 'base' }));
   }
 
   reinsert(queue: SessionCard[], currentIndex: number, itemId: string, rating: Rating): SessionCard[] {
-    const offset = rating === 'hard' ? 3 : rating === 'close' ? 6 : -1;
+    const offset = rating === 'hard' ? 2 : rating === 'close' ? 4 : -1;
     if (offset < 0) return queue;
 
     const insertIndex = Math.min(queue.length, currentIndex + offset);
+    const nextChunk = queue.slice(currentIndex + 1, currentIndex + 5);
+    if (nextChunk.some((card) => card.itemId === itemId)) return queue;
+
     const copy = [...queue];
     copy.splice(insertIndex, 0, { itemId, source: 'reinsertion' });
     return copy;

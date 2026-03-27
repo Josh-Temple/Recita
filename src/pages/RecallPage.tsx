@@ -28,27 +28,25 @@ export function RecallPage(props: RecallPageProps): JSX.Element {
       actions={<button onClick={props.onBack}>Home</button>}
     >
       <div className="stack">
-        <section className="card cue">
+        <section className="page-divider recall-cue">
           {props.item.itemType === 'pair' ? <p className="pair">A: {props.item.promptLine}</p> : null}
-          <p><strong>{props.item.cue.intent}</strong></p>
-          <p>{props.item.cue.situation}</p>
+          <p className="label">Cue</p>
+          <p className="cue-intent">{props.item.cue.intent}</p>
+          <p className="muted">{props.item.cue.situation}</p>
         </section>
 
         {!props.revealed ? (
           <div className="stack">
             <button onClick={props.onHint}>Hint</button>
-            {hint ? <p className="hint">{hint}</p> : <p className="muted">Say it aloud from memory, then reveal.</p>}
-            <button className="primary" onClick={props.onReveal}>Reveal</button>
+            {hint ? <p className="hint">{hint}</p> : <p className="muted">Recall aloud, then reveal.</p>}
+            <button className="primary" onClick={props.onReveal}>Reveal answer</button>
           </div>
         ) : (
-          <section className="card reveal">
+          <section className="stack page-divider reveal-block">
+            <p className="label">Target sentence</p>
             <p className="target">{props.item.target}</p>
-            <p><strong>Frame:</strong> {props.item.frame}</p>
-            <ul>
-              {props.item.variations.slice(0, 2).map((variation) => (
-                <li key={variation}>{variation}</li>
-              ))}
-            </ul>
+            <p><strong>Reusable frame:</strong> {props.item.frame}</p>
+            <p><strong>Variation:</strong> {props.item.variations[0]}</p>
             <p className="muted">{props.item.practiceNote}</p>
             <div className="ratings">
               <button onClick={() => props.onRate('easy')}>Easy</button>

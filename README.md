@@ -1,6 +1,6 @@
 # Recita
 
-Recita is a lightweight oral retrieval trainer for high-frequency English formulaic expressions and short sentence frames.
+Recita is a lightweight oral retrieval trainer for reusable English expressions and short sentence frames.
 
 ## MVP focus
 
@@ -56,3 +56,18 @@ Use these Vercel settings:
 - Output Directory: `dist`
 
 No `vercel.json` is required for the current architecture.
+
+## GitHub About (recommended)
+
+Set these values in the repository **About** section for better public presentation:
+
+- **Description**: `A lightweight oral retrieval trainer for reusable English expressions and sentence frames.`
+- **Website**: your current deployed Vercel URL (for example `https://recita.vercel.app`)
+- **Topics**:
+  - `english-learning`
+  - `language-learning`
+  - `retrieval-practice`
+  - `speaking`
+  - `oral-recall`
+  - `react`
+  - `vite`

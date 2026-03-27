@@ -10,7 +10,7 @@ interface LayoutProps {
 export function Layout({ title, subtitle, actions, children }: LayoutProps): JSX.Element {
   return (
     <div className="app-shell">
-      <header className="page-header">
+      <header className="page-header page-divider">
         <div>
           <h1>{title}</h1>
           {subtitle ? <p>{subtitle}</p> : null}
