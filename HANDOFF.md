@@ -2,52 +2,43 @@
 
 ## What was completed
 
-- Built a standalone React + TypeScript web app for oral recall practice.
-- Implemented Recall-first flow:
-  - cue display
-  - optional hints (frame, first words)
-  - reveal target
-  - show frame + quick variations
-  - self-rating (easy/close/hard)
-- Implemented same-session reinsertion logic:
-  - hard: +3 cards
-  - close: +6 cards
-  - easy: no immediate reinsertion
-- Implemented lightweight spaced review scheduling:
-  - easy: 4 days
-  - close: 2 days
-  - hard: 1 day
-- Added core pages:
-  - Home, Recall, Review, Library, Detail
-- Added repository/service abstractions to keep UI independent from static JSON/localStorage internals.
-- Seeded MVP content with 40 items across families:
-  - soft_refusal
-  - clarification
-  - polite_request
-  - soft_opinion
-  - mostly frame/sentence, small number of pair items.
+- Verified deployment assumptions for Vercel align with current project architecture (`React + TypeScript + Vite`, static output to `dist`).
+- Confirmed app boot path remains standard Vite mount flow in `src/main.tsx` and state-based screen switching in `src/App.tsx`.
+- Confirmed MVP remains local-first (`localStorage`) and does not depend on SSR or backend APIs.
+- Added a minimal `.gitignore` to avoid committing local/build artifacts:
+  - `node_modules/`
+  - `dist/`
+  - `*.tsbuildinfo`
+  - `.DS_Store`
+- Updated `README.md` with a concise Vercel deployment section using existing settings and explicitly noting that `vercel.json` is not required.
+
+## Build/test notes from this session
+
+Commands run:
+
+1. `npm install`
+   - Failed in this execution environment due to npm registry access policy (`403 Forbidden` from `registry.npmjs.org`), not due to app code.
+2. `npm run build`
+   - Failed for the same environment reason (dependencies not installable here), producing missing React/type module errors downstream.
+
+Because dependency installation is blocked in this environment, a full local production build could not be re-verified here. The project configuration and scripts remain aligned with a standard Vercel Vite deployment path.
 
 ## Key files
 
-- `src/data/items.ts`: content corpus
-- `src/repositories/ItemRepository.ts`
-- `src/repositories/ProgressRepository.ts`
-- `src/services/ReviewScheduler.ts`
-- `src/services/SessionQueueBuilder.ts`
-- `src/App.tsx`
-- `src/pages/*`
+- `README.md`: deployment steps clarified for Vercel
+- `.gitignore`: new, minimal artifact ignores
+- `src/main.tsx`: unchanged boot entry
+- `src/App.tsx`: unchanged lightweight route/state flow
+- `src/repositories/ProgressRepository.ts`: unchanged localStorage persistence
 
 ## Next suggested steps
 
-1. Add focused Family Review mode inside Review page (currently due + recent misses list and practice due now).
-2. Add optional Fade mode as secondary practice mode.
-3. Improve session mix to avoid adjacent same-family items in general mode more explicitly.
-4. Add lightweight badges/metrics on Home (streak, items reviewed today).
-5. Add IndexedDB adapter while preserving repository interfaces.
-6. Add import/export progress backup.
+1. Run `npm install` and `npm run build` in an environment with npm registry access to confirm clean build artifacts.
+2. Connect repository to Vercel and deploy with Vite preset + default commands listed in README.
+3. If future routing changes introduce URL-based navigation, then reassess whether SPA rewrite rules are needed (currently not needed).
 
 ## Notes for next session
 
-- Routing is state-based in `App.tsx` (no `react-router` yet) to keep MVP lightweight.
-- Progress reads happen per render; this is acceptable for MVP scale but could be wrapped with a state store/context later.
-- If adding audio in future, keep retrieval loop unchanged and make audio optional enrichment only.
+- Keep deployment configuration minimal unless new runtime requirements are introduced.
+- Avoid adding `vercel.json` unless a concrete need appears (e.g., custom headers/rewrites).
+- Preserve current MVP architecture (state-based navigation + localStorage persistence).
