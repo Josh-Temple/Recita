@@ -23,6 +23,9 @@ button.primary {
   font-weight: 700;
 }
 button:active { transform: scale(0.995); }
+button:disabled {
+  opacity: 0.55;
+}
 
 .app-shell {
   max-width: 520px;

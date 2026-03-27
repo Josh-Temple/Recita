@@ -2,6 +2,8 @@
 
 Recita is a lightweight oral retrieval trainer for reusable English expressions and short sentence frames.
 
+Live app: **https://recita-wine.vercel.app**
+
 ## MVP focus
 
 - Say expressions aloud from memory (no typing required)
@@ -62,7 +64,7 @@ No `vercel.json` is required for the current architecture.
 Set these values in the repository **About** section for better public presentation:
 
 - **Description**: `A lightweight oral retrieval trainer for reusable English expressions and sentence frames.`
-- **Website**: your current deployed Vercel URL (for example `https://recita.vercel.app`)
+- **Website**: `https://recita-wine.vercel.app`
 - **Topics**:
   - `english-learning`
   - `language-learning`
