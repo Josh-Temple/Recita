@@ -1,0 +1,6057 @@
+[
+  {
+    "id": "parla_ai_001",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "What does this word mean?",
+    "meaningJa": "この単語・表現はどういう意味ですか",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "What does + word/phrase + mean?",
+    "collocations": [
+      "word or phrase"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "What does \"turnover\" mean in this sentence?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_002",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "What does \"___\" mean?",
+    "meaningJa": "『X』はどういう意味ですか",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "What does \"X\" mean?",
+    "collocations": [
+      "word or phrase"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "What does \"reliable\" mean?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_003",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you explain this word in simple English?",
+    "meaningJa": "この単語を簡単な英語で説明してもらえますか",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "Can you explain + word/phrase + in simple English?",
+    "collocations": [
+      "word or phrase"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "Can you explain \"reliable\" in simple English?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_004",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you give me an example?",
+    "meaningJa": "その単語の例文を1つください",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "Can you give me an example of + word/phrase?",
+    "collocations": [
+      "word or phrase"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "Can you give me an example of \"on time\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_005",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you use it in a sentence?",
+    "meaningJa": "その語を文の中で使ってもらえますか",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "Can you use + word/phrase + in a sentence?",
+    "collocations": [
+      "word or phrase"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "Can you use \"efficient\" in a sentence?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_006",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Is this word common?",
+    "meaningJa": "この語は日常会話でよく使いますか",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "Is + word/phrase + common in everyday English?",
+    "collocations": [
+      "word or phrase"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "Is \"moreover\" common in everyday English?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_007",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Is this formal or casual?",
+    "meaningJa": "この表現はフォーマルですか、カジュアルですか",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "Is + word/phrase + formal or casual?",
+    "collocations": [
+      "word or phrase"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "Is \"Would you mind\" formal or casual?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_008",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "What is the difference between A and B?",
+    "meaningJa": "A と B の違いは何ですか",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "What is the difference between + A + and + B + ?",
+    "collocations": [
+      "word A",
+      "word B"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "What is the difference between \"speak\" and \"talk\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_009",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Does this sound natural?",
+    "meaningJa": "この英文は自然ですか",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "Does + sentence + sound natural?",
+    "collocations": [
+      "your sentence"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "Does \"I very like this\" sound natural?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_010",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "What does this sentence mean?",
+    "meaningJa": "この文全体の意味を教えてください",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "What does this sentence mean: + sentence + ?",
+    "collocations": [
+      "sentence"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "What does this sentence mean: \"I’m tied up this afternoon\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_011",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you explain this phrase?",
+    "meaningJa": "このフレーズの意味を説明してください",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "Can you explain this phrase: + phrase + ?",
+    "collocations": [
+      "phrase"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "Can you explain this phrase: \"on the same page\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_012",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "When do people use this expression?",
+    "meaningJa": "この表現はどんな場面で使いますか",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "When do people use + expression + ?",
+    "collocations": [
+      "expression"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "When do people use \"No worries\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_013",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Is this the right meaning here?",
+    "meaningJa": "ここではこの意味で合っていますか",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "Is + meaning + the right meaning here?",
+    "collocations": [
+      "your meaning guess"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "Is \"issue\" = problem the right meaning here?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_014",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you give me two simple examples?",
+    "meaningJa": "その語の簡単な例を2つください",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "Can you give me two simple examples of + word/phrase + ?",
+    "collocations": [
+      "word or phrase"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "Can you give me two simple examples of \"however\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_015",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you compare these two words?",
+    "meaningJa": "2つの単語を比べて説明してください",
+    "nuanceEn": "Use this when one expression blocks your understanding and you want a direct meaning check.",
+    "pattern": "Can you compare + word A + and + word B + ?",
+    "collocations": [
+      "word A",
+      "word B"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "Can you compare \"job\" and \"work\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Meaning Help"
+    ]
+  },
+  {
+    "id": "parla_ai_016",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "How can I say this in English?",
+    "meaningJa": "これを英語でどう言えばいいですか",
+    "nuanceEn": "Use this when you have the meaning but no English wording.",
+    "pattern": "How can I say + Japanese idea + in English?",
+    "collocations": [
+      "idea in Japanese or your language"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Bro",
+    "example": "How can I say \"お先に失礼します\" in English?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_017",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "How do native speakers say this?",
+    "meaningJa": "ネイティブならどう言いますか",
+    "nuanceEn": "Use this to upgrade textbook wording to everyday phrasing.",
+    "pattern": "How do native speakers say + idea + ?",
+    "collocations": [
+      "your current wording"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Mor",
+    "example": "How do native speakers say \"I have a stomach ache\" naturally?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_018",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "What is a natural way to say this?",
+    "meaningJa": "この文を自然に言うにはどうしますか",
+    "nuanceEn": "Use this when your first sentence is close, but not fit for the situation.",
+    "pattern": "What is a natural way to say + sentence + ?",
+    "collocations": [
+      "your sentence"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "What is a natural way to say \"I forgot my umbrella at home\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_019",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you give me three ways to say this?",
+    "meaningJa": "同じ内容を3通りで言ってください",
+    "nuanceEn": "Use this when your first sentence is close, but not fit for the situation.",
+    "pattern": "Can you give me three ways to say + message + ?",
+    "collocations": [
+      "message"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "Can you give me three ways to say \"I need more time\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_020",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "What is a simpler way to say this?",
+    "meaningJa": "この文をもっと簡単に言うと？",
+    "nuanceEn": "Use this when your first sentence is close, but not fit for the situation.",
+    "pattern": "What is a simpler way to say + sentence + ?",
+    "collocations": [
+      "sentence"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "What is a simpler way to say \"I would appreciate your assistance\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_021",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "What is a more polite way to say this?",
+    "meaningJa": "この言い方をもっと丁寧にできますか",
+    "nuanceEn": "Use this when your first sentence is close, but not fit for the situation.",
+    "pattern": "What is a more polite way to say + sentence/request + ?",
+    "collocations": [
+      "sentence or request"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "What is a more polite way to say \"Send me the file\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_022",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "What is a more casual way to say this?",
+    "meaningJa": "この文をもっとカジュアルに言うと？",
+    "nuanceEn": "Use this when your first sentence is close, but not fit for the situation.",
+    "pattern": "What is a more casual way to say + sentence + ?",
+    "collocations": [
+      "sentence"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "What is a more casual way to say \"I apologize for the delay\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_023",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can I say it like this?",
+    "meaningJa": "この言い方で自然に通じますか",
+    "nuanceEn": "Use this just before sending or saying the sentence to someone.",
+    "pattern": "Can I say it like this: + sentence + ?",
+    "collocations": [
+      "your sentence"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Unl",
+    "example": "Can I say it like this: \"I’m not good at to swim\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_024",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Is this phrase okay?",
+    "meaningJa": "この言い方で自然に通じますか",
+    "nuanceEn": "Use this just before sending or saying the sentence to someone.",
+    "pattern": "Is this phrase okay in + situation + ?",
+    "collocations": [
+      "phrase",
+      "situation"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Unl",
+    "example": "Is this phrase okay in a job interview: \"Hey guys\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_025",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "What should I say in this situation?",
+    "meaningJa": "この言い方で自然に通じますか",
+    "nuanceEn": "Use this just before sending or saying the sentence to someone.",
+    "pattern": "What should I say when + situation + ?",
+    "collocations": [
+      "situation"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Unl",
+    "example": "What should I say when I join a Zoom meeting late?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_026",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you help me phrase this question?",
+    "meaningJa": "この言い方で自然に通じますか",
+    "nuanceEn": "Use this just before sending or saying the sentence to someone.",
+    "pattern": "Can you help me phrase this question: + question idea + ?",
+    "collocations": [
+      "question idea"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Unl",
+    "example": "Can you help me phrase this question: \"why this graph down?\"",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_027",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "How can I ask this more clearly?",
+    "meaningJa": "この言い方で自然に通じますか",
+    "nuanceEn": "Use this just before sending or saying the sentence to someone.",
+    "pattern": "How can I ask + topic + more clearly?",
+    "collocations": [
+      "topic or draft question"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Unl",
+    "example": "How can I ask about refund policy more clearly?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_028",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you give me a short version?",
+    "meaningJa": "この言い方で自然に通じますか",
+    "nuanceEn": "Use this just before sending or saying the sentence to someone.",
+    "pattern": "Can you give me a shorter version of + sentence + ?",
+    "collocations": [
+      "sentence"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Unl",
+    "example": "Can you give me a shorter version of \"I am writing to inquire about...\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_029",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you give me a friendly version?",
+    "meaningJa": "この言い方で自然に通じますか",
+    "nuanceEn": "Use this just before sending or saying the sentence to someone.",
+    "pattern": "Can you give me a friendlier version of + sentence + ?",
+    "collocations": [
+      "sentence"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Unl",
+    "example": "Can you give me a friendlier version of \"Please respond by Friday\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_030",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you give me a formal version?",
+    "meaningJa": "この言い方で自然に通じますか",
+    "nuanceEn": "Use this just before sending or saying the sentence to someone.",
+    "pattern": "Can you give me a more formal version of + sentence + ?",
+    "collocations": [
+      "sentence"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Unl",
+    "example": "Can you give me a more formal version of \"Can you send it soon?\"?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Expression Help"
+    ]
+  },
+  {
+    "id": "parla_ai_031",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please use simpler English.",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Please use simpler English.",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Please use simpler English.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_032",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please use easier words.",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Please use easier words.",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Please use easier words.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_033",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please say that more simply.",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Please say that more simply.",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Please say that more simply.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_034",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you explain it like I’m a beginner?",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Can you explain it like I’m a beginner?",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Can you explain it like I’m a beginner?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_035",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please use short sentences.",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Please use short sentences.",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Please use short sentences.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_036",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please don’t use difficult words.",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Please don’t use difficult words.",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Please don’t use difficult words.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_037",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you say that in another way?",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Can you say that in another way?",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Can you say that in another way?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_038",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you break it down?",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Can you break it down?",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Can you break it down?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_039",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you explain it step by step?",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Can you explain it step by step?",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Can you explain it step by step?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_040",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you give me a very simple example?",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Can you give me a very simple example?",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Can you give me a very simple example?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_041",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please keep it simple.",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Please keep it simple.",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Please keep it simple.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_042",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you explain this slowly and simply?",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Can you explain this slowly and simply?",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Can you explain this slowly and simply?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_043",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please make your answer shorter.",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Please make your answer shorter.",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Please make your answer shorter.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_044",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you use everyday words?",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Can you use everyday words?",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Can you use everyday words?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_045",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you explain only the key point?",
+    "meaningJa": "もっと簡単な英語で説明してください",
+    "nuanceEn": "Use this the moment comprehension drops, before switching to Japanese.",
+    "pattern": "Can you explain only the key point?",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please use simple English.",
+      "Can you explain it step by step?"
+    ],
+    "contrast": "Bro",
+    "example": "Can you explain only the key point?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Simpler English"
+    ]
+  },
+  {
+    "id": "parla_ai_046",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please correct my English.",
+    "meaningJa": "答えた後で英語を直してください",
+    "nuanceEn": "Use this after speaking or writing your own answer first.",
+    "pattern": "Please correct my English.",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Unl",
+    "example": "Please correct my English.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_047",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please correct only big mistakes.",
+    "meaningJa": "答えた後で英語を直してください",
+    "nuanceEn": "Use this after speaking or writing your own answer first.",
+    "pattern": "Please correct only big mistakes.",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Unl",
+    "example": "Please correct only big mistakes.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_048",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please correct my sentence.",
+    "meaningJa": "答えた後で英語を直してください",
+    "nuanceEn": "Use this after speaking or writing your own answer first.",
+    "pattern": "Please correct my sentence.",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Unl",
+    "example": "Please correct my sentence.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_049",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please make this sentence more natural.",
+    "meaningJa": "答えた後で英語を直してください",
+    "nuanceEn": "Use this after speaking or writing your own answer first.",
+    "pattern": "Please make this sentence more natural.",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Unl",
+    "example": "Please make this sentence more natural.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_050",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please explain why it is wrong.",
+    "meaningJa": "答えた後で英語を直してください",
+    "nuanceEn": "Use this after speaking or writing your own answer first.",
+    "pattern": "Please explain why it is wrong.",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Unl",
+    "example": "Please explain why it is wrong.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_051",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please show me the better sentence.",
+    "meaningJa": "自分の英語を直して、自然な言い方をもらう。",
+    "nuanceEn": "Use this after you answer so you improve accuracy without stopping the conversation too often.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Dif",
+    "example": "Please show me the better sentence. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_052",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please give me one sentence to practice.",
+    "meaningJa": "自分の英語を直して、自然な言い方をもらう。",
+    "nuanceEn": "Use this after you answer so you improve accuracy without stopping the conversation too often.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Dif",
+    "example": "Please give me one sentence to practice. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_053",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please correct me at the end.",
+    "meaningJa": "自分の英語を直して、自然な言い方をもらう。",
+    "nuanceEn": "Use this after you answer so you improve accuracy without stopping the conversation too often.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Dif",
+    "example": "Please correct me at the end. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_054",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please don’t stop the conversation every time I make a mistake.",
+    "meaningJa": "自分の英語を直して、自然な言い方をもらう。",
+    "nuanceEn": "Use this after you answer so you improve accuracy without stopping the conversation too often.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Dif",
+    "example": "Please don’t stop the conversation every time I make a mistake. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_055",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you rewrite this in natural English?",
+    "meaningJa": "自分の英語を直して、自然な言い方をもらう。",
+    "nuanceEn": "Use this after you answer so you improve accuracy without stopping the conversation too often.",
+    "pattern": "Can ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Dif",
+    "example": "Can you rewrite this in natural English? (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_056",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you check my question?",
+    "meaningJa": "自分の英語を直して、自然な言い方をもらう。",
+    "nuanceEn": "Use this after you answer so you improve accuracy without stopping the conversation too often.",
+    "pattern": "Can ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Dif",
+    "example": "Can you check my question? (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_057",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you fix my grammar only?",
+    "meaningJa": "自分の英語を直して、自然な言い方をもらう。",
+    "nuanceEn": "Use this after you answer so you improve accuracy without stopping the conversation too often.",
+    "pattern": "Can ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Dif",
+    "example": "Can you fix my grammar only? (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_058",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you fix my word choice?",
+    "meaningJa": "自分の英語を直して、自然な言い方をもらう。",
+    "nuanceEn": "Use this after you answer so you improve accuracy without stopping the conversation too often.",
+    "pattern": "Can ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Dif",
+    "example": "Can you fix my word choice? (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_059",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you show a native-like version?",
+    "meaningJa": "自分の英語を直して、自然な言い方をもらう。",
+    "nuanceEn": "Use this after you answer so you improve accuracy without stopping the conversation too often.",
+    "pattern": "Can ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Dif",
+    "example": "Can you show a native-like version? (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_060",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you give feedback after my answer?",
+    "meaningJa": "自分の英語を直して、自然な言い方をもらう。",
+    "nuanceEn": "Use this after you answer so you improve accuracy without stopping the conversation too often.",
+    "pattern": "Can ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please correct my English.",
+      "Can you rewrite this naturally?"
+    ],
+    "contrast": "Dif",
+    "example": "Can you give feedback after my answer? (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Corrections"
+    ]
+  },
+  {
+    "id": "parla_ai_061",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please speak more slowly.",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "Please speak more slowly. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_062",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please say that again.",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "Please say that again. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_063",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please repeat the question.",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "Please repeat the question. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_064",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please ask me one question at a time.",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "Please ask me one question at a time. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_065",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please wait while I think.",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "Please wait while I think. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_066",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I didn’t catch that.",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "I ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "I didn’t catch that. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_067",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I heard the words, but I didn’t understand the meaning.",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "I ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "I heard the words, but I didn’t understand the meaning. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_068",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you say it more clearly?",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "Can ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "Can you say it more clearly? (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_069",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you ask an easier question?",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "Can ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "Can you ask an easier question? (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_070",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please continue in simple English.",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "Please continue in simple English. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_071",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Could you pause between sentences?",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "Could ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "Could you pause between sentences? (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_072",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please use a slower pace.",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "Please use a slower pace. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_073",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you ask shorter questions?",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "Can ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "Can you ask shorter questions? (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_074",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please repeat the last part.",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "Please repeat the last part. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_075",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you emphasize the key word?",
+    "meaningJa": "聞き取れない時に、ゆっくり・言い直しをお願いする。",
+    "nuanceEn": "Use this in speaking/listening practice to keep audio clear and reduce stress.",
+    "pattern": "Can ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Please speak more slowly.",
+      "Please repeat that."
+    ],
+    "contrast": "Dif",
+    "example": "Can you emphasize the key word? (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Voice Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_076",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I don’t understand.",
+    "meaningJa": "会話の進め方を自分で調整する。",
+    "nuanceEn": "Use this to keep practice focused on your target and avoid random topic drift.",
+    "pattern": "I ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "I don’t understand. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Conversation Control"
+    ]
+  },
+  {
+    "id": "parla_ai_077",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I’m not sure.",
+    "meaningJa": "会話の進め方を自分で調整する。",
+    "nuanceEn": "Use this to keep practice focused on your target and avoid random topic drift.",
+    "pattern": "I’m ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "I’m not sure. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Conversation Control"
+    ]
+  },
+  {
+    "id": "parla_ai_078",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Let me think.",
+    "meaningJa": "会話の進め方を自分で調整する。",
+    "nuanceEn": "Use this to keep practice focused on your target and avoid random topic drift.",
+    "pattern": "Let ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "Let me think. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Conversation Control"
+    ]
+  },
+  {
+    "id": "parla_ai_079",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I want to try again.",
+    "meaningJa": "会話の進め方を自分で調整する。",
+    "nuanceEn": "Use this to keep practice focused on your target and avoid random topic drift.",
+    "pattern": "I ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "I want to try again. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Conversation Control"
+    ]
+  },
+  {
+    "id": "parla_ai_080",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please ask me another question.",
+    "meaningJa": "会話の進め方を自分で調整する。",
+    "nuanceEn": "Use this to keep practice focused on your target and avoid random topic drift.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "Please ask me another question. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Conversation Control"
+    ]
+  },
+  {
+    "id": "parla_ai_081",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can we practice this topic?",
+    "meaningJa": "会話の進め方を自分で調整する。",
+    "nuanceEn": "Use this to keep practice focused on your target and avoid random topic drift.",
+    "pattern": "Can ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "Can we practice this topic? (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Conversation Control"
+    ]
+  },
+  {
+    "id": "parla_ai_082",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Let’s talk about something easier.",
+    "meaningJa": "会話の進め方を自分で調整する。",
+    "nuanceEn": "Use this to keep practice focused on your target and avoid random topic drift.",
+    "pattern": "Let’s ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "Let’s talk about something easier. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Conversation Control"
+    ]
+  },
+  {
+    "id": "parla_ai_083",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please give me a hint.",
+    "meaningJa": "会話の進め方を自分で調整する。",
+    "nuanceEn": "Use this to keep practice focused on your target and avoid random topic drift.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "Please give me a hint. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Conversation Control"
+    ]
+  },
+  {
+    "id": "parla_ai_084",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Can you help me continue?",
+    "meaningJa": "会話の進め方を自分で調整する。",
+    "nuanceEn": "Use this to keep practice focused on your target and avoid random topic drift.",
+    "pattern": "Can ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "Can you help me continue? (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Conversation Control"
+    ]
+  },
+  {
+    "id": "parla_ai_085",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please summarize what we talked about.",
+    "meaningJa": "会話の進め方を自分で調整する。",
+    "nuanceEn": "Use this to keep practice focused on your target and avoid random topic drift.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Dif",
+    "example": "Please summarize what we talked about. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Conversation Control"
+    ]
+  },
+  {
+    "id": "parla_ai_086",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I’m a beginner.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "I’m ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "I’m a beginner. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Learning State"
+    ]
+  },
+  {
+    "id": "parla_ai_087",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I’m learning English.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "I’m ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "I’m learning English. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Learning State"
+    ]
+  },
+  {
+    "id": "parla_ai_088",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Listening is difficult for me.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "Listening ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "Listening is difficult for me. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Learning State"
+    ]
+  },
+  {
+    "id": "parla_ai_089",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I can read a little, but speaking is hard.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "I ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "I can read a little, but speaking is hard. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Learning State"
+    ]
+  },
+  {
+    "id": "parla_ai_090",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I know this word, but I can’t hear it.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "I ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "I know this word, but I can’t hear it. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Learning State"
+    ]
+  },
+  {
+    "id": "parla_ai_091",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I want to improve my listening.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "I ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "I want to improve my listening. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Learning State"
+    ]
+  },
+  {
+    "id": "parla_ai_092",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I want to speak more smoothly.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "I ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "I want to speak more smoothly. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Learning State"
+    ]
+  },
+  {
+    "id": "parla_ai_093",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I need more examples.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "I ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "I need more examples. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Learning State"
+    ]
+  },
+  {
+    "id": "parla_ai_094",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "That explanation was helpful.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "That ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "That explanation was helpful. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Learning State"
+    ]
+  },
+  {
+    "id": "parla_ai_095",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "This is too difficult for me.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "This ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "This is too difficult for me. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Learning State"
+    ]
+  },
+  {
+    "id": "parla_ai_096",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I want to talk about language learning.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "I ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "I want to talk about language learning. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Topic Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_097",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I want to talk about my daily routine.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "I ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "I want to talk about my daily routine. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Topic Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_098",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I want to talk about books.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "I ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "I want to talk about books. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Topic Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_099",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I want to talk about AI.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "I ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "I want to talk about AI. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Topic Practice"
+    ]
+  },
+  {
+    "id": "parla_ai_100",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Please ask me easy questions about this topic.",
+    "meaningJa": "AI練習を自分のペースに調整する。",
+    "nuanceEn": "Use this phrase to keep the practice useful.",
+    "pattern": "Please ...",
+    "collocations": [
+      "topic",
+      "style"
+    ],
+    "paraphrase": [
+      "Can you help me with this?",
+      "Please explain in simple English."
+    ],
+    "contrast": "Cho",
+    "example": "Please ask me easy questions about this topic. (e.g., with a word from today's chat)",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "ai",
+      "survival",
+      "core",
+      "Topic Practice"
+    ]
+  },
+  {
+    "id": "parla_request_001",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Could you give me a quick update?",
+    "meaningJa": "簡単に進捗を教えてもらえますか",
+    "nuanceEn": "Polite and flexible for work or daily requests.",
+    "pattern": "Could you + verb...?",
+    "collocations": [
+      "verb",
+      "object"
+    ],
+    "paraphrase": [
+      "Can you...",
+      "Would you mind..."
+    ],
+    "contrast": "Mor",
+    "example": "Could you give me a quick update before lunch?",
+    "register": "polite",
+    "difficulty": 1,
+    "tags": [
+      "work",
+      "update",
+      "meeting",
+      "Requests"
+    ]
+  },
+  {
+    "id": "parla_request_002",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Would it be possible to move this to Friday?",
+    "meaningJa": "これを金曜に移すことは可能でしょうか",
+    "nuanceEn": "A formal way to request schedule changes.",
+    "pattern": "Would it be possible to + verb...?",
+    "collocations": [
+      "verb",
+      "time"
+    ],
+    "paraphrase": [
+      "I was wondering if...",
+      "Could we..."
+    ],
+    "contrast": "Mor",
+    "example": "Would it be possible to move this to Friday due to a conflict?",
+    "register": "formal",
+    "difficulty": 2,
+    "tags": [
+      "work",
+      "schedule",
+      "request",
+      "Requests"
+    ]
+  },
+  {
+    "id": "parla_request_003",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Would you mind opening the window?",
+    "meaningJa": "窓を開けていただいてもいいですか",
+    "nuanceEn": "Polite and soft when you want the other person to do something small.",
+    "pattern": "Would you mind + -ing...?",
+    "collocations": [
+      "-ing verb",
+      "object"
+    ],
+    "paraphrase": [
+      "Could you...?",
+      "Would you be able to...?"
+    ],
+    "contrast": "Sof",
+    "example": "Would you mind opening the window for a minute?",
+    "register": "polite",
+    "difficulty": 2,
+    "tags": [
+      "request",
+      "polite",
+      "daily",
+      "Requests"
+    ]
+  },
+  {
+    "id": "parla_request_004",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I was wondering if we could start a bit later.",
+    "meaningJa": "少し遅めに始められないかと思っていました",
+    "nuanceEn": "A very soft way to make a request, especially for schedule changes.",
+    "pattern": "I was wondering if + clause.",
+    "collocations": [
+      "verb",
+      "time expression"
+    ],
+    "paraphrase": [
+      "Would it be possible to...?",
+      "Could we...?"
+    ],
+    "contrast": "Mor",
+    "example": "I was wondering if we could start a bit later tomorrow.",
+    "register": "polite",
+    "difficulty": 2,
+    "tags": [
+      "request",
+      "schedule",
+      "polite",
+      "Requests"
+    ]
+  },
+  {
+    "id": "parla_request_005",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Would you be able to send that today?",
+    "meaningJa": "それを今日中に送っていただけそうですか",
+    "nuanceEn": "Useful when you want to ask about ability or availability politely.",
+    "pattern": "Would you be able to + verb...?",
+    "collocations": [
+      "verb",
+      "object",
+      "time"
+    ],
+    "paraphrase": [
+      "Could you...?",
+      "Would it be possible to...?"
+    ],
+    "contrast": "Hig",
+    "example": "Would you be able to send that today if possible?",
+    "register": "polite",
+    "difficulty": 2,
+    "tags": [
+      "request",
+      "work",
+      "polite",
+      "Requests"
+    ]
+  },
+  {
+    "id": "parla_request_006",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "If possible, could you check the last section?",
+    "meaningJa": "可能であれば、最後の部分を確認してもらえますか",
+    "nuanceEn": "Adds a soft condition so the request feels lighter.",
+    "pattern": "If possible, could you + verb...?",
+    "collocations": [
+      "verb",
+      "object"
+    ],
+    "paraphrase": [
+      "Could you...?",
+      "When you have a chance..."
+    ],
+    "contrast": "Sof",
+    "example": "If possible, could you check the last section before we send it?",
+    "register": "polite",
+    "difficulty": 2,
+    "tags": [
+      "request",
+      "work",
+      "softening",
+      "Requests"
+    ]
+  },
+  {
+    "id": "parla_request_007",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Do you mind if I sit here?",
+    "meaningJa": "ここに座ってもいいですか",
+    "nuanceEn": "Useful when you need permission for your own action.",
+    "pattern": "Do you mind if I + verb...?",
+    "collocations": [
+      "verb",
+      "place"
+    ],
+    "paraphrase": [
+      "Is it okay if I...?",
+      "Would it be okay if I...?"
+    ],
+    "contrast": "Ask",
+    "example": "Do you mind if I sit here for a few minutes?",
+    "register": "polite",
+    "difficulty": 2,
+    "tags": [
+      "request",
+      "permission",
+      "daily",
+      "Requests"
+    ]
+  },
+  {
+    "id": "parla_request_008",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Would it be okay if I left a little early?",
+    "meaningJa": "少し早めに失礼しても大丈夫でしょうか",
+    "nuanceEn": "A polite permission frame that sounds softer than Can I...?",
+    "pattern": "Would it be okay if + clause?",
+    "collocations": [
+      "verb",
+      "time expression"
+    ],
+    "paraphrase": [
+      "Do you mind if I...?",
+      "Can I...?"
+    ],
+    "contrast": "Mor",
+    "example": "Would it be okay if I left a little early today?",
+    "register": "polite",
+    "difficulty": 2,
+    "tags": [
+      "request",
+      "permission",
+      "polite",
+      "Requests"
+    ]
+  },
+  {
+    "id": "parla_refusal_001",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I won't be able to make it this time.",
+    "meaningJa": "今回は参加できなさそうです",
+    "nuanceEn": "Turns down an invitation without sounding harsh.",
+    "pattern": "I won't be able to + verb",
+    "collocations": [
+      "verb"
+    ],
+    "paraphrase": [
+      "I can't make it",
+      "Maybe next time"
+    ],
+    "contrast": "Sof",
+    "example": "Thanks for inviting me, but I won't be able to make it this time.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "social",
+      "refusal",
+      "Refusals / Limits"
+    ]
+  },
+  {
+    "id": "parla_refusal_002",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I'm tied up then, but I can do Monday.",
+    "meaningJa": "その時間は埋まっていますが、月曜なら可能です",
+    "nuanceEn": "Pairs a no with a practical alternative.",
+    "pattern": "I'm tied up + time, but ...",
+    "collocations": [
+      "time",
+      "alternative time"
+    ],
+    "paraphrase": [
+      "That time is tough",
+      "Could we do...instead?"
+    ],
+    "contrast": "Dec",
+    "example": "I'm tied up then, but I can do Monday afternoon.",
+    "register": "polite",
+    "difficulty": 2,
+    "tags": [
+      "schedule",
+      "alternative",
+      "Refusals / Limits"
+    ]
+  },
+  {
+    "id": "parla_opinion_001",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "From my perspective, this is the safest option.",
+    "meaningJa": "私の見方では、これが最も安全な選択です",
+    "nuanceEn": "Signals personal perspective in a professional tone.",
+    "pattern": "From my perspective, ...",
+    "collocations": [
+      "opinion statement"
+    ],
+    "paraphrase": [
+      "I think",
+      "In my view"
+    ],
+    "contrast": "Sli",
+    "example": "From my perspective, this is the safest option for launch.",
+    "register": "formal",
+    "difficulty": 2,
+    "tags": [
+      "work",
+      "opinion",
+      "Opinions"
+    ]
+  },
+  {
+    "id": "parla_opinion_002",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I'm not fully convinced yet.",
+    "meaningJa": "まだ完全には納得していません",
+    "nuanceEn": "Shows hesitation without direct confrontation.",
+    "pattern": "I'm not fully + adjective",
+    "collocations": [
+      "adjective"
+    ],
+    "paraphrase": [
+      "I'm not sure about that",
+      "I have some concerns"
+    ],
+    "contrast": "Les",
+    "example": "I see your point, but I'm not fully convinced yet.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "disagreement",
+      "meeting",
+      "Opinions"
+    ]
+  },
+  {
+    "id": "parla_softening_001",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "It might make sense to start small.",
+    "meaningJa": "まず小さく始めるのがよさそうです",
+    "nuanceEn": "Softens proposals to reduce pressure.",
+    "pattern": "It might make sense to + verb",
+    "collocations": [
+      "verb"
+    ],
+    "paraphrase": [
+      "Maybe we should...",
+      "Perhaps we can..."
+    ],
+    "contrast": "Les",
+    "example": "It might make sense to start small and test demand first.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "proposal",
+      "softening",
+      "Softeners / Cushioning"
+    ]
+  },
+  {
+    "id": "parla_softening_002",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I may be wrong, but this feels risky.",
+    "meaningJa": "間違っているかもしれませんが、これはリスクが高そうです",
+    "nuanceEn": "Introduces concern while staying collaborative.",
+    "pattern": "I may be wrong, but ...",
+    "collocations": [
+      "concern"
+    ],
+    "paraphrase": [
+      "I could be mistaken",
+      "I'm not entirely sure, but..."
+    ],
+    "contrast": "Sof",
+    "example": "I may be wrong, but this feels risky given the timeline.",
+    "register": "polite",
+    "difficulty": 2,
+    "tags": [
+      "risk",
+      "disagreement",
+      "softening",
+      "Softeners / Cushioning"
+    ]
+  },
+  {
+    "id": "parla_core_001",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I am from Osaka.",
+    "meaningJa": "私は大阪出身です",
+    "nuanceEn": "A basic identity pattern for introductions and follow-up talk.",
+    "pattern": "I am from + place.",
+    "collocations": [
+      "place"
+    ],
+    "paraphrase": [
+      "I grew up in ...",
+      "I live in ..."
+    ],
+    "contrast": "Use",
+    "example": "I am from Osaka, but I live in Tokyo now.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "identity",
+      "intro",
+      "Core Patterns"
+    ]
+  },
+  {
+    "id": "parla_core_002",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I live in Yokohama.",
+    "meaningJa": "私は横浜に住んでいます",
+    "nuanceEn": "Useful for current life details and easy follow-up questions.",
+    "pattern": "I live in + place.",
+    "collocations": [
+      "place"
+    ],
+    "paraphrase": [
+      "I am from ...",
+      "I moved to ..."
+    ],
+    "contrast": "Use",
+    "example": "I live in Yokohama, so I take the train every day.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "identity",
+      "daily",
+      "Core Patterns"
+    ]
+  },
+  {
+    "id": "parla_core_003",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I work in design.",
+    "meaningJa": "私はデザインの仕事をしています",
+    "nuanceEn": "Helps learners talk about their job without memorizing a long sentence.",
+    "pattern": "I work in + field.",
+    "collocations": [
+      "field"
+    ],
+    "paraphrase": [
+      "I work as a ...",
+      "I am in ..."
+    ],
+    "contrast": "In ",
+    "example": "I work in design, mainly on mobile apps.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "identity",
+      "work",
+      "Core Patterns"
+    ]
+  },
+  {
+    "id": "parla_core_004",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I study English every day.",
+    "meaningJa": "私は毎日英語を勉強しています",
+    "nuanceEn": "A strong beginner pattern for habits and personal goals.",
+    "pattern": "I study + subject + time.",
+    "collocations": [
+      "subject",
+      "time"
+    ],
+    "paraphrase": [
+      "I am studying ...",
+      "I learned ..."
+    ],
+    "contrast": "Sim",
+    "example": "I study English every day on the train.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "study",
+      "daily",
+      "Core Patterns"
+    ]
+  },
+  {
+    "id": "parla_core_005",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I like cooking at home.",
+    "meaningJa": "私は家で料理するのが好きです",
+    "nuanceEn": "One of the easiest ways to share personality and start small talk.",
+    "pattern": "I like + noun / -ing.",
+    "collocations": [
+      "noun or activity"
+    ],
+    "paraphrase": [
+      "I enjoy ...",
+      "I am interested in ..."
+    ],
+    "contrast": "Lik",
+    "example": "I like cooking at home because it helps me relax.",
+    "register": "casual",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "identity",
+      "hobby",
+      "Core Patterns"
+    ]
+  },
+  {
+    "id": "parla_core_006",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I am interested in local history.",
+    "meaningJa": "私は地域の歴史に興味があります",
+    "nuanceEn": "Useful when you want to sound a little more focused than I like.",
+    "pattern": "I am interested in + topic.",
+    "collocations": [
+      "topic"
+    ],
+    "paraphrase": [
+      "I like ...",
+      "I am curious about ..."
+    ],
+    "contrast": "Int",
+    "example": "I am interested in local history, so I visit small museums.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "identity",
+      "interest",
+      "Core Patterns"
+    ]
+  },
+  {
+    "id": "parla_core_007",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I want to improve my speaking.",
+    "meaningJa": "私はスピーキングを伸ばしたいです",
+    "nuanceEn": "A high-frequency goal pattern learners can reuse everywhere.",
+    "pattern": "I want to + verb.",
+    "collocations": [
+      "verb"
+    ],
+    "paraphrase": [
+      "I hope to ...",
+      "I am trying to ..."
+    ],
+    "contrast": "Wan",
+    "example": "I want to improve my speaking before my trip.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "intent",
+      "goal",
+      "Intent / Plans"
+    ]
+  },
+  {
+    "id": "parla_core_008",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I need more time.",
+    "meaningJa": "もう少し時間が必要です",
+    "nuanceEn": "Short, practical, and useful for daily needs or simple requests.",
+    "pattern": "I need + noun.",
+    "collocations": [
+      "noun"
+    ],
+    "paraphrase": [
+      "I need to ...",
+      "I am looking for ..."
+    ],
+    "contrast": "Use",
+    "example": "I need more time to finish this.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "intent",
+      "need",
+      "Intent / Plans"
+    ]
+  },
+  {
+    "id": "parla_core_009",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I am trying to wake up earlier.",
+    "meaningJa": "私はもっと早く起きようとしています",
+    "nuanceEn": "Shows effort and ongoing change, which makes conversations more personal.",
+    "pattern": "I am trying to + verb.",
+    "collocations": [
+      "verb"
+    ],
+    "paraphrase": [
+      "I want to ...",
+      "I am working on ..."
+    ],
+    "contrast": "Try",
+    "example": "I am trying to wake up earlier this week.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "intent",
+      "habit",
+      "Intent / Plans"
+    ]
+  },
+  {
+    "id": "parla_core_010",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I am going to call her tonight.",
+    "meaningJa": "私は今夜彼女に電話するつもりです",
+    "nuanceEn": "A core future plan pattern for near-term actions.",
+    "pattern": "I am going to + verb.",
+    "collocations": [
+      "verb",
+      "time"
+    ],
+    "paraphrase": [
+      "I will ...",
+      "I plan to ..."
+    ],
+    "contrast": "Goi",
+    "example": "I am going to call her tonight after dinner.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "intent",
+      "plan",
+      "Intent / Plans"
+    ]
+  },
+  {
+    "id": "parla_core_011",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I want to ask you something.",
+    "meaningJa": "あなたにちょっと聞きたいことがあります",
+    "nuanceEn": "Great bridge into a question without sounding abrupt.",
+    "pattern": "I want to ask + person + something / a question.",
+    "collocations": [
+      "person",
+      "thing"
+    ],
+    "paraphrase": [
+      "Can I ask ...?",
+      "I have a question about ..."
+    ],
+    "contrast": "Thi",
+    "example": "I want to ask you something about your trip.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "intent",
+      "question",
+      "Intent / Plans"
+    ]
+  },
+  {
+    "id": "parla_core_012",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I am looking for a quiet cafe.",
+    "meaningJa": "静かなカフェを探しています",
+    "nuanceEn": "Useful for travel, daily life, and practical needs.",
+    "pattern": "I am looking for + noun.",
+    "collocations": [
+      "noun"
+    ],
+    "paraphrase": [
+      "I need ...",
+      "Do you know a good ...?"
+    ],
+    "contrast": "Loo",
+    "example": "I am looking for a quiet cafe near the station.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "intent",
+      "search",
+      "Intent / Plans"
+    ]
+  },
+  {
+    "id": "parla_core_013",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I usually study before work.",
+    "meaningJa": "私はたいてい仕事前に勉強します",
+    "nuanceEn": "A strong habit pattern that easily expands into routine talk.",
+    "pattern": "I usually + verb.",
+    "collocations": [
+      "verb",
+      "time"
+    ],
+    "paraphrase": [
+      "I often ...",
+      "I tend to ..."
+    ],
+    "contrast": "Usu",
+    "example": "I usually study before work for twenty minutes.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "daily",
+      "habit",
+      "Daily Actions / Time"
+    ]
+  },
+  {
+    "id": "parla_core_014",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I often listen to podcasts.",
+    "meaningJa": "私はよくポッドキャストを聞きます",
+    "nuanceEn": "Easy for talking about frequency without sounding too absolute.",
+    "pattern": "I often + verb.",
+    "collocations": [
+      "verb"
+    ],
+    "paraphrase": [
+      "I usually ...",
+      "Sometimes I ..."
+    ],
+    "contrast": "Oft",
+    "example": "I often listen to podcasts while I walk.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "daily",
+      "frequency",
+      "Daily Actions / Time"
+    ]
+  },
+  {
+    "id": "parla_core_015",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I read on the train.",
+    "meaningJa": "私は電車で読みます",
+    "nuanceEn": "Simple action sentences are ideal for early output practice.",
+    "pattern": "I + verb + place / time.",
+    "collocations": [
+      "verb",
+      "place or time"
+    ],
+    "paraphrase": [
+      "I usually read ...",
+      "I am reading ..."
+    ],
+    "contrast": "Thi",
+    "example": "I read on the train, so short articles are best for me.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "daily",
+      "action",
+      "Daily Actions / Time"
+    ]
+  },
+  {
+    "id": "parla_core_016",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I practiced speaking yesterday.",
+    "meaningJa": "私は昨日スピーキングを練習しました",
+    "nuanceEn": "Good for short reflections on what you did recently.",
+    "pattern": "I practiced + noun / -ing + time.",
+    "collocations": [
+      "noun or activity",
+      "time"
+    ],
+    "paraphrase": [
+      "I studied ...",
+      "I worked on ..."
+    ],
+    "contrast": "Pra",
+    "example": "I practiced speaking yesterday with a study partner.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "daily",
+      "past",
+      "Daily Actions / Time"
+    ]
+  },
+  {
+    "id": "parla_core_017",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I learned a new word today.",
+    "meaningJa": "私は今日新しい単語を覚えました",
+    "nuanceEn": "A clear pattern for sharing progress in a low-pressure way.",
+    "pattern": "I learned + noun + time.",
+    "collocations": [
+      "noun",
+      "time"
+    ],
+    "paraphrase": [
+      "I found out ...",
+      "I studied ..."
+    ],
+    "contrast": "Lea",
+    "example": "I learned a new word today from a podcast.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "daily",
+      "learning",
+      "Daily Actions / Time"
+    ]
+  },
+  {
+    "id": "parla_core_018",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I have been busy lately.",
+    "meaningJa": "最近ずっと忙しいです",
+    "nuanceEn": "A useful bridge into recent life updates.",
+    "pattern": "I have been + adjective + lately.",
+    "collocations": [
+      "adjective"
+    ],
+    "paraphrase": [
+      "I have been working on ...",
+      "Recently, I ..."
+    ],
+    "contrast": "Hav",
+    "example": "I have been busy lately, so I study in short bursts.",
+    "register": "neutral",
+    "difficulty": 2,
+    "tags": [
+      "core",
+      "daily",
+      "recent",
+      "Daily Actions / Time"
+    ]
+  },
+  {
+    "id": "parla_core_019",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I think this will help.",
+    "meaningJa": "私はこれが役に立つと思います",
+    "nuanceEn": "A core opinion pattern that learners need early and often.",
+    "pattern": "I think + clause.",
+    "collocations": [
+      "clause"
+    ],
+    "paraphrase": [
+      "In my view, ...",
+      "It seems ..."
+    ],
+    "contrast": "Thi",
+    "example": "I think this will help if we keep it simple.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "opinion",
+      "thinking",
+      "Opinions / Uncertainty"
+    ]
+  },
+  {
+    "id": "parla_core_020",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I do not think that is true.",
+    "meaningJa": "私はそれが本当だとは思いません",
+    "nuanceEn": "Lets learners disagree more softly than a blunt no.",
+    "pattern": "I do not think + clause.",
+    "collocations": [
+      "clause"
+    ],
+    "paraphrase": [
+      "I am not sure about that.",
+      "I disagree."
+    ],
+    "contrast": "Thi",
+    "example": "I do not think that is true for everyone.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "opinion",
+      "disagreement",
+      "Opinions / Uncertainty"
+    ]
+  },
+  {
+    "id": "parla_core_021",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "It seems better this way.",
+    "meaningJa": "こちらのほうがよさそうです",
+    "nuanceEn": "Useful when you want to sound less absolute.",
+    "pattern": "It seems + adjective / clause.",
+    "collocations": [
+      "adjective or clause"
+    ],
+    "paraphrase": [
+      "I think ...",
+      "It looks like ..."
+    ],
+    "contrast": "See",
+    "example": "It seems better this way because it is simpler.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "opinion",
+      "softening",
+      "Opinions / Uncertainty"
+    ]
+  },
+  {
+    "id": "parla_core_022",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I am not sure yet.",
+    "meaningJa": "まだよくわかりません",
+    "nuanceEn": "Essential survival language for uncertainty and buying time.",
+    "pattern": "I am not sure + clause / yet.",
+    "collocations": [
+      "clause or timing"
+    ],
+    "paraphrase": [
+      "I do not know yet.",
+      "It depends."
+    ],
+    "contrast": "Not",
+    "example": "I am not sure yet, but I will check tonight.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "opinion",
+      "uncertainty",
+      "Opinions / Uncertainty"
+    ]
+  },
+  {
+    "id": "parla_core_023",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "It depends on the situation.",
+    "meaningJa": "状況によります",
+    "nuanceEn": "Good for nuanced answers without a long explanation.",
+    "pattern": "It depends on + noun.",
+    "collocations": [
+      "noun"
+    ],
+    "paraphrase": [
+      "Maybe.",
+      "I am not sure."
+    ],
+    "contrast": "Dep",
+    "example": "It depends on the situation and how much time we have.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "opinion",
+      "nuance",
+      "Opinions / Uncertainty"
+    ]
+  },
+  {
+    "id": "parla_core_024",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "This is easier than I expected.",
+    "meaningJa": "これは思ったより簡単です",
+    "nuanceEn": "Teaches a reusable comparison frame for many everyday comments.",
+    "pattern": "This is + comparative + than ...",
+    "collocations": [
+      "comparative",
+      "comparison target"
+    ],
+    "paraphrase": [
+      "This is better than ...",
+      "This feels easier."
+    ],
+    "contrast": "Tha",
+    "example": "This is easier than I expected once you get started.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "opinion",
+      "comparison",
+      "Opinions / Uncertainty"
+    ]
+  },
+  {
+    "id": "parla_core_025",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I do not understand.",
+    "meaningJa": "わかりません",
+    "nuanceEn": "A must-have survival line for keeping communication moving.",
+    "pattern": "I do not understand.",
+    "collocations": [],
+    "paraphrase": [
+      "I am not sure what you mean.",
+      "Could you explain that?"
+    ],
+    "contrast": "Ver",
+    "example": "I am sorry, I do not understand.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "survival",
+      "repair",
+      "Repair / Survival"
+    ]
+  },
+  {
+    "id": "parla_core_026",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I did not catch that.",
+    "meaningJa": "今のが聞き取れませんでした",
+    "nuanceEn": "Best when you missed the sound, not necessarily the whole idea.",
+    "pattern": "I did not catch + that / the last part.",
+    "collocations": [
+      "that / the last part"
+    ],
+    "paraphrase": [
+      "I did not hear you.",
+      "Could you say that again?"
+    ],
+    "contrast": "Cat",
+    "example": "Sorry, I did not catch that the first time.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "survival",
+      "listening",
+      "Repair / Survival"
+    ]
+  },
+  {
+    "id": "parla_core_027",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Could you say that again?",
+    "meaningJa": "もう一度言ってもらえますか",
+    "nuanceEn": "A polite repair request that every learner should automate.",
+    "pattern": "Could you + verb + that again?",
+    "collocations": [
+      "verb"
+    ],
+    "paraphrase": [
+      "Can you repeat that?",
+      "Could you speak more slowly?"
+    ],
+    "contrast": "Mor",
+    "example": "Could you say that again a little more slowly?",
+    "register": "polite",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "survival",
+      "repair",
+      "Repair / Survival"
+    ]
+  },
+  {
+    "id": "parla_core_028",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Could you speak more slowly?",
+    "meaningJa": "もう少しゆっくり話してもらえますか",
+    "nuanceEn": "Very useful for live conversation and easy to remember.",
+    "pattern": "Could you + verb + more slowly?",
+    "collocations": [
+      "verb"
+    ],
+    "paraphrase": [
+      "Could you say that again?",
+      "Please slow down."
+    ],
+    "contrast": "Thi",
+    "example": "Could you speak more slowly? I am still learning.",
+    "register": "polite",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "survival",
+      "speed",
+      "Repair / Survival"
+    ]
+  },
+  {
+    "id": "parla_core_029",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "What does this word mean?",
+    "meaningJa": "この単語はどういう意味ですか",
+    "nuanceEn": "A compact question for vocabulary repair in real time.",
+    "pattern": "What does + noun + mean?",
+    "collocations": [
+      "noun"
+    ],
+    "paraphrase": [
+      "What do you mean by ...?",
+      "How do you say ...?"
+    ],
+    "contrast": "Use",
+    "example": "What does this word mean in this sentence?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "survival",
+      "vocabulary",
+      "Repair / Survival"
+    ]
+  },
+  {
+    "id": "parla_core_030",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "How do you say this in English?",
+    "meaningJa": "これは英語で何と言いますか",
+    "nuanceEn": "Directly supports transfer from known ideas into English output.",
+    "pattern": "How do you say + this / X + in English?",
+    "collocations": [
+      "this / X",
+      "language"
+    ],
+    "paraphrase": [
+      "What is this called in English?",
+      "How can I say ...?"
+    ],
+    "contrast": "Use",
+    "example": "How do you say this in English in a casual way?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "survival",
+      "translation",
+      "Repair / Survival"
+    ]
+  },
+  {
+    "id": "parla_core_031",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Where are you from?",
+    "meaningJa": "どこの出身ですか",
+    "nuanceEn": "A classic follow-up question that pairs well with identity cards.",
+    "pattern": "Where are you from?",
+    "collocations": [],
+    "paraphrase": [
+      "Where do you live?",
+      "Are you from ...?"
+    ],
+    "contrast": "Fro",
+    "example": "Where are you from originally?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "question",
+      "conversation",
+      "Conversation Questions"
+    ]
+  },
+  {
+    "id": "parla_core_032",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "What do you do?",
+    "meaningJa": "お仕事は何をしていますか",
+    "nuanceEn": "A compact question for jobs, studies, or everyday roles.",
+    "pattern": "What do you do?",
+    "collocations": [],
+    "paraphrase": [
+      "What do you study?",
+      "What kind of work do you do?"
+    ],
+    "contrast": "Ver",
+    "example": "What do you do, if you do not mind me asking?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "question",
+      "work",
+      "Conversation Questions"
+    ]
+  },
+  {
+    "id": "parla_core_033",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "What do you usually do after work?",
+    "meaningJa": "仕事の後はふだん何をしますか",
+    "nuanceEn": "Builds on the usually pattern and naturally opens longer answers.",
+    "pattern": "What do you usually do + time?",
+    "collocations": [
+      "time"
+    ],
+    "paraphrase": [
+      "What do you often do ...?",
+      "How do you spend ...?"
+    ],
+    "contrast": "Usu",
+    "example": "What do you usually do on weekends?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "question",
+      "daily",
+      "Conversation Questions"
+    ]
+  },
+  {
+    "id": "parla_core_034",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Have you ever been to Hokkaido?",
+    "meaningJa": "北海道に行ったことはありますか",
+    "nuanceEn": "Useful for travel, experience, and curiosity-based conversation.",
+    "pattern": "Have you ever + past participle ...?",
+    "collocations": [
+      "past participle phrase"
+    ],
+    "paraphrase": [
+      "Did you ever ...?",
+      "Do you often ...?"
+    ],
+    "contrast": "Hav",
+    "example": "Have you ever tried learning another language?",
+    "register": "neutral",
+    "difficulty": 2,
+    "tags": [
+      "core",
+      "question",
+      "experience",
+      "Conversation Questions"
+    ]
+  },
+  {
+    "id": "parla_core_035",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Why do you think so?",
+    "meaningJa": "どうしてそう思うのですか",
+    "nuanceEn": "A short way to invite reasons and deeper conversation.",
+    "pattern": "Why do you think + so / that?",
+    "collocations": [
+      "so / that"
+    ],
+    "paraphrase": [
+      "What makes you say that?",
+      "Can you explain why?"
+    ],
+    "contrast": "Thi",
+    "example": "Why do you think so? I am curious.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "question",
+      "opinion",
+      "Conversation Questions"
+    ]
+  },
+  {
+    "id": "parla_core_036",
+    "source": "Parla",
+    "track": "core",
+    "kind": "frame",
+    "headword": "What do you mean by that?",
+    "meaningJa": "それはどういう意味ですか",
+    "nuanceEn": "A helpful repair question that also extends conversation.",
+    "pattern": "What do you mean by + noun / that?",
+    "collocations": [
+      "that / noun"
+    ],
+    "paraphrase": [
+      "What does this word mean?",
+      "Could you explain that?"
+    ],
+    "contrast": "Mea",
+    "example": "What do you mean by that in this context?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "core",
+      "question",
+      "clarification",
+      "Conversation Questions"
+    ]
+  },
+  {
+    "id": "lilt_could-i-get",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "Could I get ...?",
+    "meaningJa": "〜をいただけますか？",
+    "nuanceEn": "Common in service situations.",
+    "pattern": "Could I get + noun",
+    "collocations": [],
+    "paraphrase": [
+      "Can I get ...?"
+    ],
+    "contrast": [
+      "Give me ..."
+    ],
+    "example": "Could I get a refill?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "request"
+    ]
+  },
+  {
+    "id": "lilt_when-you-have-a-second",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "when you have a second",
+    "meaningJa": "少し時間があるときに",
+    "nuanceEn": "",
+    "pattern": "when you have + time",
+    "collocations": [],
+    "paraphrase": [
+      "when you have a minute"
+    ],
+    "contrast": [
+      "right now"
+    ],
+    "example": "Check this when you have a second.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "request"
+    ]
+  },
+  {
+    "id": "lilt_to-go",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "to go",
+    "meaningJa": "持ち帰りで",
+    "nuanceEn": "",
+    "pattern": "to go",
+    "collocations": [],
+    "paraphrase": [
+      "for here / to go"
+    ],
+    "contrast": [
+      "for here"
+    ],
+    "example": "Can I get this to go?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "cafe"
+    ]
+  },
+  {
+    "id": "lilt_whenever-works",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "whenever works",
+    "meaningJa": "いつでも都合がよいときで",
+    "nuanceEn": "",
+    "pattern": "whenever works",
+    "collocations": [],
+    "paraphrase": [
+      "whenever is good"
+    ],
+    "contrast": [
+      "ASAP"
+    ],
+    "example": "No rush, whenever works.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "polite"
+    ]
+  },
+  {
+    "id": "lilt_just-to-make-sure",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "just to make sure",
+    "meaningJa": "念のため確認すると",
+    "nuanceEn": "",
+    "pattern": "just to make sure + clause",
+    "collocations": [],
+    "paraphrase": [
+      "just checking"
+    ],
+    "contrast": [
+      "I assume"
+    ],
+    "example": "Just to make sure, we're meeting at noon?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "clarification"
+    ]
+  },
+  {
+    "id": "lilt_on-the-same-page",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "on the same page",
+    "meaningJa": "認識が一致している",
+    "nuanceEn": "",
+    "pattern": "be on the same page",
+    "collocations": [],
+    "paraphrase": [
+      "aligned"
+    ],
+    "contrast": [
+      "misaligned"
+    ],
+    "example": "I want us on the same page.",
+    "register": "neutral",
+    "difficulty": 2,
+    "tags": [
+      "clarification"
+    ]
+  },
+  {
+    "id": "lilt_run-that-by-me",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "run that by me",
+    "meaningJa": "（案を）聞かせる",
+    "nuanceEn": "",
+    "pattern": "run + idea + by + person",
+    "collocations": [],
+    "paraphrase": [
+      "walk me through that"
+    ],
+    "contrast": [
+      "skip details"
+    ],
+    "example": "Can you run that by me again?",
+    "register": "neutral",
+    "difficulty": 2,
+    "tags": [
+      "clarification"
+    ]
+  },
+  {
+    "id": "lilt_one-more-time",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "one more time",
+    "meaningJa": "もう一度",
+    "nuanceEn": "",
+    "pattern": "one more time",
+    "collocations": [],
+    "paraphrase": [
+      "again"
+    ],
+    "contrast": [
+      "once"
+    ],
+    "example": "Say that one more time.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "clarification"
+    ]
+  },
+  {
+    "id": "lilt_that-makes-sense",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "That makes sense.",
+    "meaningJa": "なるほど、筋が通ってる",
+    "nuanceEn": "",
+    "pattern": "make sense",
+    "collocations": [],
+    "paraphrase": [
+      "I see your point."
+    ],
+    "contrast": [
+      "That doesn't add up."
+    ],
+    "example": "Yeah, that makes sense.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "reaction"
+    ]
+  },
+  {
+    "id": "lilt_didnt-see-that-coming",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "I didn't see that coming.",
+    "meaningJa": "それは予想外だった",
+    "nuanceEn": "",
+    "pattern": "didn't see + event + coming",
+    "collocations": [],
+    "paraphrase": [
+      "That caught me off guard."
+    ],
+    "contrast": [
+      "I expected that."
+    ],
+    "example": "I didn't see that coming.",
+    "register": "neutral",
+    "difficulty": 2,
+    "tags": [
+      "reaction"
+    ]
+  },
+  {
+    "id": "lilt_sounds-fair",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "it sounds fair",
+    "meaningJa": "公平そうだ",
+    "nuanceEn": "",
+    "pattern": "sound + adjective",
+    "collocations": [],
+    "paraphrase": [
+      "seems fair"
+    ],
+    "contrast": [
+      "sounds unfair"
+    ],
+    "example": "It sounds fair to me.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "reaction"
+    ]
+  },
+  {
+    "id": "lilt_good-call",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "Good call.",
+    "meaningJa": "いい判断だね",
+    "nuanceEn": "",
+    "pattern": "good call on + noun/verb-ing",
+    "collocations": [],
+    "paraphrase": [
+      "smart move"
+    ],
+    "contrast": [
+      "bad call"
+    ],
+    "example": "Good call on checking first.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "reaction"
+    ]
+  },
+  {
+    "id": "lilt_if-you-ask-me",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "If you ask me, ...",
+    "meaningJa": "私に言わせれば",
+    "nuanceEn": "",
+    "pattern": "If you ask me + opinion",
+    "collocations": [],
+    "paraphrase": [
+      "In my view"
+    ],
+    "contrast": [
+      "Objectively"
+    ],
+    "example": "If you ask me, we should simplify.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "opinion"
+    ]
+  },
+  {
+    "id": "lilt_easier-to-maintain",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "easier to maintain",
+    "meaningJa": "保守しやすい",
+    "nuanceEn": "",
+    "pattern": "easier to + verb",
+    "collocations": [],
+    "paraphrase": [
+      "easier to support"
+    ],
+    "contrast": [
+      "hard to maintain"
+    ],
+    "example": "This design is easier to maintain.",
+    "register": "neutral",
+    "difficulty": 2,
+    "tags": [
+      "opinion"
+    ]
+  },
+  {
+    "id": "lilt_not-totally-sold",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "I'm not totally sold on ...",
+    "meaningJa": "〜にはまだ乗り気ではない",
+    "nuanceEn": "",
+    "pattern": "not totally sold on + noun/gerund",
+    "collocations": [],
+    "paraphrase": [
+      "I'm not convinced yet."
+    ],
+    "contrast": [
+      "I'm fully on board."
+    ],
+    "example": "I'm not totally sold on adding that feature.",
+    "register": "neutral",
+    "difficulty": 2,
+    "tags": [
+      "opinion"
+    ]
+  },
+  {
+    "id": "lilt_right-now",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "right now",
+    "meaningJa": "今のところは",
+    "nuanceEn": "",
+    "pattern": "right now",
+    "collocations": [],
+    "paraphrase": [
+      "at the moment"
+    ],
+    "contrast": [
+      "later on"
+    ],
+    "example": "Let's skip it right now.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "time"
+    ]
+  },
+  {
+    "id": "lilt_might-be-wrong",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "I might be wrong, but ...",
+    "meaningJa": "違うかもしれないけど",
+    "nuanceEn": "",
+    "pattern": "I might be wrong, but + clause",
+    "collocations": [],
+    "paraphrase": [
+      "I could be mistaken, but ..."
+    ],
+    "contrast": [
+      "I'm certain that ..."
+    ],
+    "example": "I might be wrong, but this seems risky.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "uncertainty"
+    ]
+  },
+  {
+    "id": "lilt_get-the-feeling",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "I get the feeling ...",
+    "meaningJa": "〜な気がする",
+    "nuanceEn": "",
+    "pattern": "get the feeling + clause",
+    "collocations": [],
+    "paraphrase": [
+      "I have a feeling ..."
+    ],
+    "contrast": [
+      "I know for sure ..."
+    ],
+    "example": "I get the feeling plans may change.",
+    "register": "neutral",
+    "difficulty": 2,
+    "tags": [
+      "uncertainty"
+    ]
+  },
+  {
+    "id": "lilt_wait-and-see",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "wait and see",
+    "meaningJa": "様子を見る",
+    "nuanceEn": "",
+    "pattern": "wait and see",
+    "collocations": [],
+    "paraphrase": [
+      "hold off for now"
+    ],
+    "contrast": [
+      "decide now"
+    ],
+    "example": "Let's wait and see.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "uncertainty"
+    ]
+  },
+  {
+    "id": "lilt_lock-anything-in",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "lock anything in",
+    "meaningJa": "（予定を）確定する",
+    "nuanceEn": "",
+    "pattern": "lock + plan + in",
+    "collocations": [],
+    "paraphrase": [
+      "finalize"
+    ],
+    "contrast": [
+      "keep it flexible"
+    ],
+    "example": "Don't lock anything in yet.",
+    "register": "neutral",
+    "difficulty": 2,
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "lilt_how-about-we",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "How about we ...?",
+    "meaningJa": "〜するのはどう？",
+    "nuanceEn": "",
+    "pattern": "How about we + verb",
+    "collocations": [],
+    "paraphrase": [
+      "What if we ...?"
+    ],
+    "contrast": [
+      "Let's definitely ..."
+    ],
+    "example": "How about we start early?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "lilt_wrap-up-by",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "wrap up by ...",
+    "meaningJa": "〜までに終える",
+    "nuanceEn": "",
+    "pattern": "wrap up by + time",
+    "collocations": [],
+    "paraphrase": [
+      "finish by"
+    ],
+    "contrast": [
+      "run over"
+    ],
+    "example": "Let's wrap up by noon.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "lilt_im-free-after",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "I'm free after ...",
+    "meaningJa": "〜以降は空いている",
+    "nuanceEn": "",
+    "pattern": "be free after + time",
+    "collocations": [],
+    "paraphrase": [
+      "I'm available after ..."
+    ],
+    "contrast": [
+      "I'm tied up until ..."
+    ],
+    "example": "I'm free after two.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "lilt_works-for-me",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "that works for me",
+    "meaningJa": "それで大丈夫",
+    "nuanceEn": "",
+    "pattern": "work for + person",
+    "collocations": [],
+    "paraphrase": [
+      "sounds good to me"
+    ],
+    "contrast": [
+      "that won't work for me"
+    ],
+    "example": "Friday works for me.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "lilt_its-been-a-while",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "It's been a while.",
+    "meaningJa": "久しぶりだね",
+    "nuanceEn": "",
+    "pattern": "It's been a while",
+    "collocations": [],
+    "paraphrase": [
+      "Long time no see."
+    ],
+    "contrast": [
+      "We just met."
+    ],
+    "example": "Hey, it's been a while.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "small-talk"
+    ]
+  },
+  {
+    "id": "lilt_been-around",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "Have you been around ...?",
+    "meaningJa": "この辺りにいた？/詳しい？",
+    "nuanceEn": "",
+    "pattern": "been around + place",
+    "collocations": [],
+    "paraphrase": [
+      "Do you live around here?"
+    ],
+    "contrast": [
+      "first time here"
+    ],
+    "example": "Have you been around this area long?",
+    "register": "neutral",
+    "difficulty": 2,
+    "tags": [
+      "small-talk"
+    ]
+  },
+  {
+    "id": "lilt_cleared-up",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "cleared up",
+    "meaningJa": "（天気などが）回復する",
+    "nuanceEn": "",
+    "pattern": "clear up",
+    "collocations": [],
+    "paraphrase": [
+      "brightened up"
+    ],
+    "contrast": [
+      "clouded over"
+    ],
+    "example": "The weather finally cleared up.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "small-talk"
+    ]
+  },
+  {
+    "id": "lilt_which-is-nice",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "which is nice",
+    "meaningJa": "それはいいよね",
+    "nuanceEn": "",
+    "pattern": "which is + adjective",
+    "collocations": [],
+    "paraphrase": [
+      "which is great"
+    ],
+    "contrast": [
+      "which is annoying"
+    ],
+    "example": "It cooled down, which is nice.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "small-talk"
+    ]
+  },
+  {
+    "id": "lilt_could-you-take",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "Could you take a quick look ...?",
+    "meaningJa": "軽く見てもらえますか",
+    "nuanceEn": "",
+    "pattern": "Could you + verb + quick look",
+    "collocations": [],
+    "paraphrase": [
+      "Could you review this?"
+    ],
+    "contrast": [
+      "Review this now."
+    ],
+    "example": "Could you take a quick look at this draft?",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "request"
+    ]
+  },
+  {
+    "id": "lilt_when-you-get-a-chance",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "when you get a chance",
+    "meaningJa": "手が空いたら",
+    "nuanceEn": "",
+    "pattern": "when you get a chance",
+    "collocations": [],
+    "paraphrase": [
+      "when you have a moment"
+    ],
+    "contrast": [
+      "immediately"
+    ],
+    "example": "Reply when you get a chance.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "request"
+    ]
+  },
+  {
+    "id": "lilt_feel-free-to",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "Feel free to ...",
+    "meaningJa": "遠慮なく〜してください",
+    "nuanceEn": "",
+    "pattern": "Feel free to + verb",
+    "collocations": [],
+    "paraphrase": [
+      "Please go ahead and ..."
+    ],
+    "contrast": [
+      "Please avoid ..."
+    ],
+    "example": "Feel free to ask questions.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "request"
+    ]
+  },
+  {
+    "id": "lilt_leave-comments",
+    "source": "Lilt",
+    "track": "core",
+    "kind": "phrase",
+    "headword": "leave comments",
+    "meaningJa": "コメントを残す",
+    "nuanceEn": "",
+    "pattern": "leave comments (in/on)",
+    "collocations": [],
+    "paraphrase": [
+      "add notes"
+    ],
+    "contrast": [
+      "keep silent"
+    ],
+    "example": "Leave comments in the doc.",
+    "register": "neutral",
+    "difficulty": 1,
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "recita_soft_refusal_001",
+    "source": "Recita",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I'm afraid I can't ...",
+    "meaningJa": "soft refusal — You need to say no politely.",
+    "nuanceEn": "A polite refusal starter for many contexts.",
+    "pattern": "I'm afraid I can't ...",
+    "collocations": [
+      "make it tomorrow",
+      "join this week",
+      "help this time"
+    ],
+    "paraphrase": [
+      "I'm afraid I can't make it tomorrow.",
+      "I'm afraid I can't help this time."
+    ],
+    "contrast": [],
+    "example": "I'm afraid I can't make it tomorrow.",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "soft_refusal",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_refusal_002",
+    "source": "Recita",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I may not be able to ...",
+    "meaningJa": "soft refusal — You want to decline without sounding harsh.",
+    "nuanceEn": "Useful when you want to sound flexible and polite.",
+    "pattern": "I may not be able to ...",
+    "collocations": [
+      "come by then",
+      "finish this today",
+      "take that on"
+    ],
+    "paraphrase": [
+      "I may not be able to come by then.",
+      "I may not be able to take that on."
+    ],
+    "contrast": [],
+    "example": "I may not be able to come by then.",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "soft_refusal",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_refusal_003",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "I don't think I can make tomorrow.",
+    "meaningJa": "soft refusal — Tomorrow does not work for you.",
+    "nuanceEn": "Softens refusal with uncertainty.",
+    "pattern": "I don't think I can ...",
+    "collocations": [
+      "make tomorrow",
+      "join this call",
+      "finish tonight"
+    ],
+    "paraphrase": [
+      "I don't think I can join this call.",
+      "I don't think I can finish tonight."
+    ],
+    "contrast": [],
+    "example": "I don't think I can join this call.",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "soft_refusal",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_refusal_004",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "I'm afraid I can't make it this week.",
+    "meaningJa": "soft refusal — This week is impossible for you.",
+    "nuanceEn": "Schedule refusal that still sounds respectful.",
+    "pattern": "I'm afraid I can't ...",
+    "collocations": [
+      "make it this week",
+      "join on Friday",
+      "do that today"
+    ],
+    "paraphrase": [
+      "I'm afraid I can't join on Friday.",
+      "I'm afraid I can't do that today."
+    ],
+    "contrast": [],
+    "example": "I'm afraid I can't join on Friday.",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "soft_refusal",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_refusal_005",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "I'm sorry, but I can't commit to that right now.",
+    "meaningJa": "soft refusal — Someone asks for a commitment.",
+    "nuanceEn": "A polite boundary when commitment is requested.",
+    "pattern": "I'm sorry, but I can't ...",
+    "collocations": [
+      "commit to that right now",
+      "promise that yet",
+      "take this on today"
+    ],
+    "paraphrase": [
+      "I'm sorry, but I can't promise that yet.",
+      "I'm sorry, but I can't take this on today."
+    ],
+    "contrast": [],
+    "example": "I'm sorry, but I can't promise that yet.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "soft_refusal",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_refusal_006",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "I won't be able to make Friday.",
+    "meaningJa": "soft refusal — Friday is not possible.",
+    "nuanceEn": "Direct but still polite.",
+    "pattern": "I won't be able to ...",
+    "collocations": [
+      "make Friday",
+      "join this session",
+      "stay late"
+    ],
+    "paraphrase": [
+      "I won't be able to join this session.",
+      "I won't be able to stay late."
+    ],
+    "contrast": [],
+    "example": "I won't be able to join this session.",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "soft_refusal",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_refusal_007",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "I wish I could, but I can't today.",
+    "meaningJa": "soft refusal — You want to refuse warmly.",
+    "nuanceEn": "Adds empathy before refusal.",
+    "pattern": "I wish I could, but I ...",
+    "collocations": [
+      "can't today",
+      "can't this week",
+      "can't right now"
+    ],
+    "paraphrase": [
+      "I wish I could, but I can't this week.",
+      "I wish I could, but I can't right now."
+    ],
+    "contrast": [],
+    "example": "I wish I could, but I can't this week.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "soft_refusal",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_refusal_008",
+    "source": "Recita",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I'd love to, but ...",
+    "meaningJa": "soft refusal — You want a friendly refusal.",
+    "nuanceEn": "Friendly refusal frame.",
+    "pattern": "I'd love to, but ...",
+    "collocations": [
+      "I can't make it",
+      "I have another plan",
+      "it won't work today"
+    ],
+    "paraphrase": [
+      "I'd love to, but I can't make it.",
+      "I'd love to, but it won't work today."
+    ],
+    "contrast": [],
+    "example": "I'd love to, but I can't make it.",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "soft_refusal",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_refusal_009",
+    "source": "Recita",
+    "track": "core",
+    "kind": "pair",
+    "headword": "I'm afraid I can't make Friday.",
+    "meaningJa": "reply with soft refusal — Friday does not work for you.",
+    "nuanceEn": "One-turn scheduling reply.",
+    "pattern": "I'm afraid I can't ...",
+    "collocations": [
+      "make Friday",
+      "do tomorrow",
+      "join then"
+    ],
+    "paraphrase": [
+      "I'm afraid I can't do Friday.",
+      "I'm afraid I can't join then."
+    ],
+    "contrast": [],
+    "example": "I'm afraid I can't do Friday.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "soft_refusal",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_refusal_010",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "I don't think that's going to work for me.",
+    "meaningJa": "soft refusal — A plan does not fit your situation.",
+    "nuanceEn": "Useful for declining proposals.",
+    "pattern": "I don't think ... is going to work",
+    "collocations": [
+      "that's going to work for me",
+      "this timing will work",
+      "that option will help"
+    ],
+    "paraphrase": [
+      "I don't think this timing will work.",
+      "I don't think that option will help."
+    ],
+    "contrast": [],
+    "example": "I don't think this timing will work.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "soft_refusal",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_refusal_011",
+    "source": "Recita",
+    "track": "core",
+    "kind": "pair",
+    "headword": "I wish I could, but I can't take it today.",
+    "meaningJa": "reply with soft refusal — You need to decline while staying warm.",
+    "nuanceEn": "Empathy + boundary in one short reply.",
+    "pattern": "I wish I could, but I ...",
+    "collocations": [
+      "can't take it today",
+      "can't handle this week",
+      "can't commit right now"
+    ],
+    "paraphrase": [
+      "I wish I could, but I can't handle this week.",
+      "I wish I could, but I can't commit right now."
+    ],
+    "contrast": [],
+    "example": "I wish I could, but I can't handle this week.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "soft_refusal",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_clarification_001",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "Could you say that again?",
+    "meaningJa": "clarification — You did not catch what they said.",
+    "nuanceEn": "Core clarification sentence.",
+    "pattern": "Could you ...?",
+    "collocations": [
+      "say that again",
+      "repeat that slowly",
+      "go over that once more"
+    ],
+    "paraphrase": [
+      "Could you repeat that slowly?",
+      "Could you go over that once more?"
+    ],
+    "contrast": [],
+    "example": "Could you repeat that slowly?",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "clarification",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_clarification_002",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "What do you mean by that?",
+    "meaningJa": "clarification — You want meaning explained.",
+    "nuanceEn": "Checks meaning directly.",
+    "pattern": "What do you mean by ...?",
+    "collocations": [
+      "that",
+      "this part",
+      "that term"
+    ],
+    "paraphrase": [
+      "What do you mean by this part?",
+      "What do you mean by that term?"
+    ],
+    "contrast": [],
+    "example": "What do you mean by this part?",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "clarification",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_clarification_003",
+    "source": "Recita",
+    "track": "core",
+    "kind": "frame",
+    "headword": "So you mean ...?",
+    "meaningJa": "clarification — You want to confirm understanding.",
+    "nuanceEn": "Paraphrase check frame.",
+    "pattern": "So you mean ...?",
+    "collocations": [
+      "we should wait",
+      "it starts at nine",
+      "this is optional"
+    ],
+    "paraphrase": [
+      "So you mean we should wait?",
+      "So you mean this is optional?"
+    ],
+    "contrast": [],
+    "example": "So you mean we should wait?",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "clarification",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_clarification_004",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "Sorry, I didn't catch that.",
+    "meaningJa": "clarification — You missed what was said.",
+    "nuanceEn": "Quick apology + clarification.",
+    "pattern": "Sorry, I didn't ...",
+    "collocations": [
+      "catch that",
+      "hear the last part",
+      "get your point"
+    ],
+    "paraphrase": [
+      "Sorry, I didn't hear the last part.",
+      "Sorry, I didn't get your point."
+    ],
+    "contrast": [],
+    "example": "Sorry, I didn't hear the last part.",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "clarification",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_clarification_005",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "Could you speak a little more slowly?",
+    "meaningJa": "clarification — The speaker is too fast.",
+    "nuanceEn": "Pacing request.",
+    "pattern": "Could you ... more slowly?",
+    "collocations": [
+      "speak a little",
+      "say that",
+      "go through that"
+    ],
+    "paraphrase": [
+      "Could you say that more slowly?",
+      "Could you go through that more slowly?"
+    ],
+    "contrast": [],
+    "example": "Could you say that more slowly?",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "clarification",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_clarification_006",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "Just to confirm, the deadline is Monday?",
+    "meaningJa": "clarification — You want to check a key detail.",
+    "nuanceEn": "Useful confirmation opener.",
+    "pattern": "Just to confirm, ...?",
+    "collocations": [
+      "the deadline is Monday",
+      "we meet at two",
+      "this is final"
+    ],
+    "paraphrase": [
+      "Just to confirm, we meet at two?",
+      "Just to confirm, this is final?"
+    ],
+    "contrast": [],
+    "example": "Just to confirm, we meet at two?",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "clarification",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_clarification_007",
+    "source": "Recita",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Do you mean ...?",
+    "meaningJa": "clarification — You need detail precision.",
+    "nuanceEn": "Very short check pattern.",
+    "pattern": "Do you mean ...?",
+    "collocations": [
+      "the first option",
+      "next week",
+      "the updated file"
+    ],
+    "paraphrase": [
+      "Do you mean next week?",
+      "Do you mean the updated file?"
+    ],
+    "contrast": [],
+    "example": "Do you mean next week?",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "clarification",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_clarification_008",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "Can you give me an example?",
+    "meaningJa": "clarification — You need concrete detail.",
+    "nuanceEn": "Moves from abstract to concrete.",
+    "pattern": "Can you give me ...?",
+    "collocations": [
+      "an example",
+      "one case",
+      "a quick sample"
+    ],
+    "paraphrase": [
+      "Can you give me one case?",
+      "Can you give me a quick sample?"
+    ],
+    "contrast": [],
+    "example": "Can you give me one case?",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "clarification",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_clarification_009",
+    "source": "Recita",
+    "track": "core",
+    "kind": "pair",
+    "headword": "Sorry, what do you mean by align here?",
+    "meaningJa": "clarification response — A vague word is used.",
+    "nuanceEn": "Pair bridge toward interaction.",
+    "pattern": "Sorry, what do you mean by ...?",
+    "collocations": [
+      "align here",
+      "optimize here",
+      "finalize here"
+    ],
+    "paraphrase": [
+      "Sorry, what do you mean by optimize here?",
+      "Sorry, what do you mean by finalize here?"
+    ],
+    "contrast": [],
+    "example": "Sorry, what do you mean by optimize here?",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "clarification",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_clarification_010",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "Could you walk me through that?",
+    "meaningJa": "clarification — You need step-by-step explanation.",
+    "nuanceEn": "Useful for process clarification.",
+    "pattern": "Could you ...?",
+    "collocations": [
+      "walk me through that",
+      "explain that part",
+      "show me the steps"
+    ],
+    "paraphrase": [
+      "Could you explain that part?",
+      "Could you show me the steps?"
+    ],
+    "contrast": [],
+    "example": "Could you explain that part?",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "clarification",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_clarification_011",
+    "source": "Recita",
+    "track": "core",
+    "kind": "pair",
+    "headword": "Just to confirm, do you mean after today’s meeting?",
+    "meaningJa": "clarification response — Timing is unclear and you need precision.",
+    "nuanceEn": "Quick timing check with a reusable confirmation frame.",
+    "pattern": "Just to confirm, do you mean ...?",
+    "collocations": [
+      "after today’s meeting",
+      "after lunch",
+      "after the client call"
+    ],
+    "paraphrase": [
+      "Just to confirm, do you mean after lunch?",
+      "Just to confirm, do you mean after the client call?"
+    ],
+    "contrast": [],
+    "example": "Just to confirm, do you mean after lunch?",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "clarification",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_polite_request_001",
+    "source": "Recita",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Could you ...?",
+    "meaningJa": "polite request — You want someone to do something.",
+    "nuanceEn": "Core request frame.",
+    "pattern": "Could you ...?",
+    "collocations": [
+      "send the file",
+      "check this quickly",
+      "share your notes"
+    ],
+    "paraphrase": [
+      "Could you send the file?",
+      "Could you check this quickly?"
+    ],
+    "contrast": [],
+    "example": "Could you send the file?",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "polite_request",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_polite_request_002",
+    "source": "Recita",
+    "track": "core",
+    "kind": "frame",
+    "headword": "Would you mind ...ing?",
+    "meaningJa": "polite request — You want an extra-polite request.",
+    "nuanceEn": "Very polite frame.",
+    "pattern": "Would you mind ...ing?",
+    "collocations": [
+      "sending that again",
+      "waiting a minute",
+      "explaining this part"
+    ],
+    "paraphrase": [
+      "Would you mind sending that again?",
+      "Would you mind waiting a minute?"
+    ],
+    "contrast": [],
+    "example": "Would you mind sending that again?",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "polite_request",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_polite_request_003",
+    "source": "Recita",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I was wondering if ...",
+    "meaningJa": "polite request — You want a soft indirect request.",
+    "nuanceEn": "Softens asks significantly.",
+    "pattern": "I was wondering if ...",
+    "collocations": [
+      "you could help me",
+      "we could reschedule",
+      "you can review this"
+    ],
+    "paraphrase": [
+      "I was wondering if you could help me.",
+      "I was wondering if we could reschedule."
+    ],
+    "contrast": [],
+    "example": "I was wondering if you could help me.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "polite_request",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_polite_request_004",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "Could you send me the latest file?",
+    "meaningJa": "polite request — You need the updated file.",
+    "nuanceEn": "Frequent workplace request.",
+    "pattern": "Could you ...?",
+    "collocations": [
+      "send me the latest file",
+      "forward that email",
+      "share the link"
+    ],
+    "paraphrase": [
+      "Could you forward that email?",
+      "Could you share the link?"
+    ],
+    "contrast": [],
+    "example": "Could you forward that email?",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "polite_request",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_polite_request_005",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "Would you mind taking a quick look?",
+    "meaningJa": "polite request — You want feedback briefly.",
+    "nuanceEn": "Request for lightweight review.",
+    "pattern": "Would you mind ...ing?",
+    "collocations": [
+      "taking a quick look",
+      "checking this section",
+      "reviewing this today"
+    ],
+    "paraphrase": [
+      "Would you mind checking this section?",
+      "Would you mind reviewing this today?"
+    ],
+    "contrast": [],
+    "example": "Would you mind checking this section?",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "polite_request",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_polite_request_006",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "I was wondering if we could move this to tomorrow.",
+    "meaningJa": "polite request — You need to reschedule.",
+    "nuanceEn": "Soft schedule change request.",
+    "pattern": "I was wondering if we could ...",
+    "collocations": [
+      "move this to tomorrow",
+      "start a bit later",
+      "switch the order"
+    ],
+    "paraphrase": [
+      "I was wondering if we could start a bit later.",
+      "I was wondering if we could switch the order."
+    ],
+    "contrast": [],
+    "example": "I was wondering if we could start a bit later.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "polite_request",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_polite_request_007",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "Could you help me with this part?",
+    "meaningJa": "polite request — You need assistance on one part.",
+    "nuanceEn": "Compact help request.",
+    "pattern": "Could you help me with ...?",
+    "collocations": [
+      "this part",
+      "the setup",
+      "the final check"
+    ],
+    "paraphrase": [
+      "Could you help me with the setup?",
+      "Could you help me with the final check?"
+    ],
+    "contrast": [],
+    "example": "Could you help me with the setup?",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "polite_request",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_polite_request_008",
+    "source": "Recita",
+    "track": "core",
+    "kind": "pair",
+    "headword": "Great, could you share your screen?",
+    "meaningJa": "polite request response — You ask for a simple action.",
+    "nuanceEn": "Pair-style operational request.",
+    "pattern": "Could you ...?",
+    "collocations": [
+      "share your screen",
+      "zoom in a little",
+      "open page two"
+    ],
+    "paraphrase": [
+      "Could you zoom in a little?",
+      "Could you open page two?"
+    ],
+    "contrast": [],
+    "example": "Could you zoom in a little?",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "polite_request",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_polite_request_009",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "Would it be possible to start five minutes later?",
+    "meaningJa": "polite request — You need a small schedule adjustment.",
+    "nuanceEn": "High-politeness request style.",
+    "pattern": "Would it be possible to ...?",
+    "collocations": [
+      "start five minutes later",
+      "push this to next week",
+      "get one more day"
+    ],
+    "paraphrase": [
+      "Would it be possible to push this to next week?",
+      "Would it be possible to get one more day?"
+    ],
+    "contrast": [],
+    "example": "Would it be possible to push this to next week?",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "polite_request",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_polite_request_010",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "Could you let me know by noon?",
+    "meaningJa": "polite request — You need an answer by a time.",
+    "nuanceEn": "Clear request with deadline.",
+    "pattern": "Could you ... by ...?",
+    "collocations": [
+      "let me know by noon",
+      "send it by today",
+      "confirm by Friday"
+    ],
+    "paraphrase": [
+      "Could you send it by today?",
+      "Could you confirm by Friday?"
+    ],
+    "contrast": [],
+    "example": "Could you send it by today?",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "polite_request",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_polite_request_011",
+    "source": "Recita",
+    "track": "core",
+    "kind": "pair",
+    "headword": "Thanks. Could you let me know by three?",
+    "meaningJa": "polite request response — You need a clear but polite deadline.",
+    "nuanceEn": "Time-bound ask that stays lightweight and polite.",
+    "pattern": "Could you ... by ...?",
+    "collocations": [
+      "let me know by three",
+      "send the update by tonight",
+      "confirm by tomorrow noon"
+    ],
+    "paraphrase": [
+      "Could you send the update by tonight?",
+      "Could you confirm by tomorrow noon?"
+    ],
+    "contrast": [],
+    "example": "Could you send the update by tonight?",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "polite_request",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_opinion_001",
+    "source": "Recita",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I'm not sure ...",
+    "meaningJa": "soft opinion — You want to express uncertainty.",
+    "nuanceEn": "Core soft-opinion frame.",
+    "pattern": "I'm not sure ...",
+    "collocations": [
+      "this is the best option",
+      "that will work",
+      "we need that feature"
+    ],
+    "paraphrase": [
+      "I'm not sure this is the best option.",
+      "I'm not sure that will work."
+    ],
+    "contrast": [],
+    "example": "I'm not sure this is the best option.",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "soft_opinion",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_opinion_002",
+    "source": "Recita",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I think ...",
+    "meaningJa": "soft opinion — You share your view gently.",
+    "nuanceEn": "Neutral opinion starter.",
+    "pattern": "I think ...",
+    "collocations": [
+      "we should wait",
+      "this is enough",
+      "we can simplify this"
+    ],
+    "paraphrase": [
+      "I think we should wait.",
+      "I think we can simplify this."
+    ],
+    "contrast": [],
+    "example": "I think we should wait.",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "soft_opinion",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_opinion_003",
+    "source": "Recita",
+    "track": "core",
+    "kind": "frame",
+    "headword": "I'm not convinced ...",
+    "meaningJa": "soft disagreement — You doubt a proposal.",
+    "nuanceEn": "Soft disagreement frame.",
+    "pattern": "I'm not convinced ...",
+    "collocations": [
+      "this will solve it",
+      "that is necessary",
+      "we need to rush"
+    ],
+    "paraphrase": [
+      "I'm not convinced this will solve it.",
+      "I'm not convinced we need to rush."
+    ],
+    "contrast": [],
+    "example": "I'm not convinced this will solve it.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "soft_opinion",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_opinion_004",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "I'm not sure this is the right timing.",
+    "meaningJa": "soft opinion — Timing seems off.",
+    "nuanceEn": "Gentle concern about timing/fit.",
+    "pattern": "I'm not sure ...",
+    "collocations": [
+      "this is the right timing",
+      "that approach will scale",
+      "this is clear enough"
+    ],
+    "paraphrase": [
+      "I'm not sure that approach will scale.",
+      "I'm not sure this is clear enough."
+    ],
+    "contrast": [],
+    "example": "I'm not sure that approach will scale.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "soft_opinion",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_opinion_005",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "I think we should keep it simple.",
+    "meaningJa": "soft opinion — You recommend a simpler path.",
+    "nuanceEn": "Constructive and practical tone.",
+    "pattern": "I think we should ...",
+    "collocations": [
+      "keep it simple",
+      "start smaller",
+      "test this first"
+    ],
+    "paraphrase": [
+      "I think we should start smaller.",
+      "I think we should test this first."
+    ],
+    "contrast": [],
+    "example": "I think we should start smaller.",
+    "register": "spoken",
+    "difficulty": 1,
+    "tags": [
+      "soft_opinion",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_opinion_006",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "I'm not convinced that this will work.",
+    "meaningJa": "soft disagreement — You doubt plan effectiveness.",
+    "nuanceEn": "Polite but clear disagreement.",
+    "pattern": "I'm not convinced that ...",
+    "collocations": [
+      "this will work",
+      "that is realistic",
+      "this is worth it"
+    ],
+    "paraphrase": [
+      "I'm not convinced that is realistic.",
+      "I'm not convinced this is worth it."
+    ],
+    "contrast": [],
+    "example": "I'm not convinced that is realistic.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "soft_opinion",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_opinion_007",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "From my side, this feels a bit risky.",
+    "meaningJa": "soft opinion — You need to show concern diplomatically.",
+    "nuanceEn": "Frames concern as personal perspective.",
+    "pattern": "From my side, this feels ...",
+    "collocations": [
+      "a bit risky",
+      "too rushed",
+      "hard to maintain"
+    ],
+    "paraphrase": [
+      "From my side, this feels too rushed.",
+      "From my side, this feels hard to maintain."
+    ],
+    "contrast": [],
+    "example": "From my side, this feels too rushed.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "soft_opinion",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_opinion_008",
+    "source": "Recita",
+    "track": "core",
+    "kind": "pair",
+    "headword": "I'm not sure we're ready for that.",
+    "meaningJa": "soft disagreement response — You need to push back politely.",
+    "nuanceEn": "Short pushback in a one-turn exchange.",
+    "pattern": "I'm not sure ...",
+    "collocations": [
+      "we're ready for that",
+      "this is the best timing",
+      "we can finish all of it"
+    ],
+    "paraphrase": [
+      "I'm not sure this is the best timing.",
+      "I'm not sure we can finish all of it."
+    ],
+    "contrast": [],
+    "example": "I'm not sure this is the best timing.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "soft_opinion",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_opinion_009",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "I see your point, but I have a different view.",
+    "meaningJa": "soft disagreement — You disagree while acknowledging others.",
+    "nuanceEn": "Balances respect and disagreement.",
+    "pattern": "I see your point, but ...",
+    "collocations": [
+      "I have a different view",
+      "I would approach this differently",
+      "I still have concerns"
+    ],
+    "paraphrase": [
+      "I see your point, but I would approach this differently.",
+      "I see your point, but I still have concerns."
+    ],
+    "contrast": [],
+    "example": "I see your point, but I would approach this differently.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "soft_opinion",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_opinion_010",
+    "source": "Recita",
+    "track": "core",
+    "kind": "sentence",
+    "headword": "My sense is that we should wait a little.",
+    "meaningJa": "soft opinion — You suggest delaying action.",
+    "nuanceEn": "Useful low-ego opinion form.",
+    "pattern": "My sense is that ...",
+    "collocations": [
+      "we should wait a little",
+      "we need more data",
+      "this can be simplified"
+    ],
+    "paraphrase": [
+      "My sense is that we need more data.",
+      "My sense is that this can be simplified."
+    ],
+    "contrast": [],
+    "example": "My sense is that we need more data.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "soft_opinion",
+      "oral"
+    ]
+  },
+  {
+    "id": "recita_soft_opinion_011",
+    "source": "Recita",
+    "track": "core",
+    "kind": "pair",
+    "headword": "I see your point, but I still have concerns about that.",
+    "meaningJa": "soft disagreement response — You need to push back without escalating tone.",
+    "nuanceEn": "Acknowledges the other side before gentle disagreement.",
+    "pattern": "I see your point, but ...",
+    "collocations": [
+      "I still have concerns about that",
+      "I would test this first",
+      "I'm not convinced we should rush"
+    ],
+    "paraphrase": [
+      "I see your point, but I would test this first.",
+      "I see your point, but I'm not convinced we should rush."
+    ],
+    "contrast": [],
+    "example": "I see your point, but I would test this first.",
+    "register": "spoken",
+    "difficulty": 2,
+    "tags": [
+      "soft_opinion",
+      "oral"
+    ]
+  }
+]

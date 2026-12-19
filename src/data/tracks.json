@@ -1,0 +1,3838 @@
+{
+  "toeic990": [
+    {
+      "id": "t990_001",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "commensurate",
+      "ipa": "/kəˈmen.sə.rət/",
+      "stress": "com-MEN-su-rate",
+      "meaningJa": "（程度・量などが）釣り合った、見合った",
+      "nuanceEn": "Proportional in size, value, or importance (+ with).",
+      "collocations": [
+        "commensurate with experience",
+        "commensurate compensation"
+      ],
+      "paraphrase": [
+        "proportionate",
+        "corresponding"
+      ],
+      "contrast": [
+        "adequate（最低限十分）"
+      ],
+      "example": "The bonus will be commensurate with your quarterly performance.",
+      "cloze": "Compensation will be ____ with the candidate's industry experience.",
+      "clozeAnswer": "commensurate",
+      "clozeNote": "be commensurate with ~（〜に見合った）はPart 5の定番コロケーション。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "prep",
+        "salary"
+      ]
+    },
+    {
+      "id": "t990_002",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "waive",
+      "ipa": "/weɪv/",
+      "stress": "WAIVE",
+      "meaningJa": "（権利・要件・手数料を）免除する、放棄する",
+      "nuanceEn": "Voluntarily give up a right, claim, or fee.",
+      "collocations": [
+        "waive the fee",
+        "waive a requirement"
+      ],
+      "paraphrase": [
+        "exempt from",
+        "forgo"
+      ],
+      "contrast": [
+        "revoke（取り消す）"
+      ],
+      "example": "Annual membership fees will be waived for accounts above the threshold.",
+      "cloze": "The bank agreed to ____ the late fee as a one-time courtesy.",
+      "clozeAnswer": "waive",
+      "clozeNote": "手数料・要件の免除は waive（wave と混同注意）。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "contract",
+        "finance"
+      ]
+    },
+    {
+      "id": "t990_003",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "stringent",
+      "ipa": "/ˈstrɪn.dʒənt/",
+      "stress": "STRIN-gent",
+      "meaningJa": "（規則・基準が）非常に厳しい、厳格な",
+      "nuanceEn": "Strictly enforced regulations or standards.",
+      "collocations": [
+        "stringent regulations",
+        "stringent safety standards"
+      ],
+      "paraphrase": [
+        "rigorous",
+        "strict"
+      ],
+      "contrast": [
+        "harsh（過酷な・感情的）"
+      ],
+      "example": "All suppliers must comply with our stringent quality-control standards.",
+      "cloze": "Medical devices must pass ____ testing before market approval.",
+      "clozeAnswer": "stringent",
+      "clozeNote": "規則・基準の厳格さには stringent / rigorous が最頻出。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "compliance",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_004",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "supersede",
+      "ipa": "/ˌsuː.pərˈsiːd/",
+      "stress": "su-per-SEDE",
+      "meaningJa": "（古い規則・契約・製品に）取って代わる",
+      "nuanceEn": "Replace something older, making it no longer valid.",
+      "collocations": [
+        "supersede the previous policy",
+        "supersede an earlier edition"
+      ],
+      "paraphrase": [
+        "replace",
+        "override"
+      ],
+      "contrast": [
+        "precede（先行する）"
+      ],
+      "example": "This revised manual supersedes all prior instructions dated before May.",
+      "cloze": "The updated handbook ____ all previous editions issued prior to June.",
+      "clozeAnswer": "supersedes",
+      "clozeNote": "三人称単数 supersedes。規約改定文で頻出。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "contract",
+        "derivation"
+      ]
+    },
+    {
+      "id": "t990_005",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "contingency",
+      "ipa": "/kənˈtɪn.dʒən.si/",
+      "stress": "con-TIN-gen-cy",
+      "meaningJa": "不測の事態、緊急時の予備（計画・予算）",
+      "nuanceEn": "A possible future event requiring a backup plan.",
+      "collocations": [
+        "contingency plan",
+        "contingency fund"
+      ],
+      "paraphrase": [
+        "emergency reserve",
+        "backup measure"
+      ],
+      "contrast": [
+        "probability（確率）"
+      ],
+      "example": "The project budget includes a ten-percent contingency for shipping delays.",
+      "cloze": "Management drafted a ____ plan in case the primary supplier fails.",
+      "clozeAnswer": "contingency",
+      "clozeNote": "contingency plan / fund のセットで瞬時に反応する。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "planning",
+        "finance"
+      ]
+    },
+    {
+      "id": "t990_006",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "stipulate",
+      "ipa": "/ˈstɪp.jə.leɪt/",
+      "stress": "STIP-u-late",
+      "meaningJa": "（契約・規定で）明記する、条件として定める",
+      "nuanceEn": "Specify a requirement formally in an agreement.",
+      "collocations": [
+        "stipulate in the contract",
+        "as stipulated"
+      ],
+      "paraphrase": [
+        "specify",
+        "mandate"
+      ],
+      "contrast": [
+        "speculate（推測する）"
+      ],
+      "example": "The lease stipulates that tenants must give sixty days' notice.",
+      "cloze": "The agreement clearly ____ that invoices are payable within 30 days.",
+      "clozeAnswer": "stipulates",
+      "clozeNote": "stipulate that ...（〜と明記する）。speculate と見分け注意。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "contract",
+        "confusable"
+      ]
+    },
+    {
+      "id": "t990_007",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "discrepancy",
+      "ipa": "/dɪˈskrep.ən.si/",
+      "stress": "dis-CREP-an-cy",
+      "meaningJa": "（帳簿・数値・報告の）食い違い、不一致",
+      "nuanceEn": "Unexpected difference between two figures that should match.",
+      "collocations": [
+        "billing discrepancy",
+        "resolve a discrepancy"
+      ],
+      "paraphrase": [
+        "inconsistency",
+        "mismatch"
+      ],
+      "contrast": [
+        "defect（欠陥）"
+      ],
+      "example": "Accounting flagged a minor discrepancy between the invoice and the receipt.",
+      "cloze": "Please report any ____ between the shipment count and the packing slip.",
+      "clozeAnswer": "discrepancy",
+      "clozeNote": "between A and B と共に使う数値・記録の食い違い。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "finance",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_008",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "reconcile",
+      "ipa": "/ˈrek.ən.saɪl/",
+      "stress": "REC-on-cile",
+      "meaningJa": "（帳簿を）照合する、（対立を）調停する",
+      "nuanceEn": "Make financial records agree, or resolve differences.",
+      "collocations": [
+        "reconcile accounts",
+        "reconcile differences"
+      ],
+      "paraphrase": [
+        "balance",
+        "align"
+      ],
+      "contrast": [
+        "compromise（妥協する）"
+      ],
+      "example": "Please reconcile this month's ledger before the audit begins.",
+      "cloze": "The finance team must ____ all corporate card statements by Friday.",
+      "clozeAnswer": "reconcile",
+      "clozeNote": "会計文脈では「照合して一致させる」。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "polysemy",
+        "finance"
+      ]
+    },
+    {
+      "id": "t990_009",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "curtail",
+      "ipa": "/kɜːrˈteɪl/",
+      "stress": "cur-TAIL",
+      "meaningJa": "（支出・時間・規模を）削減する、縮小する",
+      "nuanceEn": "Reduce or impose a restriction on spending or hours.",
+      "collocations": [
+        "curtail expenses",
+        "curtail operating hours"
+      ],
+      "paraphrase": [
+        "cut back",
+        "scale down"
+      ],
+      "contrast": [
+        "suspend（一時停止する）"
+      ],
+      "example": "To offset rising fuel costs, the carrier plans to curtail regional flights.",
+      "cloze": "The municipality had to ____ library hours due to budget cuts.",
+      "clozeAnswer": "curtail",
+      "clozeNote": "完全停止(suspend)ではなく縮小・削減(curtail)。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "finance",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_010",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "expedite",
+      "ipa": "/ˈek.spə.daɪt/",
+      "stress": "EX-pe-dite",
+      "meaningJa": "（処理・発送を）迅速化する、促進する",
+      "nuanceEn": "Make a process or delivery happen sooner.",
+      "collocations": [
+        "expedite the process",
+        "expedite shipping"
+      ],
+      "paraphrase": [
+        "accelerate",
+        "fast-track"
+      ],
+      "contrast": [
+        "extend（延長する）"
+      ],
+      "example": "We paid a surcharge to expedite customs clearance for the prototype.",
+      "cloze": "Submitting digital forms will significantly ____ reimbursement processing.",
+      "clozeAnswer": "expedite",
+      "clozeNote": "Part 7の言い換えで speed up / accelerate に化けやすい。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "logistics",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_011",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "tentative",
+      "ipa": "/ˈten.tə.tɪv/",
+      "stress": "TEN-ta-tive",
+      "meaningJa": "暫定的な、仮の（変更の余地がある）",
+      "nuanceEn": "Not yet finalized; subject to change.",
+      "collocations": [
+        "tentative agreement",
+        "tentative schedule"
+      ],
+      "paraphrase": [
+        "provisional",
+        "preliminary"
+      ],
+      "contrast": [
+        "definitive（確定的な）"
+      ],
+      "example": "Here is a tentative itinerary pending confirmation from the venue.",
+      "cloze": "We have set a ____ launch date of October 12, pending QA sign-off.",
+      "clozeAnswer": "tentative",
+      "clozeNote": "pending（〜待ち）と共起しやすい。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "scheduling",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_012",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "adjacent",
+      "ipa": "/əˈdʒeɪ.sənt/",
+      "stress": "ad-JA-cent",
+      "meaningJa": "隣接した、すぐ隣の（+ to）",
+      "nuanceEn": "Next to or adjoining another building or area.",
+      "collocations": [
+        "adjacent to the station",
+        "adjacent building"
+      ],
+      "paraphrase": [
+        "next to",
+        "adjoining"
+      ],
+      "contrast": [
+        "nearby（近くにあるが接しない）"
+      ],
+      "example": "Parking is free in the lot adjacent to the conference center.",
+      "cloze": "The new cafeteria is located directly ____ to the main lobby.",
+      "clozeAnswer": "adjacent",
+      "clozeNote": "前置詞 to が直後に来るのが最大の目印。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "prep",
+        "part5"
+      ]
+    },
+    {
+      "id": "t990_013",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "solicit",
+      "ipa": "/səˈlɪs.ɪt/",
+      "stress": "so-LIC-it",
+      "meaningJa": "（意見・支援・応募を）求める、募る",
+      "nuanceEn": "Ask formally for feedback, bids, or donations.",
+      "collocations": [
+        "solicit feedback",
+        "solicit bids"
+      ],
+      "paraphrase": [
+        "seek",
+        "invite"
+      ],
+      "contrast": [
+        "recruit（人材を募集する）"
+      ],
+      "example": "The committee is soliciting proposals from local architecture firms.",
+      "cloze": "The city is currently ____ bids from qualified civil contractors.",
+      "clozeAnswer": "soliciting",
+      "clozeNote": "feedback / proposals / bids を目的語に取る。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "procurement",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_014",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "lucrative",
+      "ipa": "/ˈluː.krə.tɪv/",
+      "stress": "LU-cra-tive",
+      "meaningJa": "もうかる、収益性の高い",
+      "nuanceEn": "Producing a great deal of profit.",
+      "collocations": [
+        "lucrative contract",
+        "lucrative market"
+      ],
+      "paraphrase": [
+        "profitable",
+        "high-margin"
+      ],
+      "contrast": [
+        "excessive（過度な）"
+      ],
+      "example": "Securing the distribution deal opened a lucrative market overseas.",
+      "cloze": "Expanding into enterprise cloud services proved highly ____.",
+      "clozeAnswer": "lucrative",
+      "clozeNote": "Part 7で profitable に言い換えられる定番語。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "finance",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_015",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "fluctuate",
+      "ipa": "/ˈflʌk.tʃu.eɪt/",
+      "stress": "FLUC-tu-ate",
+      "meaningJa": "変動する、上下する",
+      "nuanceEn": "Rise and fall irregularly in number or price.",
+      "collocations": [
+        "fluctuate widely",
+        "fluctuate seasonally"
+      ],
+      "paraphrase": [
+        "vary",
+        "shift"
+      ],
+      "contrast": [
+        "stagnate（停滞する）"
+      ],
+      "example": "Raw material prices tend to fluctuate sharply during peak demand.",
+      "cloze": "Energy demand tends to ____ dramatically between winter and summer.",
+      "clozeAnswer": "fluctuate",
+      "clozeNote": "自動詞。副詞 sharply / widely とよく組む。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "finance",
+        "part5"
+      ]
+    },
+    {
+      "id": "t990_016",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "subsequent",
+      "ipa": "/ˈsʌb.sɪ.kwənt/",
+      "stress": "SUB-se-quent",
+      "meaningJa": "その後の、次の（+ to）",
+      "nuanceEn": "Coming after something in time.",
+      "collocations": [
+        "subsequent to the meeting",
+        "subsequent phase"
+      ],
+      "paraphrase": [
+        "following",
+        "ensuing"
+      ],
+      "contrast": [
+        "prior（前の）"
+      ],
+      "example": "Subsequent to the merger, both branches adopted a unified billing system.",
+      "cloze": "____ to the inspection, the facility received full certification.",
+      "clozeAnswer": "Subsequent",
+      "clozeNote": "Subsequent to ~（〜に続いて）は前置詞句的に文頭でも使う。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "prep",
+        "confusable"
+      ]
+    },
+    {
+      "id": "t990_017",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "retain",
+      "ipa": "/rɪˈteɪn/",
+      "stress": "re-TAIN",
+      "meaningJa": "（人材・顧客・情報を）保持する、引き留める",
+      "nuanceEn": "Continue to have or keep possession of.",
+      "collocations": [
+        "retain employees",
+        "retain a receipt"
+      ],
+      "paraphrase": [
+        "keep",
+        "preserve"
+      ],
+      "contrast": [
+        "obtain（新たに得る）"
+      ],
+      "example": "Offering flexible hours helped the firm retain experienced engineers.",
+      "cloze": "Please ____ your original receipt for warranty verification.",
+      "clozeAnswer": "retain",
+      "clozeNote": "obtain（獲得）との対比でPart 5頻出。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "hr",
+        "confusable"
+      ]
+    },
+    {
+      "id": "t990_018",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "reimburse",
+      "ipa": "/ˌriː.ɪmˈbɜːrs/",
+      "stress": "re-im-BURSE",
+      "meaningJa": "（費用・立替金を）払い戻す、精算する",
+      "nuanceEn": "Repay a person for authorized work expenses.",
+      "collocations": [
+        "reimburse travel expenses",
+        "reimburse someone for A"
+      ],
+      "paraphrase": [
+        "compensate",
+        "pay back"
+      ],
+      "contrast": [
+        "refund（購入代金の返金）"
+      ],
+      "example": "The company will reimburse you for all approved hotel charges.",
+      "cloze": "Employees will be ____ for mileage driven on official business.",
+      "clozeAnswer": "reimbursed",
+      "clozeNote": "reimburse 人 for 費用。受動態で be reimbursed for ~。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "finance",
+        "prep"
+      ]
+    },
+    {
+      "id": "t990_019",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "unanimous",
+      "ipa": "/juːˈnæn.ɪ.məs/",
+      "stress": "u-NAN-i-mous",
+      "meaningJa": "満場一致の、全員一致の",
+      "nuanceEn": "Fully agreed upon by everyone involved.",
+      "collocations": [
+        "unanimous decision",
+        "unanimous vote"
+      ],
+      "paraphrase": [
+        "consensus",
+        "agreed by all"
+      ],
+      "contrast": [
+        "anonymous（匿名の）"
+      ],
+      "example": "The board reached a unanimous decision to expand into Southeast Asia.",
+      "cloze": "The proposal passed with ____ approval from the steering committee.",
+      "clozeAnswer": "unanimous",
+      "clozeNote": "anonymous（匿名の）と綴り・音ともに混同注意。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "confusable",
+        "meeting"
+      ]
+    },
+    {
+      "id": "t990_020",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "exempt",
+      "ipa": "/ɪɡˈzempt/",
+      "stress": "ex-EMPT",
+      "meaningJa": "（義務・課税から）免除された（+ from）",
+      "nuanceEn": "Free from an obligation or liability.",
+      "collocations": [
+        "exempt from tax",
+        "tax-exempt"
+      ],
+      "paraphrase": [
+        "excused from",
+        "not subject to"
+      ],
+      "contrast": [
+        "except（〜を除いて）"
+      ],
+      "example": "Nonprofit organizations are generally exempt from local sales taxes.",
+      "cloze": "Senior pass holders are ____ from paying the weekend surcharge.",
+      "clozeAnswer": "exempt",
+      "clozeNote": "be exempt from ~（〜を免除されている）。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "prep",
+        "confusable"
+      ]
+    },
+    {
+      "id": "t990_021",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "negligible",
+      "ipa": "/ˈneɡ.lɪ.dʒə.bəl/",
+      "stress": "NEG-li-gi-ble",
+      "meaningJa": "ごくわずかな、無視できるほどの",
+      "nuanceEn": "So small as to be not worth considering.",
+      "collocations": [
+        "negligible impact",
+        "negligible cost"
+      ],
+      "paraphrase": [
+        "insignificant",
+        "minimal"
+      ],
+      "contrast": [
+        "negligent（怠慢な）"
+      ],
+      "example": "The software update had a negligible effect on server latency.",
+      "cloze": "The price increase had a ____ effect on overall renewal rates.",
+      "clozeAnswer": "negligible",
+      "clozeNote": "negligent（不注意な）との派生語ひっかけに注意。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "confusable",
+        "part5"
+      ]
+    },
+    {
+      "id": "t990_022",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "preliminary",
+      "ipa": "/prɪˈlɪm.ɪ.ner.i/",
+      "stress": "pre-LIM-i-nar-y",
+      "meaningJa": "予備の、事前の、初期段階の",
+      "nuanceEn": "Coming before a more important final stage.",
+      "collocations": [
+        "preliminary findings",
+        "preliminary review"
+      ],
+      "paraphrase": [
+        "initial",
+        "preparatory"
+      ],
+      "contrast": [
+        "primary（主要な）"
+      ],
+      "example": "Preliminary data suggest a strong recovery in Q3 subscriptions.",
+      "cloze": "____ results indicate that the new layout reduced checkout time by 18%.",
+      "clozeAnswer": "Preliminary",
+      "clozeNote": "primary（主要な）と混同注意。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "confusable",
+        "research"
+      ]
+    },
+    {
+      "id": "t990_023",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "scrutinize",
+      "ipa": "/ˈskruː.tə.naɪz/",
+      "stress": "SCRU-ti-nize",
+      "meaningJa": "精密に調べる、精査する",
+      "nuanceEn": "Examine or inspect closely and thoroughly.",
+      "collocations": [
+        "scrutinize a contract",
+        "closely scrutinized"
+      ],
+      "paraphrase": [
+        "inspect closely",
+        "audit"
+      ],
+      "contrast": [
+        "glimpse（ちらっと見る）"
+      ],
+      "example": "Regulators will scrutinize every clause of the acquisition filing.",
+      "cloze": "Legal counsel will ____ the licensing terms before signing.",
+      "clozeAnswer": "scrutinize",
+      "clozeNote": "Part 7で inspect closely / review carefully に言い換え。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "compliance",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_024",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "alleviate",
+      "ipa": "/əˈliː.vi.eɪt/",
+      "stress": "al-LE-vi-ate",
+      "meaningJa": "（負担・問題・不足を）軽減する、和らげる",
+      "nuanceEn": "Make a problem, burden, or shortage less severe.",
+      "collocations": [
+        "alleviate congestion",
+        "alleviate shortages"
+      ],
+      "paraphrase": [
+        "ease",
+        "mitigate"
+      ],
+      "contrast": [
+        "eliminate（完全除去する）"
+      ],
+      "example": "Adding express buses should alleviate morning traffic congestion.",
+      "cloze": "Hiring temporary staff will help ____ the peak-season workload.",
+      "clozeAnswer": "alleviate",
+      "clozeNote": "「完全に消す(eliminate)」ではなく「和らげる」。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "paraphrase",
+        "operations"
+      ]
+    },
+    {
+      "id": "t990_025",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "offset",
+      "ipa": "/ˌɔːfˈset/",
+      "stress": "off-SET",
+      "meaningJa": "（コスト・損失を）相殺する、埋め合わせる",
+      "nuanceEn": "Counteract something negative with an equal opposite effect.",
+      "collocations": [
+        "offset rising costs",
+        "offset losses"
+      ],
+      "paraphrase": [
+        "compensate for",
+        "counterbalance"
+      ],
+      "contrast": [
+        "exceed（上回る）"
+      ],
+      "example": "Higher online sales offset the decline in foot traffic.",
+      "cloze": "Strong international demand helped ____ weaker domestic revenue.",
+      "clozeAnswer": "offset",
+      "clozeNote": "過去形・過去分詞も offset のまま変化しない。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "finance",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_026",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "collocation",
+      "headword": "subject to change",
+      "ipa": "/ˈsʌb.dʒekt tə tʃeɪndʒ/",
+      "stress": "SUB-ject to CHANGE",
+      "meaningJa": "変更される可能性がある、〜を条件として",
+      "nuanceEn": "Dependent on or liable to change.",
+      "collocations": [
+        "subject to approval",
+        "subject to availability"
+      ],
+      "paraphrase": [
+        "conditional upon",
+        "pending"
+      ],
+      "contrast": [
+        "prone to（〜しがち）"
+      ],
+      "example": "Workshop room assignments are subject to change based on enrollment.",
+      "cloze": "All promotional rates are ____ to availability and prior notice.",
+      "clozeAnswer": "subject",
+      "clozeNote": "be subject to + 名詞（〜の対象である／〜次第である）。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "prep",
+        "part5"
+      ]
+    },
+    {
+      "id": "t990_027",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "viable",
+      "ipa": "/ˈvaɪ.ə.bəl/",
+      "stress": "VI-a-ble",
+      "meaningJa": "実行可能な、存続できる",
+      "nuanceEn": "Capable of working successfully.",
+      "collocations": [
+        "viable alternative",
+        "commercially viable"
+      ],
+      "paraphrase": [
+        "feasible",
+        "workable"
+      ],
+      "contrast": [
+        "vital（不可欠な）"
+      ],
+      "example": "Solar storage has become a commercially viable alternative to diesel.",
+      "cloze": "Management is evaluating whether the rural route remains financially ____.",
+      "clozeAnswer": "viable",
+      "clozeNote": "vital（極めて重要な）と混同注意。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "confusable",
+        "strategy"
+      ]
+    },
+    {
+      "id": "t990_028",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "deplete",
+      "ipa": "/dɪˈpliːt/",
+      "stress": "de-PLETE",
+      "meaningJa": "（資源・在庫・資金を）枯渇させる",
+      "nuanceEn": "Use up the supply or resources of.",
+      "collocations": [
+        "deplete reserves",
+        "deplete inventory"
+      ],
+      "paraphrase": [
+        "exhaust",
+        "drain"
+      ],
+      "contrast": [
+        "replenish（補充する）"
+      ],
+      "example": "Unexpected bulk orders quickly depleted our warehouse inventory.",
+      "cloze": "Extended discounts could rapidly ____ our quarterly marketing budget.",
+      "clozeAnswer": "deplete",
+      "clozeNote": "対義語 replenish（補充する）とセットで覚える。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "logistics",
+        "antonym"
+      ]
+    },
+    {
+      "id": "t990_029",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "reluctant",
+      "ipa": "/rɪˈlʌk.tənt/",
+      "stress": "re-LUC-tant",
+      "meaningJa": "気が進まない、しぶしぶの",
+      "nuanceEn": "Unwilling and hesitant to do something.",
+      "collocations": [
+        "reluctant to approve",
+        "reluctant to share"
+      ],
+      "paraphrase": [
+        "hesitant",
+        "unwilling"
+      ],
+      "contrast": [
+        "eager（意欲的な）"
+      ],
+      "example": "Several vendors were reluctant to commit to a three-year fixed rate.",
+      "cloze": "Clients were initially ____ to migrate their legacy files to the cloud.",
+      "clozeAnswer": "reluctant",
+      "clozeNote": "be reluctant to do（〜するのを渋る）。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "part5",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_030",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "collocation",
+      "headword": "in compliance with",
+      "ipa": "/ɪn kəmˈplaɪ.əns wɪð/",
+      "stress": "in com-PLI-ance with",
+      "meaningJa": "〜に準拠して、〜を遵守して",
+      "nuanceEn": "Following a specific law, policy, or standard.",
+      "collocations": [
+        "in compliance with regulations",
+        "strict compliance"
+      ],
+      "paraphrase": [
+        "in accordance with",
+        "adhering to"
+      ],
+      "contrast": [
+        "in violation of（違反して）"
+      ],
+      "example": "Data handling procedures are strictly in compliance with regional laws.",
+      "cloze": "All electrical installations must be completed in ____ with local codes.",
+      "clozeAnswer": "compliance",
+      "clozeNote": "in compliance with ~ / comply with ~ の両方が出る。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "prep",
+        "compliance"
+      ]
+    },
+    {
+      "id": "t990_031",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "replenish",
+      "ipa": "/rɪˈplen.ɪʃ/",
+      "stress": "re-PLEN-ish",
+      "meaningJa": "（在庫・備品を）補充する",
+      "nuanceEn": "Fill something up again to its former level.",
+      "collocations": [
+        "replenish stock",
+        "replenish supplies"
+      ],
+      "paraphrase": [
+        "restock",
+        "refill"
+      ],
+      "contrast": [
+        "deplete（枯渇させる）"
+      ],
+      "example": "Automated alerts notify suppliers whenever store shelves need replenishing.",
+      "cloze": "Warehouse staff will ____ the spare-parts inventory every Tuesday.",
+      "clozeAnswer": "replenish",
+      "clozeNote": "restock のフォーマルな言い換え。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "logistics",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_032",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "unprecedented",
+      "ipa": "/ʌnˈpres.ɪ.den.tɪd/",
+      "stress": "un-PREC-e-den-ted",
+      "meaningJa": "前例のない、空前の",
+      "nuanceEn": "Never done or known before.",
+      "collocations": [
+        "unprecedented demand",
+        "unprecedented growth"
+      ],
+      "paraphrase": [
+        "unmatched",
+        "never seen before"
+      ],
+      "contrast": [
+        "routine（通常の）"
+      ],
+      "example": "The product launch generated unprecedented demand across Europe.",
+      "cloze": "The logistics network faced ____ delays during the port strike.",
+      "clozeAnswer": "unprecedented",
+      "clozeNote": "demand / growth / scale と共起しやすい。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "news",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_033",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "reiterate",
+      "ipa": "/riːˈɪt.ə.reɪt/",
+      "stress": "re-IT-er-ate",
+      "meaningJa": "（要点・方針を）繰り返し述べる、念を押す",
+      "nuanceEn": "Say something again for emphasis or clarity.",
+      "collocations": [
+        "reiterate a commitment",
+        "reiterate the policy"
+      ],
+      "paraphrase": [
+        "repeat",
+        "emphasize again"
+      ],
+      "contrast": [
+        "retract（撤回する）"
+      ],
+      "example": "The CEO reiterated the company's commitment to carbon neutrality.",
+      "cloze": "During the briefing, the director ____ the deadline for grant applications.",
+      "clozeAnswer": "reiterated",
+      "clozeNote": "単に言うのではなく「強調のため繰り返す」。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "meeting",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_034",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "ambiguous",
+      "ipa": "/æmˈbɪɡ.ju.əs/",
+      "stress": "am-BIG-u-ous",
+      "meaningJa": "曖昧な、多義的な",
+      "nuanceEn": "Open to more than one interpretation; unclear.",
+      "collocations": [
+        "ambiguous wording",
+        "ambiguous terms"
+      ],
+      "paraphrase": [
+        "vague",
+        "unclear"
+      ],
+      "contrast": [
+        "explicit（明確な）"
+      ],
+      "example": "We revised the warranty clause to remove any ambiguous language.",
+      "cloze": "Because the contract wording was ____, both parties requested clarification.",
+      "clozeAnswer": "ambiguous",
+      "clozeNote": "対義語 explicit / unambiguous も頻出。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "contract",
+        "antonym"
+      ]
+    },
+    {
+      "id": "t990_035",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "consolidate",
+      "ipa": "/kənˈsɒl.ɪ.deɪt/",
+      "stress": "con-SOL-i-date",
+      "meaningJa": "（拠点・部署・債務を）統合する、強化する",
+      "nuanceEn": "Combine separate units into a single more effective whole.",
+      "collocations": [
+        "consolidate operations",
+        "consolidate shipments"
+      ],
+      "paraphrase": [
+        "merge",
+        "unify"
+      ],
+      "contrast": [
+        "disperse（分散させる）"
+      ],
+      "example": "The retailer plans to consolidate three regional warehouses into one hub.",
+      "cloze": "To lower freight costs, we will ____ smaller orders into weekly shipments.",
+      "clozeAnswer": "consolidate",
+      "clozeNote": "倉庫・配送・財務の統合で定番。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "logistics",
+        "strategy"
+      ]
+    },
+    {
+      "id": "t990_036",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "mitigate",
+      "ipa": "/ˈmɪt.ɪ.ɡeɪt/",
+      "stress": "MIT-i-gate",
+      "meaningJa": "（リスク・被害を）緩和する、軽減する",
+      "nuanceEn": "Make something less severe, harmful, or painful.",
+      "collocations": [
+        "mitigate risk",
+        "mitigate the impact"
+      ],
+      "paraphrase": [
+        "alleviate",
+        "lessen"
+      ],
+      "contrast": [
+        "aggravate（悪化させる）"
+      ],
+      "example": "Diversifying suppliers helps mitigate disruption risk.",
+      "cloze": "Backup generators were installed to ____ the impact of power outages.",
+      "clozeAnswer": "mitigate",
+      "clozeNote": "mitigate risk / impact はビジネス文書で最頻出。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "risk",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_037",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "corroborate",
+      "ipa": "/kəˈrɒb.ə.reɪt/",
+      "stress": "cor-ROB-o-rate",
+      "meaningJa": "（証言・報告・事実を）裏付ける",
+      "nuanceEn": "Confirm or give support to a statement or finding.",
+      "collocations": [
+        "corroborate a claim",
+        "corroborate findings"
+      ],
+      "paraphrase": [
+        "confirm",
+        "substantiate"
+      ],
+      "contrast": [
+        "contradict（矛盾する）"
+      ],
+      "example": "Independent sales logs corroborated the branch manager's report.",
+      "cloze": "Third-party test data ____ the manufacturer's durability claims.",
+      "clozeAnswer": "corroborated",
+      "clozeNote": "collaborate（協力する）との見分けに注意。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "confusable",
+        "audit"
+      ]
+    },
+    {
+      "id": "t990_038",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "obsolete",
+      "ipa": "/ˌɒb.səˈliːt/",
+      "stress": "ob-so-LETE",
+      "meaningJa": "時代遅れの、廃れた、旧式の",
+      "nuanceEn": "No longer produced or used; out of date.",
+      "collocations": [
+        "render obsolete",
+        "obsolete equipment"
+      ],
+      "paraphrase": [
+        "outdated",
+        "antiquated"
+      ],
+      "contrast": [
+        "state-of-the-art（最先端の）"
+      ],
+      "example": "Cloud collaboration tools have rendered traditional fax machines obsolete.",
+      "cloze": "The IT department will phase out ____ hardware by the end of Q4.",
+      "clozeAnswer": "obsolete",
+      "clozeNote": "render A obsolete（Aを時代遅れにする）の形も頻出。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "tech",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_039",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "prohibitive",
+      "ipa": "/prəˈhɪb.ɪ.tɪv/",
+      "stress": "pro-HIB-i-tive",
+      "meaningJa": "（価格・コストが）手が出ないほど高い",
+      "nuanceEn": "So high as to prevent people from buying or doing something.",
+      "collocations": [
+        "prohibitive cost",
+        "prohibitively expensive"
+      ],
+      "paraphrase": [
+        "excessively high",
+        "unaffordable"
+      ],
+      "contrast": [
+        "affordable（手頃な）"
+      ],
+      "example": "Air freight was ruled out due to its prohibitive cost.",
+      "cloze": "Custom tooling proved ____ expensive for a small trial run.",
+      "clozeAnswer": "prohibitively",
+      "clozeNote": "「禁止の」だけでなく「法外に高い」の意味がTOEIC900+の鍵。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "polysemy",
+        "finance"
+      ]
+    },
+    {
+      "id": "t990_040",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "complimentary",
+      "ipa": "/ˌkɒm.plɪˈmen.tər.i/",
+      "stress": "com-pli-MEN-ta-ry",
+      "meaningJa": "無料の、進呈の／称賛する",
+      "nuanceEn": "Given free of charge, or expressing praise.",
+      "collocations": [
+        "complimentary shuttle",
+        "complimentary breakfast"
+      ],
+      "paraphrase": [
+        "free of charge",
+        "courtesy"
+      ],
+      "contrast": [
+        "complementary（補完的な）"
+      ],
+      "example": "Guests receive complimentary access to the fitness center.",
+      "cloze": "All conference attendees will receive a ____ copy of the annual report.",
+      "clozeAnswer": "complimentary",
+      "clozeNote": "complementary（補完的な・e）とのスペル差が超頻出。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "confusable",
+        "hospitality"
+      ]
+    },
+    {
+      "id": "t990_041",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "complementary",
+      "ipa": "/ˌkɒm.plɪˈmen.tər.i/",
+      "stress": "com-ple-MEN-ta-ry",
+      "meaningJa": "補完的な、互いに補い合う",
+      "nuanceEn": "Combining in a way that enhances each other.",
+      "collocations": [
+        "complementary skills",
+        "complementary products"
+      ],
+      "paraphrase": [
+        "mutually reinforcing",
+        "matching"
+      ],
+      "contrast": [
+        "complimentary（無料の）"
+      ],
+      "example": "The two teams bring complementary strengths in design and logistics.",
+      "cloze": "Acquiring the analytics firm adds ____ capabilities to our platform.",
+      "clozeAnswer": "complementary",
+      "clozeNote": "e が入る方は complete（完成させる→補完する）と覚える。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "confusable",
+        "strategy"
+      ]
+    },
+    {
+      "id": "t990_042",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "discretionary",
+      "ipa": "/dɪˈskreʃ.ən.er.i/",
+      "stress": "dis-CRE-tion-ar-y",
+      "meaningJa": "自由裁量の、任意の",
+      "nuanceEn": "Available for use at the discretion of the user.",
+      "collocations": [
+        "discretionary spending",
+        "discretionary bonus"
+      ],
+      "paraphrase": [
+        "optional",
+        "nonessential"
+      ],
+      "contrast": [
+        "mandatory（必須の）"
+      ],
+      "example": "The CFO froze all discretionary travel expenses for the remainder of the quarter.",
+      "cloze": "Department heads were asked to trim ____ spending by ten percent.",
+      "clozeAnswer": "discretionary",
+      "clozeNote": "mandatory（必須）との対比で予算記事に頻出。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "finance",
+        "antonym"
+      ]
+    },
+    {
+      "id": "t990_043",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "mandatory",
+      "ipa": "/ˈmæn.də.tɔːr.i/",
+      "stress": "MAN-da-to-ry",
+      "meaningJa": "義務的な、必須の",
+      "nuanceEn": "Required by law or rules; compulsory.",
+      "collocations": [
+        "mandatory training",
+        "mandatory attendance"
+      ],
+      "paraphrase": [
+        "compulsory",
+        "obligatory"
+      ],
+      "contrast": [
+        "voluntary（任意の）"
+      ],
+      "example": "Completion of the cybersecurity module is mandatory for all staff.",
+      "cloze": "Wearing protective eyewear is ____ inside the assembly zone.",
+      "clozeAnswer": "mandatory",
+      "clozeNote": "compulsory / obligatory と同義。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "compliance",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_044",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "redundant",
+      "ipa": "/rɪˈdʌn.dənt/",
+      "stress": "re-DUN-dant",
+      "meaningJa": "余分な、重複した、（英）人員整理された",
+      "nuanceEn": "Not or no longer needed or useful; superfluous.",
+      "collocations": [
+        "redundant steps",
+        "redundant systems"
+      ],
+      "paraphrase": [
+        "unnecessary",
+        "duplicative"
+      ],
+      "contrast": [
+        "essential（不可欠な）"
+      ],
+      "example": "Automating intake forms eliminated several redundant approval steps.",
+      "cloze": "The audit identified ____ data entries across two legacy databases.",
+      "clozeAnswer": "redundant",
+      "clozeNote": "IT文脈では「冗長構成（バックアップ）」の肯定用法もある。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "polysemy",
+        "operations"
+      ]
+    },
+    {
+      "id": "t990_045",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "lucid",
+      "ipa": "/ˈluː.sɪd/",
+      "stress": "LU-cid",
+      "meaningJa": "明快な、分かりやすい",
+      "nuanceEn": "Expressed clearly; easy to understand.",
+      "collocations": [
+        "lucid explanation",
+        "lucid summary"
+      ],
+      "paraphrase": [
+        "clear",
+        "articulate"
+      ],
+      "contrast": [
+        "obscure（難解な）"
+      ],
+      "example": "Her lucid presentation helped non-technical stakeholders grasp the roadmap.",
+      "cloze": "The consultant delivered a ____ breakdown of the regulatory changes.",
+      "clozeAnswer": "lucid",
+      "clozeNote": "書評・講演評価文で頻出。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "communication",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_046",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "scrutiny",
+      "ipa": "/ˈskruː.tə.ni/",
+      "stress": "SCRU-ti-ny",
+      "meaningJa": "厳密な調査、精査",
+      "nuanceEn": "Critical observation or examination.",
+      "collocations": [
+        "under scrutiny",
+        "face intense scrutiny"
+      ],
+      "paraphrase": [
+        "close inspection",
+        "oversight"
+      ],
+      "contrast": [
+        "neglect（放置）"
+      ],
+      "example": "Vendor billing practices came under intense scrutiny after the audit.",
+      "cloze": "All expense claims above $500 are subject to closer ____.",
+      "clozeAnswer": "scrutiny",
+      "clozeNote": "under scrutiny / subject to scrutiny の形。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "compliance",
+        "noun"
+      ]
+    },
+    {
+      "id": "t990_047",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "attrition",
+      "ipa": "/əˈtrɪʃ.ən/",
+      "stress": "at-TRI-tion",
+      "meaningJa": "（従業員の）自然減、離職、消耗",
+      "nuanceEn": "Gradual reduction in workforce through retirement or resignation.",
+      "collocations": [
+        "employee attrition",
+        "attrition rate"
+      ],
+      "paraphrase": [
+        "turnover",
+        "gradual reduction"
+      ],
+      "contrast": [
+        "expansion（拡大）"
+      ],
+      "example": "Mentorship programs helped lower first-year attrition by a third.",
+      "cloze": "Rather than layoffs, the company will reduce headcount through natural ____.",
+      "clozeAnswer": "attrition",
+      "clozeNote": "HR文脈で turnover とセットで出る高難度語。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "hr",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_048",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "remuneration",
+      "ipa": "/rɪˌmjuː.nəˈreɪ.ʃən/",
+      "stress": "re-mu-ner-A-tion",
+      "meaningJa": "報酬、給与",
+      "nuanceEn": "Money paid for work or a service.",
+      "collocations": [
+        "executive remuneration",
+        "remuneration package"
+      ],
+      "paraphrase": [
+        "compensation",
+        "pay"
+      ],
+      "contrast": [
+        "deduction（控除）"
+      ],
+      "example": "The committee reviews executive remuneration annually.",
+      "cloze": "The job posting did not specify the exact ____ package.",
+      "clozeAnswer": "remuneration",
+      "clozeNote": "compensation のよりフォーマルな言い換え。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "hr",
+        "salary"
+      ]
+    },
+    {
+      "id": "t990_049",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "subsidiary",
+      "ipa": "/səbˈsɪd.i.er.i/",
+      "stress": "sub-SID-i-ar-y",
+      "meaningJa": "子会社／補助的な",
+      "nuanceEn": "A company controlled by a holding company.",
+      "collocations": [
+        "wholly owned subsidiary",
+        "overseas subsidiary"
+      ],
+      "paraphrase": [
+        "affiliate",
+        "branch unit"
+      ],
+      "contrast": [
+        "parent company（親会社）"
+      ],
+      "example": "Our European subsidiary oversees all regional distribution.",
+      "cloze": "The group acquired a logistics ____ based in Rotterdam.",
+      "clozeAnswer": "subsidiary",
+      "clozeNote": "subsidy（補助金）との区別が重要。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "corporate",
+        "confusable"
+      ]
+    },
+    {
+      "id": "t990_050",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "subsidy",
+      "ipa": "/ˈsʌb.sə.di/",
+      "stress": "SUB-si-dy",
+      "meaningJa": "補助金、助成金",
+      "nuanceEn": "Financial grant provided by a government or organization.",
+      "collocations": [
+        "government subsidy",
+        "commuter subsidy"
+      ],
+      "paraphrase": [
+        "grant",
+        "financial aid"
+      ],
+      "contrast": [
+        "subsidiary（子会社）"
+      ],
+      "example": "Small manufacturers may apply for a clean-energy subsidy.",
+      "cloze": "The municipality expanded its transit ____ for low-emission vehicles.",
+      "clozeAnswer": "subsidy",
+      "clozeNote": "動詞 subsidize（助成する）も頻出。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "policy",
+        "confusable"
+      ]
+    },
+    {
+      "id": "t990_051",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "procurement",
+      "ipa": "/prəˈkjʊr.mənt/",
+      "stress": "pro-CURE-ment",
+      "meaningJa": "調達、購買",
+      "nuanceEn": "The action of obtaining or procuring goods/services.",
+      "collocations": [
+        "procurement process",
+        "procurement department"
+      ],
+      "paraphrase": [
+        "purchasing",
+        "acquisition"
+      ],
+      "contrast": [
+        "distribution（配送）"
+      ],
+      "example": "All capital purchases must pass through the procurement office.",
+      "cloze": "Centralizing ____ allowed the chain to negotiate better unit prices.",
+      "clozeAnswer": "procurement",
+      "clozeNote": "動詞 procure（調達する）の派生名詞。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "logistics",
+        "derivation"
+      ]
+    },
+    {
+      "id": "t990_052",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "liaise",
+      "ipa": "/liˈeɪz/",
+      "stress": "li-AISE",
+      "meaningJa": "連絡を取り合う、連携する（+ with）",
+      "nuanceEn": "Establish a working relationship to cooperate (+ with).",
+      "collocations": [
+        "liaise with clients",
+        "liaise between teams"
+      ],
+      "paraphrase": [
+        "coordinate with",
+        "work closely with"
+      ],
+      "contrast": [
+        "isolate（孤立させる）"
+      ],
+      "example": "The account lead will liaise directly with the client's legal team.",
+      "cloze": "She will ____ with regional managers to standardize onboarding.",
+      "clozeAnswer": "liaise",
+      "clozeNote": "liaison（連絡係・窓口）の動詞形。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "prep",
+        "communication"
+      ]
+    },
+    {
+      "id": "t990_053",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "conducive",
+      "ipa": "/kənˈduː.sɪv/",
+      "stress": "con-DU-cive",
+      "meaningJa": "（環境・条件が）〜に役立つ、好ましい（+ to）",
+      "nuanceEn": "Making a certain situation or outcome likely or possible.",
+      "collocations": [
+        "conducive to productivity",
+        "conducive to learning"
+      ],
+      "paraphrase": [
+        "favorable to",
+        "helpful for"
+      ],
+      "contrast": [
+        "detrimental to（有害な）"
+      ],
+      "example": "Quiet acoustic booths create an environment conducive to deep work.",
+      "cloze": "Clear documentation is highly ____ to faster team onboarding.",
+      "clozeAnswer": "conducive",
+      "clozeNote": "be conducive to + 名詞/動名詞（to は前置詞！）。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "prep",
+        "part5"
+      ]
+    },
+    {
+      "id": "t990_054",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "detrimental",
+      "ipa": "/ˌdet.rɪˈmen.təl/",
+      "stress": "det-ri-MEN-tal",
+      "meaningJa": "有害な、不利益な（+ to）",
+      "nuanceEn": "Tending to cause harm or damage.",
+      "collocations": [
+        "detrimental to morale",
+        "detrimental effect"
+      ],
+      "paraphrase": [
+        "harmful",
+        "damaging"
+      ],
+      "contrast": [
+        "beneficial（有益な）"
+      ],
+      "example": "Frequent scope changes proved detrimental to delivery quality.",
+      "cloze": "Delayed maintenance can be ____ to long-term equipment reliability.",
+      "clozeAnswer": "detrimental",
+      "clozeNote": "be detrimental to ~（〜に有害である）。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "prep",
+        "antonym"
+      ]
+    },
+    {
+      "id": "t990_055",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "prone",
+      "ipa": "/proʊn/",
+      "stress": "PRONE",
+      "meaningJa": "（悪いことに）陥りやすい、〜しがちである（+ to）",
+      "nuanceEn": "Likely to suffer from or experience something undesirable.",
+      "collocations": [
+        "prone to error",
+        "prone to delays"
+      ],
+      "paraphrase": [
+        "susceptible to",
+        "liable to"
+      ],
+      "contrast": [
+        "immune to（影響を受けない）"
+      ],
+      "example": "Manual data entry is notoriously prone to human error.",
+      "cloze": "Older coastal routes are especially ____ to winter weather disruptions.",
+      "clozeAnswer": "prone",
+      "clozeNote": "be prone to + 名詞（主にネガティブな傾向）。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "prep",
+        "part5"
+      ]
+    },
+    {
+      "id": "t990_056",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "incumbent",
+      "ipa": "/ɪnˈkʌm.bənt/",
+      "stress": "in-CUM-bent",
+      "meaningJa": "現職の（人）／（義務として）課された",
+      "nuanceEn": "Necessary as a duty, or currently holding office.",
+      "collocations": [
+        "incumbent CEO",
+        "it is incumbent upon us to"
+      ],
+      "paraphrase": [
+        "current holder",
+        "obligatory"
+      ],
+      "contrast": [
+        "incoming（次期の）"
+      ],
+      "example": "The incumbent director will step down after the annual meeting.",
+      "cloze": "It is ____ upon every supervisor to verify safety checklists.",
+      "clozeAnswer": "incumbent",
+      "clozeNote": "be incumbent upon 人 to do（〜するのは人の義務だ）。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "polysemy",
+        "corporate"
+      ]
+    },
+    {
+      "id": "t990_057",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "unveil",
+      "ipa": "/ʌnˈveɪl/",
+      "stress": "un-VEIL",
+      "meaningJa": "（新製品・計画を）発表する、初公開する",
+      "nuanceEn": "Show or announce publicly for the first time.",
+      "collocations": [
+        "unveil a prototype",
+        "unveil a new strategy"
+      ],
+      "paraphrase": [
+        "launch",
+        "reveal"
+      ],
+      "contrast": [
+        "conceal（隠す）"
+      ],
+      "example": "The automaker will unveil its next-generation battery at the expo.",
+      "cloze": "Next month, the studio plans to ____ its redesigned mobile interface.",
+      "clozeAnswer": "unveil",
+      "clozeNote": "新製品発表ニュースの超定番動詞。",
+      "register": "business",
+      "difficulty": 5,
+      "tags": [
+        "marketing",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_058",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "ramification",
+      "ipa": "/ˌræm.ɪ.fɪˈkeɪ.ʃən/",
+      "stress": "ram-i-fi-CA-tion",
+      "meaningJa": "（決定などの）波及効果、重大な結果（通例複数）",
+      "nuanceEn": "A complex or unwelcome consequence of an action.",
+      "collocations": [
+        "legal ramifications",
+        "financial ramifications"
+      ],
+      "paraphrase": [
+        "consequence",
+        "implication"
+      ],
+      "contrast": [
+        "cause（原因）"
+      ],
+      "example": "Leadership weighed the tax ramifications before relocating headquarters.",
+      "cloze": "The board reviewed the long-term ____ of exiting the European market.",
+      "clozeAnswer": "ramifications",
+      "clozeNote": "通例複数形 ramifications で使う。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "strategy",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_059",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "pivotal",
+      "ipa": "/ˈpɪv.ə.təl/",
+      "stress": "PIV-ot-al",
+      "meaningJa": "極めて重要な、中心的な役割を果たす",
+      "nuanceEn": "Of crucial importance in relation to development or success.",
+      "collocations": [
+        "pivotal role",
+        "pivotal moment"
+      ],
+      "paraphrase": [
+        "crucial",
+        "decisive"
+      ],
+      "contrast": [
+        "trivial（些細な）"
+      ],
+      "example": "Local partnerships played a pivotal role in the launch's success.",
+      "cloze": "Her research proved ____ in securing regulatory clearance.",
+      "clozeAnswer": "pivotal",
+      "clozeNote": "play a pivotal role in ~ が定型。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "strategy",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_060",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "indispensable",
+      "ipa": "/ˌɪn.dɪˈspen.sə.bəl/",
+      "stress": "in-dis-PEN-sa-ble",
+      "meaningJa": "不可欠な、なくてはならない",
+      "nuanceEn": "Absolutely necessary.",
+      "collocations": [
+        "indispensable tool",
+        "indispensable asset"
+      ],
+      "paraphrase": [
+        "essential",
+        "vital"
+      ],
+      "contrast": [
+        "dispensable（なくてもよい）"
+      ],
+      "example": "Real-time telemetry has become an indispensable part of fleet management.",
+      "cloze": "Accurate demand forecasting is ____ for managing perishable stock.",
+      "clozeAnswer": "indispensable",
+      "clozeNote": "vital / essential の格調高い言い換え。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "paraphrase",
+        "part5"
+      ]
+    },
+    {
+      "id": "t990_061",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "incur",
+      "ipa": "/ɪnˈkɜːr/",
+      "stress": "in-CUR",
+      "meaningJa": "（費用・罰金・損失を）被る、招く",
+      "nuanceEn": "Become subject to something unwelcome as a result of actions.",
+      "collocations": [
+        "incur fees",
+        "incur additional costs"
+      ],
+      "paraphrase": [
+        "suffer",
+        "bring upon oneself"
+      ],
+      "contrast": [
+        "waive（免除する）"
+      ],
+      "example": "Late cancellations will incur a twenty-percent administrative fee.",
+      "cloze": "Clients who exceed the storage limit may ____ overage charges.",
+      "clozeAnswer": "incur",
+      "clozeNote": "過去形は r を重ねて incurred。",
+      "register": "business",
+      "difficulty": 4,
+      "tags": [
+        "finance",
+        "contract"
+      ]
+    },
+    {
+      "id": "t990_062",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "forfeit",
+      "ipa": "/ˈfɔːr.fɪt/",
+      "stress": "FOR-feit",
+      "meaningJa": "（権利・手付金・ポイントを）失う、没収される",
+      "nuanceEn": "Lose or be deprived of property or a right as a penalty.",
+      "collocations": [
+        "forfeit a deposit",
+        "forfeit the right"
+      ],
+      "paraphrase": [
+        "lose",
+        "surrender"
+      ],
+      "contrast": [
+        "claim（請求する）"
+      ],
+      "example": "No-show guests forfeit their initial reservation deposit.",
+      "cloze": "Unused vacation days beyond the cap will be ____ at year-end.",
+      "clozeAnswer": "forfeited",
+      "clozeNote": "デポジット没収や規約違反の文脈で頻出。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "contract",
+        "finance"
+      ]
+    },
+    {
+      "id": "t990_063",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "accommodate",
+      "ipa": "/əˈkɒm.ə.deɪt/",
+      "stress": "ac-COM-mo-date",
+      "meaningJa": "（要望に）応じる、（人数を）収容する",
+      "nuanceEn": "Fit in with wishes/needs, or provide lodging/space.",
+      "collocations": [
+        "accommodate requests",
+        "accommodate up to 200 guests"
+      ],
+      "paraphrase": [
+        "meet needs",
+        "seat / house"
+      ],
+      "contrast": [
+        "reject（拒否する）"
+      ],
+      "example": "We will gladly accommodate dietary restrictions with 48 hours' notice.",
+      "cloze": "The renovated auditorium can ____ up to 450 attendees comfortably.",
+      "clozeAnswer": "accommodate",
+      "clozeNote": "「収容する」と「要望に応じる」の2大用法を押さえる。",
+      "register": "business",
+      "difficulty": 4,
+      "tags": [
+        "polysemy",
+        "hospitality"
+      ]
+    },
+    {
+      "id": "t990_064",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "allocate",
+      "ipa": "/ˈæl.ə.keɪt/",
+      "stress": "AL-lo-cate",
+      "meaningJa": "（予算・資源・時間を）割り当てる、配分する",
+      "nuanceEn": "Distribute resources or duties for a particular purpose.",
+      "collocations": [
+        "allocate funds",
+        "allocate resources to A"
+      ],
+      "paraphrase": [
+        "assign",
+        "earmark"
+      ],
+      "contrast": [
+        "withhold（差し控える）"
+      ],
+      "example": "Twenty percent of the grant was allocated to staff training.",
+      "cloze": "The committee decided to ____ additional funding to rural clinics.",
+      "clozeAnswer": "allocate",
+      "clozeNote": "allocate A to B（AをBに配分する）。",
+      "register": "business",
+      "difficulty": 4,
+      "tags": [
+        "finance",
+        "prep"
+      ]
+    },
+    {
+      "id": "t990_065",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "earmark",
+      "ipa": "/ˈɪr.mɑːrk/",
+      "stress": "EAR-mark",
+      "meaningJa": "（資金・予算を特定目的用に）充当する、確保する",
+      "nuanceEn": "Designate funds or resources for a particular purpose.",
+      "collocations": [
+        "earmark funds for A",
+        "earmarked for renovation"
+      ],
+      "paraphrase": [
+        "set aside",
+        "designate"
+      ],
+      "contrast": [
+        "divert（流用する）"
+      ],
+      "example": "Proceeds from the gala are earmarked for pediatric research.",
+      "cloze": "Nearly $2 million has been ____ for upgrading municipal bridges.",
+      "clozeAnswer": "earmarked",
+      "clozeNote": "be earmarked for ~ で受動態頻出。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "finance",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_066",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "streamline",
+      "ipa": "/ˈstriːm.laɪn/",
+      "stress": "STREAM-line",
+      "meaningJa": "（業務・工程を）合理化する、効率化する",
+      "nuanceEn": "Make an organization or system more efficient and effective.",
+      "collocations": [
+        "streamline operations",
+        "streamline the workflow"
+      ],
+      "paraphrase": [
+        "simplify",
+        "optimize"
+      ],
+      "contrast": [
+        "complicate（複雑にする）"
+      ],
+      "example": "Integrating the CRM helped streamline customer onboarding.",
+      "cloze": "The new portal is designed to ____ invoice approvals across branches.",
+      "clozeAnswer": "streamline",
+      "clozeNote": "Part 7の業務改善メールで超頻出。",
+      "register": "business",
+      "difficulty": 4,
+      "tags": [
+        "operations",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_067",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "overhaul",
+      "ipa": "/ˌoʊ.vərˈhɔːl/",
+      "stress": "o-ver-HAUL",
+      "meaningJa": "（制度・設備を）全面的に見直す、分解点検する",
+      "nuanceEn": "Take apart to examine/repair, or thoroughly restructure.",
+      "collocations": [
+        "overhaul the system",
+        "complete overhaul"
+      ],
+      "paraphrase": [
+        "revamp",
+        "restructure"
+      ],
+      "contrast": [
+        "patch（応急処置する）"
+      ],
+      "example": "The agency plans to overhaul its legacy permitting portal next spring.",
+      "cloze": "Following the audit, management initiated a complete ____ of IT security.",
+      "clozeAnswer": "overhaul",
+      "clozeNote": "動詞は後ろに強勢(o-ver-HAUL)、名詞は前に強勢(O-ver-haul)。",
+      "register": "business",
+      "difficulty": 4,
+      "tags": [
+        "operations",
+        "polysemy"
+      ]
+    },
+    {
+      "id": "t990_068",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "revamp",
+      "ipa": "/ˌriːˈvæmp/",
+      "stress": "re-VAMP",
+      "meaningJa": "（デザイン・仕組みを）刷新する、改装する",
+      "nuanceEn": "Give new and improved form, structure, or appearance to.",
+      "collocations": [
+        "revamp the website",
+        "revamp the menu"
+      ],
+      "paraphrase": [
+        "redesign",
+        "overhaul"
+      ],
+      "contrast": [
+        "maintain（維持する）"
+      ],
+      "example": "The chain revamped its loyalty tier structure to boost retention.",
+      "cloze": "Marketing plans to ____ the product packaging ahead of the holiday season.",
+      "clozeAnswer": "revamp",
+      "clozeNote": "overhaul よりやや軽快な「刷新・リニューアル」。",
+      "register": "business",
+      "difficulty": 4,
+      "tags": [
+        "marketing",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_069",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "bolster",
+      "ipa": "/ˈboʊl.stər/",
+      "stress": "BOL-ster",
+      "meaningJa": "（信頼・売上・体制を）強化する、てこ入れする",
+      "nuanceEn": "Support or strengthen something.",
+      "collocations": [
+        "bolster confidence",
+        "bolster sales"
+      ],
+      "paraphrase": [
+        "reinforce",
+        "boost"
+      ],
+      "contrast": [
+        "undermine（弱体化させる）"
+      ],
+      "example": "Hiring three senior analysts will bolster our research capacity.",
+      "cloze": "Targeted promotions helped ____ off-season occupancy rates.",
+      "clozeAnswer": "bolster",
+      "clozeNote": "ビジネス記事・ニュース両方で大活躍。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "strategy",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_070",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "undermine",
+      "ipa": "/ˌʌn.dərˈmaɪn/",
+      "stress": "un-der-MINE",
+      "meaningJa": "（信頼・基盤を）徐々に損なう、弱体化させる",
+      "nuanceEn": "Lessen the effectiveness, power, or trust of something.",
+      "collocations": [
+        "undermine credibility",
+        "undermine morale"
+      ],
+      "paraphrase": [
+        "weaken",
+        "erode"
+      ],
+      "contrast": [
+        "bolster（強化する）"
+      ],
+      "example": "Inconsistent pricing across channels can undermine brand trust.",
+      "cloze": "Frequent shipping errors began to ____ customer confidence.",
+      "clozeAnswer": "undermine",
+      "clozeNote": "bolster の明確な対義語としてセット暗記。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "antonym",
+        "strategy"
+      ]
+    },
+    {
+      "id": "t990_071",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "imminent",
+      "ipa": "/ˈɪm.ɪ.nənt/",
+      "stress": "IM-mi-nent",
+      "meaningJa": "差し迫った、今にも起ころうとしている",
+      "nuanceEn": "About to happen very soon.",
+      "collocations": [
+        "imminent launch",
+        "imminent deadline"
+      ],
+      "paraphrase": [
+        "impending",
+        "approaching"
+      ],
+      "contrast": [
+        "eminent（著名な）"
+      ],
+      "example": "An announcement regarding the merger is said to be imminent.",
+      "cloze": "Residents were alerted to the ____ arrival of severe coastal winds.",
+      "clozeAnswer": "imminent",
+      "clozeNote": "eminent（著名な）との混同はTOEIC最難関ひっかけ。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "confusable",
+        "news"
+      ]
+    },
+    {
+      "id": "t990_072",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "eminent",
+      "ipa": "/ˈem.ɪ.nənt/",
+      "stress": "EM-i-nent",
+      "meaningJa": "著名な、傑出した",
+      "nuanceEn": "Famous and respected within a particular sphere.",
+      "collocations": [
+        "eminent scholar",
+        "eminent architect"
+      ],
+      "paraphrase": [
+        "distinguished",
+        "renowned"
+      ],
+      "contrast": [
+        "imminent（差し迫った）"
+      ],
+      "example": "An eminent economist will deliver the keynote address.",
+      "cloze": "The symposium invited several ____ researchers in renewable energy.",
+      "clozeAnswer": "eminent",
+      "clozeNote": "imminent（差し迫った）と対で覚える。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "confusable",
+        "event"
+      ]
+    },
+    {
+      "id": "t990_073",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "inadvertently",
+      "ipa": "/ˌɪn.ədˈvɜːr.tənt.li/",
+      "stress": "in-ad-VER-tent-ly",
+      "meaningJa": "うっかり、不注意にも、意図せず",
+      "nuanceEn": "Without intention; accidentally.",
+      "collocations": [
+        "inadvertently omitted",
+        "inadvertently disclosed"
+      ],
+      "paraphrase": [
+        "accidentally",
+        "unintentionally"
+      ],
+      "contrast": [
+        "deliberately（意図的に）"
+      ],
+      "example": "An earlier draft was inadvertently attached to the client email.",
+      "cloze": "The invoice ____ included a charge for a canceled add-on.",
+      "clozeAnswer": "inadvertently",
+      "clozeNote": "謝罪・訂正メールで超頻出の副詞。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "email",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_074",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "deliberately",
+      "ipa": "/dɪˈlɪb.ər.ət.li/",
+      "stress": "de-LIB-er-ate-ly",
+      "meaningJa": "意図的に、慎重に",
+      "nuanceEn": "Consciously and intentionally; or carefully and unhurriedly.",
+      "collocations": [
+        "deliberately designed",
+        "proceed deliberately"
+      ],
+      "paraphrase": [
+        "intentionally",
+        "purposefully"
+      ],
+      "contrast": [
+        "inadvertently（うっかり）"
+      ],
+      "example": "The interface was deliberately kept minimal to reduce input friction.",
+      "cloze": "The committee moved ____ to ensure every stakeholder was heard.",
+      "clozeAnswer": "deliberately",
+      "clozeNote": "inadvertently の対義語。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "antonym",
+        "communication"
+      ]
+    },
+    {
+      "id": "t990_075",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "unanimously",
+      "ipa": "/juːˈnæn.ɪ.məs.li/",
+      "stress": "u-NAN-i-mous-ly",
+      "meaningJa": "満場一致で、全員一致で",
+      "nuanceEn": "Without opposition; with the agreement of all people involved.",
+      "collocations": [
+        "unanimously approved",
+        "unanimously elected"
+      ],
+      "paraphrase": [
+        "by consensus",
+        "with full agreement"
+      ],
+      "contrast": [
+        "narrowly（僅差で）"
+      ],
+      "example": "The zoning amendment was unanimously approved by the council.",
+      "cloze": "Board members ____ endorsed the five-year sustainability plan.",
+      "clozeAnswer": "unanimously",
+      "clozeNote": "approved / adopted / elected の直前に置かれる。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "meeting",
+        "part5"
+      ]
+    },
+    {
+      "id": "t990_076",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "pertinent",
+      "ipa": "/ˈpɜːr.tɪ.nənt/",
+      "stress": "PER-ti-nent",
+      "meaningJa": "（話題・案件に）関連した、適切な（+ to）",
+      "nuanceEn": "Relevant or applicable to a particular matter.",
+      "collocations": [
+        "pertinent to the case",
+        "pertinent details"
+      ],
+      "paraphrase": [
+        "relevant",
+        "applicable"
+      ],
+      "contrast": [
+        "irrelevant（無関係な）"
+      ],
+      "example": "Please attach only documents pertinent to your reimbursement claim.",
+      "cloze": "The briefing focused strictly on metrics ____ to Q4 retention.",
+      "clozeAnswer": "pertinent",
+      "clozeNote": "relevant のフォーマル語。前置詞 to と組む。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "prep",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_077",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "consecutive",
+      "ipa": "/kənˈsek.jə.tɪv/",
+      "stress": "con-SEC-u-tive",
+      "meaningJa": "連続した、引き続く",
+      "nuanceEn": "Following continuously; in unbroken sequence.",
+      "collocations": [
+        "three consecutive quarters",
+        "consecutive days"
+      ],
+      "paraphrase": [
+        "in a row",
+        "back-to-back"
+      ],
+      "contrast": [
+        "subsequent（その後の）"
+      ],
+      "example": "Revenue grew for six consecutive quarters.",
+      "cloze": "The plant achieved 180 ____ days without a safety incident.",
+      "clozeAnswer": "consecutive",
+      "clozeNote": "数字＋consecutive＋期間（〜期連続）が王道。",
+      "register": "business",
+      "difficulty": 4,
+      "tags": [
+        "finance",
+        "confusable"
+      ]
+    },
+    {
+      "id": "t990_078",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "intermittent",
+      "ipa": "/ˌɪn.tərˈmɪt.ənt/",
+      "stress": "in-ter-MIT-tent",
+      "meaningJa": "断続的な、ときどき途切れる",
+      "nuanceEn": "Occurring at irregular intervals; not continuous.",
+      "collocations": [
+        "intermittent outages",
+        "intermittent rain"
+      ],
+      "paraphrase": [
+        "sporadic",
+        "periodic"
+      ],
+      "contrast": [
+        "continuous（連続的な）"
+      ],
+      "example": "Users reported intermittent connectivity issues after the router update.",
+      "cloze": "Technicians are investigating ____ signal drops on the third floor.",
+      "clozeAnswer": "intermittent",
+      "clozeNote": "障害報告・天気予報で頻出。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "tech",
+        "antonym"
+      ]
+    },
+    {
+      "id": "t990_079",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "prospective",
+      "ipa": "/prəˈspek.tɪv/",
+      "stress": "pro-SPEC-tive",
+      "meaningJa": "将来の、見込みのある",
+      "nuanceEn": "Expected or expecting to be something in the future.",
+      "collocations": [
+        "prospective clients",
+        "prospective employees"
+      ],
+      "paraphrase": [
+        "potential",
+        "future"
+      ],
+      "contrast": [
+        "perspective（視点）"
+      ],
+      "example": "We prepared a customized demo for prospective enterprise clients.",
+      "cloze": "The brochure outlines financing options for ____ homebuyers.",
+      "clozeAnswer": "prospective",
+      "clozeNote": "名詞 perspective（視点）とのスペル差に注意。",
+      "register": "business",
+      "difficulty": 4,
+      "tags": [
+        "sales",
+        "confusable"
+      ]
+    },
+    {
+      "id": "t990_080",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "discreet",
+      "ipa": "/dɪˈskriːt/",
+      "stress": "dis-CREET",
+      "meaningJa": "慎重な、目立たない、口が堅い",
+      "nuanceEn": "Careful and circumspect in speech or action; unobtrusive.",
+      "collocations": [
+        "discreet inquiry",
+        "discreet packaging"
+      ],
+      "paraphrase": [
+        "tactful",
+        "unobtrusive"
+      ],
+      "contrast": [
+        "discrete（別個の・離散的な）"
+      ],
+      "example": "HR conducted a discreet reference check before extending the offer.",
+      "cloze": "The sensor mounts inside a ____ housing along the ceiling trim.",
+      "clozeAnswer": "discreet",
+      "clozeNote": "discrete（別個の）と発音同一・スペル違い。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "confusable",
+        "hr"
+      ]
+    },
+    {
+      "id": "t990_081",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "discrete",
+      "ipa": "/dɪˈskriːt/",
+      "stress": "dis-CRETE",
+      "meaningJa": "別個の、個別の、分離した",
+      "nuanceEn": "Individually separate and distinct.",
+      "collocations": [
+        "discrete steps",
+        "discrete categories"
+      ],
+      "paraphrase": [
+        "separate",
+        "distinct"
+      ],
+      "contrast": [
+        "discreet（慎重な）"
+      ],
+      "example": "The training program is divided into six discrete modules.",
+      "cloze": "Each regional office operates as a ____ profit center.",
+      "clozeAnswer": "discrete",
+      "clozeNote": "t が e に挟まれて「分離」しているイメージで覚える。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "confusable",
+        "operations"
+      ]
+    },
+    {
+      "id": "t990_082",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "elicit",
+      "ipa": "/ɪˈlɪs.ɪt/",
+      "stress": "e-LIC-it",
+      "meaningJa": "（反応・情報・回答を）引き出す",
+      "nuanceEn": "Evoke or draw out a response, answer, or fact.",
+      "collocations": [
+        "elicit feedback",
+        "elicit a response"
+      ],
+      "paraphrase": [
+        "draw out",
+        "prompt"
+      ],
+      "contrast": [
+        "illicit（違法の）"
+      ],
+      "example": "Open-ended questions tend to elicit more candid user feedback.",
+      "cloze": "The survey was redesigned to ____ concrete suggestions from commuters.",
+      "clozeAnswer": "elicit",
+      "clozeNote": "illicit（違法の）との発音・スペル対比に注意。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "confusable",
+        "research"
+      ]
+    },
+    {
+      "id": "t990_083",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "adversely",
+      "ipa": "/ædˈvɜːrs.li/",
+      "stress": "ad-VERSE-ly",
+      "meaningJa": "不利に、悪影響を及ぼすように",
+      "nuanceEn": "In a way that prevents success or causes harm.",
+      "collocations": [
+        "adversely affected",
+        "adversely impact"
+      ],
+      "paraphrase": [
+        "negatively",
+        "unfavorably"
+      ],
+      "contrast": [
+        "favorably（好意的に）"
+      ],
+      "example": "Port congestion adversely affected Q2 delivery lead times.",
+      "cloze": "Prolonged dry weather ____ impacted regional grain yields.",
+      "clozeAnswer": "adversely",
+      "clozeNote": "adversely affect / impact が圧倒的に多い。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "part5",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_084",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "adept",
+      "ipa": "/əˈdept/",
+      "stress": "a-DEPT",
+      "meaningJa": "熟達した、巧みな（+ at / in）",
+      "nuanceEn": "Very skilled or proficient at something.",
+      "collocations": [
+        "adept at negotiating",
+        "adept in analytics"
+      ],
+      "paraphrase": [
+        "skilled",
+        "proficient"
+      ],
+      "contrast": [
+        "adapt（適応する） / adopt（採用する）"
+      ],
+      "example": "She is particularly adept at translating technical specs for clients.",
+      "cloze": "We need a project lead ____ at coordinating cross-border teams.",
+      "clozeAnswer": "adept",
+      "clozeNote": "adapt / adopt との3兄弟ひっかけに注意。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "prep",
+        "confusable"
+      ]
+    },
+    {
+      "id": "t990_085",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "entail",
+      "ipa": "/ɪnˈteɪl/",
+      "stress": "en-TAIL",
+      "meaningJa": "（必然的に）伴う、必要とする",
+      "nuanceEn": "Involve something as a necessary or inevitable part.",
+      "collocations": [
+        "entail significant cost",
+        "entail extra work"
+      ],
+      "paraphrase": [
+        "involve",
+        "require"
+      ],
+      "contrast": [
+        "exclude（除外する）"
+      ],
+      "example": "Migrating to a new ERP system will entail extensive staff training.",
+      "cloze": "Expanding overnight service would ____ hiring additional dispatchers.",
+      "clozeAnswer": "entail",
+      "clozeNote": "目的語に動名詞(V-ing)も取れる。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "operations",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_086",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "repercussion",
+      "ipa": "/ˌriː.pərˈkʌʃ.ən/",
+      "stress": "re-per-CUS-sion",
+      "meaningJa": "（予期せぬ悪い）影響、反響（通例複数）",
+      "nuanceEn": "An unintended consequence occurring after an event.",
+      "collocations": [
+        "serious repercussions",
+        "legal repercussions"
+      ],
+      "paraphrase": [
+        "fallout",
+        "ramification"
+      ],
+      "contrast": [
+        "benefit（利益）"
+      ],
+      "example": "Missing the regulatory filing deadline could carry severe repercussions.",
+      "cloze": "The recall had lasting ____ for the supplier's reputation.",
+      "clozeAnswer": "repercussions",
+      "clozeNote": "主にネガティブな余波・影響を指す。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "risk",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_087",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "substantiate",
+      "ipa": "/səbˈstæn.ʃi.eɪt/",
+      "stress": "sub-STAN-ti-ate",
+      "meaningJa": "（主張・経費を）実証する、裏付ける",
+      "nuanceEn": "Provide evidence to prove the truth of.",
+      "collocations": [
+        "substantiate a claim",
+        "substantiate expenses"
+      ],
+      "paraphrase": [
+        "verify",
+        "corroborate"
+      ],
+      "contrast": [
+        "refute（反論する）"
+      ],
+      "example": "Receipts are required to substantiate all international travel claims.",
+      "cloze": "No market data were provided to ____ the revenue forecast.",
+      "clozeAnswer": "substantiate",
+      "clozeNote": "corroborate と並ぶ「裏付ける」の最難関動詞。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "audit",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_088",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "resilient",
+      "ipa": "/rɪˈzɪl.jənt/",
+      "stress": "re-SIL-ient",
+      "meaningJa": "回復力のある、強靭な",
+      "nuanceEn": "Able to withstand or recover quickly from difficult conditions.",
+      "collocations": [
+        "resilient supply chain",
+        "resilient demand"
+      ],
+      "paraphrase": [
+        "robust",
+        "adaptable"
+      ],
+      "contrast": [
+        "fragile（脆い）"
+      ],
+      "example": "Regional sourcing made the supply chain far more resilient.",
+      "cloze": "Subscription revenue remained remarkably ____ during the downturn.",
+      "clozeAnswer": "resilient",
+      "clozeNote": "名詞 resilience もビジネス記事の常連。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "strategy",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_089",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "prudent",
+      "ipa": "/ˈpruː.dənt/",
+      "stress": "PRU-dent",
+      "meaningJa": "慎重な、賢明な、思慮深い",
+      "nuanceEn": "Acting with or showing care and thought for the future.",
+      "collocations": [
+        "prudent investment",
+        "prudent measure"
+      ],
+      "paraphrase": [
+        "wise",
+        "cautious"
+      ],
+      "contrast": [
+        "reckless（無謀な）"
+      ],
+      "example": "Setting aside a cash reserve is a prudent safeguard against volatility.",
+      "cloze": "Financial advisers recommended a ____ approach to debt expansion.",
+      "clozeAnswer": "prudent",
+      "clozeNote": "資金管理・リスク判断の文脈で定番。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "finance",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_090",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "defray",
+      "ipa": "/dɪˈfreɪ/",
+      "stress": "de-FRAY",
+      "meaningJa": "（費用の一部・全部を）まかなう、支払う",
+      "nuanceEn": "Provide money to pay a cost or expense.",
+      "collocations": [
+        "defray expenses",
+        "defray the cost of"
+      ],
+      "paraphrase": [
+        "cover",
+        "offset"
+      ],
+      "contrast": [
+        "charge（請求する）"
+      ],
+      "example": "Sponsorships helped defray the cost of renting the convention hall.",
+      "cloze": "A travel stipend is offered to help ____ lodging costs for speakers.",
+      "clozeAnswer": "defray",
+      "clozeNote": "cover / pay for の990点帯フォーマル言い換え。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "finance",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_091",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "stipend",
+      "ipa": "/ˈstaɪ.pend/",
+      "stress": "STI-pend",
+      "meaningJa": "（研修・リモートワーク等の）定額手当、支給金",
+      "nuanceEn": "A fixed regular sum paid as an allowance.",
+      "collocations": [
+        "monthly stipend",
+        "remote-work stipend"
+      ],
+      "paraphrase": [
+        "allowance",
+        "grant"
+      ],
+      "contrast": [
+        "fine（罰金）"
+      ],
+      "example": "Remote staff receive an annual stipend for ergonomic office gear.",
+      "cloze": "Interns are provided a housing ____ during the twelve-week program.",
+      "clozeAnswer": "stipend",
+      "clozeNote": "福利厚生メールで頻出。",
+      "register": "business",
+      "difficulty": 4,
+      "tags": [
+        "hr",
+        "salary"
+      ]
+    },
+    {
+      "id": "t990_092",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "collateral",
+      "ipa": "/kəˈlæt.ər.əl/",
+      "stress": "col-LAT-er-al",
+      "meaningJa": "担保／副次的な",
+      "nuanceEn": "Asset pledged as security for repayment of a loan.",
+      "collocations": [
+        "loan collateral",
+        "marketing collateral"
+      ],
+      "paraphrase": [
+        "security",
+        "promotional materials"
+      ],
+      "contrast": [
+        "unsecured（無担保の）"
+      ],
+      "example": "The firm used commercial real estate as collateral for the credit line.",
+      "cloze": "Sales teams received updated product ____ before the trade show.",
+      "clozeAnswer": "collateral",
+      "clozeNote": "金融では「担保」、マーケでは「販促資料一式」の多義語！",
+      "register": "business",
+      "difficulty": 4,
+      "tags": [
+        "polysemy",
+        "finance"
+      ]
+    },
+    {
+      "id": "t990_093",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "recede",
+      "ipa": "/rɪˈsiːd/",
+      "stress": "re-CEDE",
+      "meaningJa": "（リスク・懸念・水位が）後退する、引く",
+      "nuanceEn": "Go or move back or further away from a previous position.",
+      "collocations": [
+        "fears recede",
+        "inflation recedes"
+      ],
+      "paraphrase": [
+        "subside",
+        "diminish"
+      ],
+      "contrast": [
+        "escalate（激化する）"
+      ],
+      "example": "Supply bottlenecks began to recede in the second half of the year.",
+      "cloze": "As inflationary pressures ____, borrowing costs are expected to ease.",
+      "clozeAnswer": "recede",
+      "clozeNote": "名詞 recession（景気後退）と同語源。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "econ",
+        "derivation"
+      ]
+    },
+    {
+      "id": "t990_094",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "unilateral",
+      "ipa": "/ˌjuː.nɪˈlæt.ər.əl/",
+      "stress": "u-ni-LAT-er-al",
+      "meaningJa": "一方的な、単独の",
+      "nuanceEn": "Performed by or affecting only one person, group, or side.",
+      "collocations": [
+        "unilateral decision",
+        "unilateral change"
+      ],
+      "paraphrase": [
+        "one-sided",
+        "independent"
+      ],
+      "contrast": [
+        "bilateral（二国間・双方の）"
+      ],
+      "example": "No unilateral changes to the service scope are permitted without sign-off.",
+      "cloze": "The vendor's ____ price hike prompted several clients to switch.",
+      "clozeAnswer": "unilateral",
+      "clozeNote": "bilateral（双方の）/ multilateral（多角的な）とセット。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "contract",
+        "derivation"
+      ]
+    },
+    {
+      "id": "t990_095",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "bilateral",
+      "ipa": "/baɪˈlæt.ər.əl/",
+      "stress": "bi-LAT-er-al",
+      "meaningJa": "双方の、二国間の",
+      "nuanceEn": "Having or relating to two sides; affecting both sides.",
+      "collocations": [
+        "bilateral agreement",
+        "bilateral trade"
+      ],
+      "paraphrase": [
+        "two-way",
+        "mutual"
+      ],
+      "contrast": [
+        "unilateral（一方的な）"
+      ],
+      "example": "Both ministries signed a bilateral customs-facilitation pact.",
+      "cloze": "The ____ accord simplifies licensing for engineers in both countries.",
+      "clozeAnswer": "bilateral",
+      "clozeNote": "bi-(2) + lateral(側)。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "policy",
+        "derivation"
+      ]
+    },
+    {
+      "id": "t990_096",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "arbitration",
+      "ipa": "/ˌɑːr.bɪˈtreɪ.ʃən/",
+      "stress": "ar-bi-TRA-tion",
+      "meaningJa": "（紛争の）仲裁、調停",
+      "nuanceEn": "Using an independent third party to settle a dispute.",
+      "collocations": [
+        "binding arbitration",
+        "arbitration clause"
+      ],
+      "paraphrase": [
+        "mediation",
+        "dispute resolution"
+      ],
+      "contrast": [
+        "litigation（訴訟）"
+      ],
+      "example": "Contract disputes will be resolved through binding arbitration.",
+      "cloze": "Both parties agreed to enter ____ rather than pursue costly litigation.",
+      "clozeAnswer": "arbitration",
+      "clozeNote": "契約書末尾の紛争解決条項で定番。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "contract",
+        "legal"
+      ]
+    },
+    {
+      "id": "t990_097",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "indemnify",
+      "ipa": "/ɪnˈdem.nɪ.faɪ/",
+      "stress": "in-DEM-ni-fy",
+      "meaningJa": "（損害・責任を）補償する、免責する",
+      "nuanceEn": "Compensate for harm or loss; secure against legal liability.",
+      "collocations": [
+        "indemnify against loss",
+        "indemnification clause"
+      ],
+      "paraphrase": [
+        "compensate",
+        "insure against"
+      ],
+      "contrast": [
+        "penalize（罰する）"
+      ],
+      "example": "The vendor agrees to indemnify the client against third-party IP claims.",
+      "cloze": "Under Section 9, the contractor shall ____ the host for site damages.",
+      "clozeAnswer": "indemnify",
+      "clozeNote": "法務・契約書の990点帯定番語。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "contract",
+        "legal"
+      ]
+    },
+    {
+      "id": "t990_098",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "moratorium",
+      "ipa": "/ˌmɔːr.əˈtɔːr.i.əm/",
+      "stress": "mor-a-TO-ri-um",
+      "meaningJa": "（活動・支払いの）一時停止、モラトリアム",
+      "nuanceEn": "A temporary prohibition of an activity.",
+      "collocations": [
+        "hiring moratorium",
+        "debt moratorium"
+      ],
+      "paraphrase": [
+        "temporary freeze",
+        "suspension"
+      ],
+      "contrast": [
+        "resumption（再開）"
+      ],
+      "example": "The council placed a six-month moratorium on new commercial permits.",
+      "cloze": "A temporary ____ on nonessential hiring remains in effect until April.",
+      "clozeAnswer": "moratorium",
+      "clozeNote": "freeze / suspension の格調高い言い換え。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "policy",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "t990_099",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "concession",
+      "ipa": "/kənˈseʃ.ən/",
+      "stress": "con-CES-sion",
+      "meaningJa": "譲歩、特例、（空港・会場内の）売店営業権",
+      "nuanceEn": "Something granted in response to demands, or a commercial stand.",
+      "collocations": [
+        "make a concession",
+        "concession stand"
+      ],
+      "paraphrase": [
+        "compromise",
+        "vendor booth"
+      ],
+      "contrast": [
+        "refusal（拒絶）"
+      ],
+      "example": "Union negotiators secured a key concession on shift scheduling.",
+      "cloze": "Airport ____ revenues rose sharply with summer passenger traffic.",
+      "clozeAnswer": "concession",
+      "clozeNote": "「譲歩」と「施設内売店」の2意味がどちらもTOEICに出る。",
+      "register": "business",
+      "difficulty": 4,
+      "tags": [
+        "polysemy",
+        "negotiation"
+      ]
+    },
+    {
+      "id": "t990_100",
+      "track": "toeic990",
+      "source": "TOEIC 900+",
+      "kind": "word",
+      "headword": "commence",
+      "ipa": "/kəˈmens/",
+      "stress": "com-MENCE",
+      "meaningJa": "開始する、始まる（フォーマルな begin）",
+      "nuanceEn": "Begin or start formally.",
+      "collocations": [
+        "commence operations",
+        "commence on May 1"
+      ],
+      "paraphrase": [
+        "begin",
+        "initiate"
+      ],
+      "contrast": [
+        "conclude（終了する）"
+      ],
+      "example": "Renovation of the west wing will commence next Monday.",
+      "cloze": "Boarding will ____ thirty minutes prior to scheduled departure.",
+      "clozeAnswer": "commence",
+      "clozeNote": "begin / start の公式アナウンス・契約書版。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "operations",
+        "paraphrase"
+      ]
+    }
+  ],
+  "drama": [
+    {
+      "id": "drm_001",
+      "track": "drama",
+      "source": "Drama",
+      "kind": "phrase",
+      "headword": "You're reading too much into it.",
+      "ipa": "/jʊr ˈriː.dɪŋ tuː mʌtʃ ˈɪn.tuː ɪt/",
+      "stress": "READ-ing too MUCH IN-to it",
+      "meaningJa": "深読みしすぎだよ。",
+      "nuanceEn": "Casual pushback when someone over-analyzes a small cue.",
+      "collocations": [
+        "read too much into this",
+        "don't read into it"
+      ],
+      "paraphrase": [
+        "You're overthinking it."
+      ],
+      "contrast": [
+        "take it literally（文字通りに取る）"
+      ],
+      "example": "She just texted 'fine.' You're reading too much into it.",
+      "cloze": "Relax—you're ____ too much into a two-word text.",
+      "clozeAnswer": "reading",
+      "clozeNote": "read into ~ で「〜の裏を読む・深読みする」。",
+      "register": "spoken",
+      "difficulty": 3,
+      "tags": [
+        "nuance",
+        "phrasal"
+      ]
+    },
+    {
+      "id": "drm_002",
+      "track": "drama",
+      "source": "Drama",
+      "kind": "phrase",
+      "headword": "pull it off",
+      "ipa": "/pʊl ɪt ˈɔːf/",
+      "stress": "pull it OFF",
+      "meaningJa": "（難しいことを）うまくやってのける",
+      "nuanceEn": "Succeed in doing something tricky or unlikely.",
+      "collocations": [
+        "pull off a bluff",
+        "barely pulled it off"
+      ],
+      "paraphrase": [
+        "manage it",
+        "nail it"
+      ],
+      "contrast": [
+        "call it off（中止する）"
+      ],
+      "example": "I can't believe we actually pulled it off without getting caught.",
+      "cloze": "With only two days left, do you really think we can ____ it off?",
+      "clozeAnswer": "pull",
+      "clozeNote": "pull off（やり遂げる）vs call off（中止する）。",
+      "register": "spoken",
+      "difficulty": 3,
+      "tags": [
+        "phrasal",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "drm_003",
+      "track": "drama",
+      "source": "Drama",
+      "kind": "phrase",
+      "headword": "cut me some slack",
+      "ipa": "/kʌt miː səm ˈslæk/",
+      "stress": "cut me some SLACK",
+      "meaningJa": "ちょっと大目に見てよ、厳しく言いすぎないでよ",
+      "nuanceEn": "Asking someone not to judge or pressure you harshly.",
+      "collocations": [
+        "cut him some slack"
+      ],
+      "paraphrase": [
+        "give me a break",
+        "go easy on me"
+      ],
+      "contrast": [
+        "pick up the slack（穴を埋める）"
+      ],
+      "example": "It's my first week here—cut me some slack.",
+      "cloze": "He's been working doubles all week; cut him some ____.",
+      "clozeAnswer": "slack",
+      "clozeNote": "slack（たるみ・余裕）を少し与えてくれ→大目に見て。",
+      "register": "spoken",
+      "difficulty": 3,
+      "tags": [
+        "idiom",
+        "emotion"
+      ]
+    },
+    {
+      "id": "drm_004",
+      "track": "drama",
+      "source": "Drama",
+      "kind": "phrase",
+      "headword": "Let's call it a night.",
+      "ipa": "/lets ˈkɔːl ɪt ə ˈnaɪt/",
+      "stress": "CALL it a NIGHT",
+      "meaningJa": "今夜はここまでにしよう。",
+      "nuanceEn": "Signal to end an activity, shift, or hangout for the evening.",
+      "collocations": [
+        "call it a day",
+        "call it a night"
+      ],
+      "paraphrase": [
+        "Let's wrap up."
+      ],
+      "contrast": [
+        "turn in early（早めに寝る）"
+      ],
+      "example": "We're all beat. Let's call it a night and pick this up tomorrow.",
+      "cloze": "It's past midnight—let's ____ it a night.",
+      "clozeAnswer": "call",
+      "clozeNote": "call it a day / call it a night は会話の締め定番。",
+      "register": "spoken",
+      "difficulty": 2,
+      "tags": [
+        "dialogue",
+        "closure"
+      ]
+    },
+    {
+      "id": "drm_005",
+      "track": "drama",
+      "source": "Drama",
+      "kind": "phrase",
+      "headword": "I wouldn't bet on it.",
+      "ipa": "/aɪ ˈwʊd.ənt ˈbet ɒn ɪt/",
+      "stress": "WOULD-n't BET on it",
+      "meaningJa": "それはあてにしないほうがいいよ。",
+      "nuanceEn": "Skeptical understatement expressing low confidence.",
+      "collocations": [
+        "don't count on it"
+      ],
+      "paraphrase": [
+        "Unlikely.",
+        "I doubt it."
+      ],
+      "contrast": [
+        "bet on something（賭ける・確信する）"
+      ],
+      "example": "Think he'll show up on time? I wouldn't bet on it.",
+      "cloze": "He promised to call back today, though I wouldn't ____ on it.",
+      "clozeAnswer": "bet",
+      "clozeNote": "軽い皮肉・懐疑を込めた控えめな否定。",
+      "register": "spoken",
+      "difficulty": 3,
+      "tags": [
+        "sarcasm",
+        "understatement"
+      ]
+    },
+    {
+      "id": "drm_006",
+      "track": "drama",
+      "source": "Drama",
+      "kind": "phrase",
+      "headword": "beat around the bush",
+      "ipa": "/biːt əˈraʊnd ðə ˈbʊʃ/",
+      "stress": "beat a-ROUND the BUSH",
+      "meaningJa": "遠回しに言う、核心を避ける",
+      "nuanceEn": "Avoid talking directly about an uncomfortable main point.",
+      "collocations": [
+        "stop beating around the bush"
+      ],
+      "paraphrase": [
+        "dance around the issue"
+      ],
+      "contrast": [
+        "get straight to the point（単刀直入に言う）"
+      ],
+      "example": "Stop beating around the bush and tell me what happened.",
+      "cloze": "Don't ____ around the bush—just tell us the bad news.",
+      "clozeAnswer": "beat",
+      "clozeNote": "否定命令 Don't / Stop とよく一緒に使われる。",
+      "register": "spoken",
+      "difficulty": 3,
+      "tags": [
+        "idiom",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "drm_007",
+      "track": "drama",
+      "source": "Drama",
+      "kind": "phrase",
+      "headword": "catch someone off guard",
+      "ipa": "/kætʃ ˈsʌm.wʌn ɔːf ˈɡɑːrd/",
+      "stress": "catch off GUARD",
+      "meaningJa": "不意を突く、油断しているところを驚かせる",
+      "nuanceEn": "Surprise someone when they are unprepared.",
+      "collocations": [
+        "caught me off guard"
+      ],
+      "paraphrase": [
+        "take by surprise",
+        "blindside"
+      ],
+      "contrast": [
+        "on one's guard（警戒して）"
+      ],
+      "example": "Her resignation completely caught the whole team off guard.",
+      "cloze": "That question really ____ me off guard during the interview.",
+      "clozeAnswer": "caught",
+      "clozeNote": "be caught off guard（不意を突かれる）も頻出。",
+      "register": "spoken",
+      "difficulty": 3,
+      "tags": [
+        "idiom",
+        "nuance"
+      ]
+    },
+    {
+      "id": "drm_008",
+      "track": "drama",
+      "source": "Drama",
+      "kind": "phrase",
+      "headword": "play it by ear",
+      "ipa": "/pleɪ ɪt baɪ ˈɪr/",
+      "stress": "play it by EAR",
+      "meaningJa": "行き当たりばったりでやる、その場の状況を見て決める",
+      "nuanceEn": "Decide how to proceed as events unfold rather than following a fixed plan.",
+      "collocations": [
+        "let's just play it by ear"
+      ],
+      "paraphrase": [
+        "improvise",
+        "see how it goes"
+      ],
+      "contrast": [
+        "stick to the plan（計画通りに進める）"
+      ],
+      "example": "We don't know when the rain will stop, so let's play it by ear.",
+      "cloze": "I'm not sure when I'll wrap up, so let's ____ it by ear.",
+      "clozeAnswer": "play",
+      "clozeNote": "楽譜を見ず耳で弾く→臨機応変に対応する。",
+      "register": "spoken",
+      "difficulty": 3,
+      "tags": [
+        "idiom",
+        "casual"
+      ]
+    },
+    {
+      "id": "drm_009",
+      "track": "drama",
+      "source": "Drama",
+      "kind": "phrase",
+      "headword": "get the hang of it",
+      "ipa": "/ɡet ðə ˈhæŋ əv ɪt/",
+      "stress": "get the HANG of it",
+      "meaningJa": "コツをつかむ、要領を得る",
+      "nuanceEn": "Learn how to do something smoothly through practice.",
+      "collocations": [
+        "finally got the hang of it"
+      ],
+      "paraphrase": [
+        "figure it out",
+        "pick it up"
+      ],
+      "contrast": [
+        "struggle with（苦労する）"
+      ],
+      "example": "The shortcuts felt weird at first, but you'll get the hang of it quickly.",
+      "cloze": "Give it a couple of sessions and you'll get the ____ of it.",
+      "clozeAnswer": "hang",
+      "clozeNote": "操作やスポーツなどの「コツ」。",
+      "register": "spoken",
+      "difficulty": 2,
+      "tags": [
+        "idiom",
+        "casual"
+      ]
+    },
+    {
+      "id": "drm_010",
+      "track": "drama",
+      "source": "Drama",
+      "kind": "phrase",
+      "headword": "spill the beans",
+      "ipa": "/spɪl ðə ˈbiːnz/",
+      "stress": "SPILL the BEANS",
+      "meaningJa": "秘密をうっかり漏らす、白状する",
+      "nuanceEn": "Reveal secret or surprise information prematurely.",
+      "collocations": [
+        "don't spill the beans"
+      ],
+      "paraphrase": [
+        "let the cat out of the bag",
+        "blurt it out"
+      ],
+      "contrast": [
+        "keep it under wraps（秘密にしておく）"
+      ],
+      "example": "Someone spilled the beans about the surprise farewell party.",
+      "cloze": "Promise you won't ____ the beans before Friday's announcement.",
+      "clozeAnswer": "spill",
+      "clozeNote": "カジュアルな秘密漏洩の定番イディオム。",
+      "register": "spoken",
+      "difficulty": 2,
+      "tags": [
+        "idiom",
+        "dialogue"
+      ]
+    }
+  ],
+  "news": [
+    {
+      "id": "nws_001",
+      "track": "news",
+      "source": "News",
+      "kind": "word",
+      "headword": "curb",
+      "ipa": "/kɜːrb/",
+      "stress": "CURB",
+      "meaningJa": "（インフレ・拡大・排出を）抑制する、歯止めをかける",
+      "nuanceEn": "Restrain or keep in check—very common in headlines.",
+      "collocations": [
+        "curb inflation",
+        "curb emissions"
+      ],
+      "paraphrase": [
+        "restrain",
+        "rein in"
+      ],
+      "contrast": [
+        "eliminate（廃絶する）"
+      ],
+      "example": "The central bank raised rates to curb stubborn inflation.",
+      "cloze": "Policymakers introduced tighter lending rules to ____ housing speculation.",
+      "clozeAnswer": "curb",
+      "clozeNote": "見出しで短い動詞として超頻出。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "headline",
+        "econ"
+      ]
+    },
+    {
+      "id": "nws_002",
+      "track": "news",
+      "source": "News",
+      "kind": "word",
+      "headword": "brace for",
+      "ipa": "/breɪs fɔːr/",
+      "stress": "BRACE for",
+      "meaningJa": "（悪影響・衝撃・嵐に）身構える、備える",
+      "nuanceEn": "Prepare for something difficult or unpleasant.",
+      "collocations": [
+        "brace for impact",
+        "brace for volatility"
+      ],
+      "paraphrase": [
+        "prepare for",
+        "get ready for"
+      ],
+      "contrast": [
+        "shrug off（気に留めない）"
+      ],
+      "example": "Markets are bracing for a tighter-than-expected jobs report.",
+      "cloze": "Coastal cities are ____ for heavy flooding ahead of the typhoon.",
+      "clozeAnswer": "bracing",
+      "clozeNote": "進行形 be bracing for ~ が報道記事の定型。",
+      "register": "formal",
+      "difficulty": 3,
+      "tags": [
+        "headline",
+        "finance"
+      ]
+    },
+    {
+      "id": "nws_003",
+      "track": "news",
+      "source": "News",
+      "kind": "word",
+      "headword": "gridlock",
+      "ipa": "/ˈɡrɪd.lɒk/",
+      "stress": "GRID-lock",
+      "meaningJa": "（議会・交渉・交通の）膠着状態、完全な停滞",
+      "nuanceEn": "A situation where no progress is possible due to opposing sides.",
+      "collocations": [
+        "legislative gridlock",
+        "political gridlock"
+      ],
+      "paraphrase": [
+        "deadlock",
+        "stalemate"
+      ],
+      "contrast": [
+        "momentum（勢い）"
+      ],
+      "example": "Partisan gridlock stalled the infrastructure bill for months.",
+      "cloze": "Lawmakers warned that budget ____ could trigger a partial shutdown.",
+      "clozeAnswer": "gridlock",
+      "clozeNote": "交通渋滞から転じて政治・交渉の完全膠着。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "politics",
+        "headline"
+      ]
+    },
+    {
+      "id": "nws_004",
+      "track": "news",
+      "source": "News",
+      "kind": "word",
+      "headword": "tumble",
+      "ipa": "/ˈtʌm.bəl/",
+      "stress": "TUM-ble",
+      "meaningJa": "（株価・数値が）急落する、転落する",
+      "nuanceEn": "Fall suddenly and sharply in value or amount.",
+      "collocations": [
+        "shares tumbled",
+        "tumble by 8%"
+      ],
+      "paraphrase": [
+        "plunge",
+        "slump"
+      ],
+      "contrast": [
+        "surge（急騰する）"
+      ],
+      "example": "Tech shares tumbled after the chipmaker trimmed its annual forecast.",
+      "cloze": "Bond yields ____ following weaker-than-expected manufacturing data.",
+      "clozeAnswer": "tumbled",
+      "clozeNote": "市況ニュースで plunge / slide と並び頻出。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "finance",
+        "headline"
+      ]
+    },
+    {
+      "id": "nws_005",
+      "track": "news",
+      "source": "News",
+      "kind": "word",
+      "headword": "looming",
+      "ipa": "/ˈluː.mɪŋ/",
+      "stress": "LOOM-ing",
+      "meaningJa": "（危機・期限が）差し迫った、不気味に迫る",
+      "nuanceEn": "About to happen and seeming threatening or large.",
+      "collocations": [
+        "looming deadline",
+        "looming recession"
+      ],
+      "paraphrase": [
+        "impending",
+        "approaching"
+      ],
+      "contrast": [
+        "distant（遠い）"
+      ],
+      "example": "Negotiators worked overnight ahead of a looming strike deadline.",
+      "cloze": "Utilities are upgrading substations to handle a ____ surge in summer load.",
+      "clozeAnswer": "looming",
+      "clozeNote": "動詞 loom（不気味に現れる・迫る）の現在分詞形容詞。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "headline",
+        "news"
+      ]
+    },
+    {
+      "id": "nws_006",
+      "track": "news",
+      "source": "News",
+      "kind": "word",
+      "headword": "backlash",
+      "ipa": "/ˈbæk.læʃ/",
+      "stress": "BACK-lash",
+      "meaningJa": "強い反発、激しい非難",
+      "nuanceEn": "A strong adverse reaction by a large number of people.",
+      "collocations": [
+        "face public backlash",
+        "spark backlash"
+      ],
+      "paraphrase": [
+        "outcry",
+        "pushback"
+      ],
+      "contrast": [
+        "endorsement（支持）"
+      ],
+      "example": "The fee increase sparked an immediate backlash from small merchants.",
+      "cloze": "The platform reversed its policy change after intense user ____.",
+      "clozeAnswer": "backlash",
+      "clozeNote": "spark / trigger / face backlash のコロケーション。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "politics",
+        "media"
+      ]
+    },
+    {
+      "id": "nws_007",
+      "track": "news",
+      "source": "News",
+      "kind": "word",
+      "headword": "stalemate",
+      "ipa": "/ˈsteɪl.meɪt/",
+      "stress": "STALE-mate",
+      "meaningJa": "手詰まり、膠着状態",
+      "nuanceEn": "A situation where neither side can make progress or win.",
+      "collocations": [
+        "break the stalemate",
+        "diplomatic stalemate"
+      ],
+      "paraphrase": [
+        "deadlock",
+        "impasse"
+      ],
+      "contrast": [
+        "breakthrough（打開）"
+      ],
+      "example": "Mediators proposed a phased truce to break the stalemate.",
+      "cloze": "Months of trade talks ended in a ____ over agricultural tariffs.",
+      "clozeAnswer": "stalemate",
+      "clozeNote": "チェスの引き分け局面が語源。break the stalemate が定型。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "politics",
+        "negotiation"
+      ]
+    },
+    {
+      "id": "nws_008",
+      "track": "news",
+      "source": "News",
+      "kind": "word",
+      "headword": "headwind",
+      "ipa": "/ˈhed.wɪnd/",
+      "stress": "HEAD-wind",
+      "meaningJa": "逆風、業績・成長を阻む要因（通例複数）",
+      "nuanceEn": "Economic or market conditions that slow growth.",
+      "collocations": [
+        "economic headwinds",
+        "face headwinds"
+      ],
+      "paraphrase": [
+        "obstacles",
+        "pressures"
+      ],
+      "contrast": [
+        "tailwind（追い風）"
+      ],
+      "example": "Exporters face currency headwinds despite steady overseas orders.",
+      "cloze": "Higher borrowing costs remain a major ____ for commercial builders.",
+      "clozeAnswer": "headwind",
+      "clozeNote": "決算記事・経済ニュースで tailwind と対で頻出。",
+      "register": "formal",
+      "difficulty": 4,
+      "tags": [
+        "econ",
+        "finance"
+      ]
+    },
+    {
+      "id": "nws_009",
+      "track": "news",
+      "source": "News",
+      "kind": "word",
+      "headword": "overture",
+      "ipa": "/ˈoʊ.vər.tʃʊr/",
+      "stress": "O-ver-ture",
+      "meaningJa": "（和解・交渉・買収の）打診、アプローチ",
+      "nuanceEn": "An introduction or approach aimed at opening negotiations.",
+      "collocations": [
+        "diplomatic overtures",
+        "rebuff an overture"
+      ],
+      "paraphrase": [
+        "approach",
+        "proposal"
+      ],
+      "contrast": [
+        "ultimatum（最後通告）"
+      ],
+      "example": "The board rejected the rival's informal acquisition overtures.",
+      "cloze": "Analysts viewed the visit as a cautious ____ toward resuming talks.",
+      "clozeAnswer": "overture",
+      "clozeNote": "音楽の「序曲」から転じて交渉の切り出し・打診。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "diplomacy",
+        "corporate"
+      ]
+    },
+    {
+      "id": "nws_010",
+      "track": "news",
+      "source": "News",
+      "kind": "word",
+      "headword": "bellwether",
+      "ipa": "/ˈbel.weð.ər/",
+      "stress": "BELL-weth-er",
+      "meaningJa": "先行指標、業界の動向を占うバロメーター",
+      "nuanceEn": "An indicator or predictor of wider market or political trends.",
+      "collocations": [
+        "industry bellwether",
+        "economic bellwether"
+      ],
+      "paraphrase": [
+        "indicator",
+        "barometer"
+      ],
+      "contrast": [
+        "laggard（出遅れ銘柄）"
+      ],
+      "example": "Logistics volume is widely watched as a bellwether for global trade.",
+      "cloze": "Investors treat the chipmaker's earnings as a ____ for AI spending.",
+      "clozeAnswer": "bellwether",
+      "clozeNote": "群れを先導する鈴付きの羊が語源。天気(weather)ではない。",
+      "register": "formal",
+      "difficulty": 5,
+      "tags": [
+        "finance",
+        "econ"
+      ]
+    }
+  ]
+}

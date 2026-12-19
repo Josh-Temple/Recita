@@ -1,0 +1,98 @@
+import type { LexisItem, ProgressRecord, Rating, SessionCard } from './types';
+
+export const INTERVAL_DAYS = [0, 1, 3, 7, 14, 30] as const;
+const DAY_MS = 86_400_000;
+
+export function isDue(record: ProgressRecord | undefined, nowMs = Date.now()): boolean {
+  if (!record || !record.dueAt) return false;
+  return new Date(record.dueAt).getTime() <= nowMs;
+}
+
+export function computeNextProgress(
+  prev: ProgressRecord | undefined,
+  rating: Rating,
+  nowMs = Date.now()
+): { record: ProgressRecord; reinsertOffset: number | null } {
+  const base = prev ?? {
+    intervalStep: 0,
+    lapses: 0,
+    reps: 0,
+    streak: 0,
+    dueAt: new Date(nowMs).toISOString(),
+    lastRatedAt: new Date(nowMs).toISOString(),
+  };
+
+  let intervalStep = base.intervalStep;
+  let lapses = base.lapses;
+  let streak = base.streak;
+  let reinsertOffset: number | null = null;
+
+  if (rating === 'again') {
+    intervalStep = 0;
+    lapses += 1;
+    streak = 0;
+    reinsertOffset = 2;
+  } else if (rating === 'hard') {
+    intervalStep = Math.max(0, base.intervalStep);
+    lapses += 1;
+    streak = 0;
+    reinsertOffset = 4;
+  } else if (rating === 'good') {
+    intervalStep = Math.min(INTERVAL_DAYS.length - 1, base.intervalStep + 1);
+    streak += 1;
+  } else {
+    intervalStep = Math.min(INTERVAL_DAYS.length - 1, base.intervalStep + 2);
+    streak += 1;
+  }
+
+  const days = INTERVAL_DAYS[intervalStep];
+  return {
+    record: {
+      intervalStep,
+      lapses,
+      reps: base.reps + 1,
+      streak,
+      dueAt: new Date(nowMs + days * DAY_MS).toISOString(),
+      lastRatedAt: new Date(nowMs).toISOString(),
+    },
+    reinsertOffset,
+  };
+}
+
+export function reinsertCard(
+  queue: SessionCard[],
+  currentIndex: number,
+  itemId: string,
+  offset: number
+): SessionCard[] {
+  const upcoming = queue.slice(currentIndex + 1, currentIndex + 6);
+  if (upcoming.some((c) => c.itemId === itemId)) return queue;
+  const copy = [...queue];
+  const insertAt = Math.min(copy.length, currentIndex + 1 + offset);
+  copy.splice(insertAt, 0, { itemId, reinserted: true });
+  return copy;
+}
+
+function shuffle<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+export function buildSessionQueue(
+  items: LexisItem[],
+  progress: Record<string, ProgressRecord>,
+  limit: number,
+  nowMs = Date.now()
+): SessionCard[] {
+  const due = shuffle(items.filter((it) => isDue(progress[it.id], nowMs)));
+  const unseen = shuffle(items.filter((it) => !progress[it.id]));
+  const later = shuffle(items.filter((it) => progress[it.id] && !isDue(progress[it.id], nowMs)));
+  return [...due, ...unseen, ...later].slice(0, limit).map((it) => ({
+    itemId: it.id,
+    reinserted: false,
+  }));
+}

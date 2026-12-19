@@ -1,46 +1,54 @@
-export type ItemType = 'frame' | 'sentence' | 'pair';
+export type TrackId = 'toeic990' | 'drama' | 'news' | 'core' | 'echoir' | 'weak';
+export type LearningMode = 'vocab' | 'cloze' | 'echo';
+export type JudgeMode = 'self' | 'type';
+export type RatingScale = '2' | '4';
+export type Direction = 'en-ja' | 'ja-en';
+export type Rating = 'again' | 'hard' | 'good' | 'easy';
 
-export type ItemFamily =
-  | 'soft_refusal'
-  | 'clarification'
-  | 'polite_request'
-  | 'soft_opinion';
-
-export type Rating = 'easy' | 'close' | 'hard';
-
-export interface Cue {
-  intent: string;
-  situation: string;
-  partial?: string;
-  first_words?: string;
-}
-
-export interface Item {
+export interface LexisItem {
   id: string;
-  itemType: ItemType;
-  family: ItemFamily;
-  target: string;
-  promptLine?: string;
-  cue: Cue;
-  frame: string;
-  slots: string[];
-  variations: string[];
-  practiceNote: string;
-  difficulty: number;
-  status: { published: boolean };
+  track: 'toeic990' | 'drama' | 'news' | 'core' | 'echoir';
+  source: string;
+  kind: string;
+  headword: string;
+  ipa?: string;
+  stress?: string;
+  meaningJa: string;
+  nuanceEn?: string;
+  pattern?: string;
+  collocations?: string[];
+  paraphrase?: string[];
+  contrast?: string[];
+  example?: string;
+  cloze?: string;
+  clozeAnswer?: string;
+  clozeNote?: string;
+  register?: string;
+  difficulty?: number;
+  tags?: string[];
 }
 
-export interface ItemProgress {
-  itemId: string;
-  nextReviewDate: string;
-  lastReviewedAt?: string;
-  lastRating?: Rating;
-  misses: number;
-  reviewCount: number;
+export interface ProgressRecord {
+  intervalStep: number;
+  lapses: number;
+  reps: number;
+  streak: number;
+  dueAt: string;
+  lastRatedAt: string;
 }
 
-export interface ReviewEvent {
+export interface SessionCard {
   itemId: string;
-  rating: Rating;
-  reviewedAt: string;
+  reinserted: boolean;
+}
+
+export interface AppSettings {
+  learningMode: LearningMode;
+  judgeMode: JudgeMode;
+  scale: RatingScale;
+  direction: Direction;
+  sessionSize: number;
+  speechRate: number;
+  echoHideJa: boolean;
+  dark: boolean;
 }
