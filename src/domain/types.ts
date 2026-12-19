@@ -1,6 +1,6 @@
 export type LanguageId = 'en' | 'zh';
 export type TrackId = string;
-export type LearningMode = 'vocab' | 'cloze' | 'echo' | 'rsvp';
+export type LearningMode = 'vocab' | 'cloze' | 'echo' | 'rsvp' | 'pattern' | 'shadow';
 export type JudgeMode = 'self' | 'type';
 export type RatingScale = '2' | '4';
 export type Direction = 'target-ja' | 'ja-target' | 'en-ja' | 'ja-en';

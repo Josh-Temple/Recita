@@ -10,6 +10,7 @@ import {
   normalizeDirection,
   SUPPORTED_LANGUAGES,
 } from './domain/language';
+import { buildPatternPuzzle, isPatternExactMatch, type PatternTile } from './domain/pattern';
 import { chunkSentence } from './domain/rsvp';
 import {
   buildSessionQueue,
@@ -85,6 +86,16 @@ export default function App() {
   const [rsvpIdx, setRsvpIdx] = useState(0);
   const [rsvpPlaying, setRsvpPlaying] = useState(false);
 
+  // Pattern (word-order / chunk assembly) state
+  const [patternSelected, setPatternSelected] = useState<PatternTile[]>([]);
+
+  // Shadow (voice recording self-check) state
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordedUrl, setRecordedUrl] = useState<string | null>(null);
+  const [micNote, setMicNote] = useState('');
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const recChunksRef = useRef<Blob[]>([]);
+
   // Library / Import state
   const [search, setSearch] = useState('');
   const [libFilter, setLibFilter] = useState<'all' | 'due' | 'weak' | 'slow' | 'unseen'>('all');
@@ -104,6 +115,25 @@ export default function App() {
     setToast(msg);
     window.setTimeout(() => setToast(''), 2400);
   }
+
+  function cleanupRecording() {
+    if (recorderRef.current && recorderRef.current.state !== 'inactive') {
+      try {
+        recorderRef.current.stop();
+      } catch {
+        // ignore
+      }
+    }
+    recorderRef.current = null;
+    setIsRecording(false);
+    setRecordedUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
+    setMicNote('');
+  }
+
+  useEffect(() => () => cleanupRecording(), []);
 
   // Hydrate from IndexedDB (migrating v3 localStorage automatically)
   useEffect(() => {
@@ -126,7 +156,7 @@ export default function App() {
     };
   }, []);
 
-  // Dynamically load active language pack (code-split chunk per language)
+  // Dynamically load active language pack
   useEffect(() => {
     let active = true;
     setPackLoading(true);
@@ -160,16 +190,16 @@ export default function App() {
     return getProgressForItem(progress, lang, itemId);
   }
 
+  function hasSentence(i: LexisItem): boolean {
+    if (!i.example) return false;
+    return lang === 'zh' ? i.example.length >= 8 : i.example.split(/\s+/).length >= 5;
+  }
+
   function filterItemsForMode(items: LexisItem[], mode: LearningMode): LexisItem[] {
     if (mode === 'cloze') return items.filter((i) => Boolean(i.cloze));
-    if (mode === 'echo') return items.filter((i) => Boolean(i.example || i.headword));
-    if (mode === 'rsvp') {
-      return items.filter((i) => {
-        if (!i.example) return false;
-        return lang === 'zh' ? i.example.length >= 8 : i.example.split(/\s+/).length >= 5;
-      });
-    }
-    return items.filter((i) => i.track !== 'echoir');
+    if (mode === 'echo' || mode === 'shadow') return items.filter((i) => Boolean(i.example || i.headword));
+    if (mode === 'rsvp' || mode === 'pattern') return items.filter(hasSentence);
+    return items.filter((i) => i.track !== 'echoir' && i.track !== 'zh_echo');
   }
 
   function getTrackItems(t: TrackId): LexisItem[] {
@@ -180,6 +210,7 @@ export default function App() {
   }
 
   function startSession(targetTrack = track, mode = settings.learningMode, forcedIds?: string[]) {
+    cleanupRecording();
     if (!allItems.length) {
       setQueue([]);
       return;
@@ -199,6 +230,7 @@ export default function App() {
     setHintLevel(0);
     setTyped('');
     setTypeMatch('');
+    setPatternSelected([]);
     setSessionTimes([]);
     setSessionWeak([]);
     setRsvpIdx(0);
@@ -214,6 +246,7 @@ export default function App() {
 
   function handleSwitchLanguage(nextLang: LanguageId) {
     if (nextLang === lang) return;
+    cleanupRecording();
     const nextPack = LANGUAGE_PACKS[nextLang];
     setSettings((s) => ({ ...s, language: nextLang }));
     setTrack(nextPack.defaultTrack);
@@ -228,10 +261,22 @@ export default function App() {
     () => (currentItem ? chunkSentence(currentItem.example || currentItem.headword, lang) : []),
     [currentItem?.id, lang]
   );
+  const patternPuzzle = useMemo(
+    () =>
+      currentItem && settings.learningMode === 'pattern'
+        ? buildPatternPuzzle(currentItem.example || currentItem.headword, lang, `${currentItem.id}_${qIndex}`)
+        : null,
+    [currentItem?.id, settings.learningMode, lang, qIndex]
+  );
 
-  // Auto-play audio in Echo mode
+  // Auto-play audio in Echo & Shadow modes
   useEffect(() => {
-    if (view === 'drill' && settings.learningMode === 'echo' && currentItem && !revealed) {
+    if (
+      view === 'drill' &&
+      (settings.learningMode === 'echo' || settings.learningMode === 'shadow') &&
+      currentItem &&
+      !revealed
+    ) {
       speakText(currentItem.example || currentItem.headword, settings.speechRate, lang);
     }
   }, [qIndex, view, settings.learningMode, currentItem?.id, revealed, settings.speechRate, lang]);
@@ -257,11 +302,56 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [view, settings.learningMode, rsvpPlaying, revealed, rsvpIdx, rsvpChunks, settings.rsvpWpm, lang]);
 
+  async function toggleShadowRecord() {
+    if (isRecording && recorderRef.current) {
+      recorderRef.current.stop();
+      setIsRecording(false);
+      return;
+    }
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      setMicNote('このブラウザは録音非対応です（口頭シャドーイングでそのまま自己判定できます）');
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const rec = new MediaRecorder(stream);
+      recChunksRef.current = [];
+      rec.ondataavailable = (ev) => {
+        if (ev.data.size > 0) recChunksRef.current.push(ev.data);
+      };
+      rec.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const blob = new Blob(recChunksRef.current, { type: rec.mimeType || 'audio/webm' });
+        const url = URL.createObjectURL(blob);
+        setRecordedUrl((prev) => {
+          if (prev) URL.revokeObjectURL(prev);
+          return url;
+        });
+      };
+      recorderRef.current = rec;
+      rec.start();
+      setIsRecording(true);
+      setMicNote('');
+    } catch {
+      setMicNote('マイク権限がないため、口頭シャドーイングで自己判定してください');
+    }
+  }
+
+  function playRecordedAudio() {
+    if (!recordedUrl) return;
+    const audio = new Audio(recordedUrl);
+    void audio.play();
+  }
+
   function handleReveal() {
     if (revealed || !currentItem) return;
+    if (isRecording && recorderRef.current) {
+      recorderRef.current.stop();
+      setIsRecording(false);
+    }
     setRevealed(true);
     setRsvpPlaying(false);
-    if (settings.autoSpeakOnReveal && settings.learningMode !== 'echo') {
+    if (settings.autoSpeakOnReveal && settings.learningMode !== 'echo' && settings.learningMode !== 'shadow') {
       speakText(currentItem.headword, settings.speechRate, lang);
     }
     if (settings.judgeMode === 'type' && typed.trim()) {
@@ -281,6 +371,7 @@ export default function App() {
 
   function handleRate(rating: Rating) {
     if (!currentItem) return;
+    cleanupRecording();
     const elapsed = Math.min(30000, Math.max(200, Date.now() - shownAtRef.current));
     setSessionTimes((prev) => [...prev, elapsed]);
 
@@ -305,6 +396,7 @@ export default function App() {
     setHintLevel(0);
     setTyped('');
     setTypeMatch('');
+    setPatternSelected([]);
     setRsvpIdx(0);
     setRsvpPlaying(settings.learningMode === 'rsvp');
     shownAtRef.current = Date.now();
@@ -346,9 +438,15 @@ export default function App() {
         if (!revealed) handleReveal();
       } else if (e.key.toLowerCase() === 'h' && !revealed) {
         setHintLevel((h) => Math.min(2, h + 1));
+      } else if (e.key.toLowerCase() === 'r' && settings.learningMode === 'shadow') {
+        e.preventDefault();
+        void toggleShadowRecord();
       } else if (e.key.toLowerCase() === 'a' && currentItem) {
         const text =
-          settings.learningMode === 'echo' || settings.learningMode === 'rsvp'
+          settings.learningMode === 'echo' ||
+          settings.learningMode === 'rsvp' ||
+          settings.learningMode === 'pattern' ||
+          settings.learningMode === 'shadow'
             ? currentItem.example || currentItem.headword
             : revealed && currentItem.example
             ? `${currentItem.headword}${lang === 'zh' ? '。' : '. '}${currentItem.example}`
@@ -370,7 +468,9 @@ export default function App() {
     [allItems, progress, lang]
   );
   const weakCount = useMemo(
-    () => allItems.filter((i) => getWeakReason(getProgressForItem(progress, lang, i.id), settings.slowThresholdMs) !== null).length,
+    () =>
+      allItems.filter((i) => getWeakReason(getProgressForItem(progress, lang, i.id), settings.slowThresholdMs) !== null)
+        .length,
     [allItems, progress, lang, settings.slowThresholdMs]
   );
   const avgSec = sessionTimes.length
@@ -462,18 +562,24 @@ export default function App() {
   }
 
   function switchMode(mode: LearningMode) {
+    cleanupRecording();
     setSettings((s) => ({ ...s, learningMode: mode }));
     if (lang === 'en') {
-      if (mode === 'echo' && track === 'core') setTrack('echoir');
+      if ((mode === 'echo' || mode === 'shadow') && track === 'core') setTrack('echoir');
       if (mode === 'cloze' && (track === 'core' || track === 'echoir')) setTrack('toeic990');
       if (mode === 'vocab' && track === 'echoir') setTrack('toeic990');
-      if (mode === 'rsvp' && track === 'core') setTrack('news');
+      if ((mode === 'rsvp' || mode === 'pattern') && track === 'core') setTrack('news');
+    } else if (lang === 'zh') {
+      if (mode === 'cloze' && track === 'zh_echo') setTrack('hsk56');
+      if (mode === 'vocab' && track === 'zh_echo') setTrack('hsk56');
     }
   }
 
   const currentRec = currentItem ? getRec(currentItem.id) : undefined;
   const currentWeakReason = currentItem ? getWeakReason(currentRec, settings.slowThresholdMs) : null;
-  const importableTracks = packMeta.tracks.filter((t) => t.id !== 'weak' && t.id !== 'echoir');
+  const importableTracks = packMeta.tracks.filter((t) => t.id !== 'weak' && t.id !== 'echoir' && t.id !== 'zh_echo');
+  const patternComplete = Boolean(patternPuzzle && patternSelected.length === patternPuzzle.chunks.length);
+  const patternExact = Boolean(patternPuzzle && patternComplete && isPatternExactMatch(patternSelected, patternPuzzle.chunks));
 
   return (
     <div className="wrap">
@@ -488,7 +594,7 @@ export default function App() {
       <header className="header">
         <div className="brand">
           <span>LEXIS</span>
-          <span className="badge mono">v4</span>
+          <span className="badge mono">v4.2</span>
           <div className="lang-switch" role="group" aria-label="Language switcher">
             {SUPPORTED_LANGUAGES.map((l) => (
               <button
@@ -520,7 +626,9 @@ export default function App() {
             [
               ['vocab', 'Vocab 単語'],
               ['cloze', 'Cloze 穴埋め'],
-              ['echo', 'Echo 音声'],
+              ['pattern', 'Pattern 語順'],
+              ['echo', 'Echo 聴解'],
+              ['shadow', 'Shadow 発話'],
               ['rsvp', 'RSVP 速読'],
             ] as [LearningMode, string][]
           ).map(([m, label]) => (
@@ -602,7 +710,7 @@ export default function App() {
                       ))}
                     </select>
                   )}
-                  {settings.learningMode === 'echo' && (
+                  {(settings.learningMode === 'echo' || settings.learningMode === 'shadow') && (
                     <>
                       <select
                         aria-label="Speech speed"
@@ -714,7 +822,10 @@ export default function App() {
                             className="btn"
                             onClick={() =>
                               speakText(
-                                settings.learningMode === 'echo' || settings.learningMode === 'rsvp'
+                                settings.learningMode === 'echo' ||
+                                  settings.learningMode === 'rsvp' ||
+                                  settings.learningMode === 'pattern' ||
+                                  settings.learningMode === 'shadow'
                                   ? currentItem.example || currentItem.headword
                                   : revealed && currentItem.example
                                   ? `${currentItem.headword}${lang === 'zh' ? '。' : '. '}${currentItem.example}`
@@ -768,7 +879,67 @@ export default function App() {
                         </div>
                       )}
 
-                      {/* MODE 3: ECHO */}
+                      {/* MODE 3: PATTERN (Chunk / Word-Order Assembly) */}
+                      {settings.learningMode === 'pattern' && patternPuzzle && (
+                        <div>
+                          <div style={{ fontSize: 15, fontWeight: 600, marginTop: 12 }}>
+                            {currentItem.meaningJa || currentItem.nuanceEn || currentItem.headword}
+                          </div>
+                          <div style={{ fontSize: 12, color: 'var(--subtle)', marginTop: 2 }}>
+                            語順チャンクをタップして文を組み立ててください（頭の中で構成して即判定も可）
+                          </div>
+
+                          <div className="pattern-tray">
+                            {patternSelected.length === 0 ? (
+                              <span style={{ fontSize: 12, color: 'var(--subtle)' }}>下のチャンクをタップして並べる…</span>
+                            ) : (
+                              patternSelected.map((tile) => (
+                                <button
+                                  key={tile.id}
+                                  className="pattern-tile placed"
+                                  onClick={() => setPatternSelected((prev) => prev.filter((t) => t.id !== tile.id))}
+                                >
+                                  {tile.text}
+                                </button>
+                              ))
+                            )}
+                          </div>
+
+                          <div className="row-between" style={{ marginTop: 6 }}>
+                            <div className="row">
+                              {patternComplete && (
+                                <span className={`badge ${patternExact ? 'badge-ok' : 'badge-warn'}`}>
+                                  {patternExact ? '完全一致 — 自己判定へ' : '語順差分あり — 解答で確認'}
+                                </span>
+                              )}
+                            </div>
+                            {patternSelected.length > 0 && (
+                              <button className="btn" onClick={() => setPatternSelected([])}>
+                                クリア
+                              </button>
+                            )}
+                          </div>
+
+                          <div className="pattern-bank">
+                            {patternPuzzle.shuffled.map((tile) => {
+                              const used = patternSelected.some((s) => s.id === tile.id);
+                              return (
+                                <button
+                                  key={tile.id}
+                                  className={`pattern-tile ${used ? 'used' : ''}`}
+                                  onClick={() => {
+                                    if (!used) setPatternSelected((prev) => [...prev, tile]);
+                                  }}
+                                >
+                                  {tile.text}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* MODE 4: ECHO */}
                       {settings.learningMode === 'echo' && (
                         <div style={{ padding: '16px 0' }}>
                           <button
@@ -784,7 +955,42 @@ export default function App() {
                         </div>
                       )}
 
-                      {/* MODE 4: RSVP CHUNK READER */}
+                      {/* MODE 5: SHADOW (Model Audio + Voice Record & Compare) */}
+                      {settings.learningMode === 'shadow' && (
+                        <div style={{ padding: '14px 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
+                          <div className="row">
+                            <button
+                              className="btn btn-primary"
+                              style={{ padding: '11px 16px', fontSize: 13 }}
+                              onClick={() => speakText(currentItem.example || currentItem.headword, settings.speechRate, lang)}
+                            >
+                              モデル音声 ({settings.speechRate}x) [A]
+                            </button>
+                            <button
+                              className={`btn ${isRecording ? 'btn-danger' : ''}`}
+                              style={{ padding: '11px 16px', fontSize: 13 }}
+                              onClick={() => void toggleShadowRecord()}
+                            >
+                              {isRecording ? '■ 録音停止 [R]' : '● 録音して比較 [R]'}
+                            </button>
+                            {recordedUrl && (
+                              <button className="btn" style={{ padding: '11px 14px', fontSize: 13 }} onClick={playRecordedAudio}>
+                                ▶ 自分の音声を再生
+                              </button>
+                            )}
+                          </div>
+                          <p style={{ fontSize: 13, color: 'var(--subtle)', margin: 0 }}>
+                            モデル音声に重ねて発話し、自分の録音と聞き比べて声調・強勢・音声変化を確認してください。
+                          </p>
+                          {micNote && (
+                            <div className="subbox" style={{ color: 'var(--hard)' }}>
+                              {micNote}
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {/* MODE 6: RSVP CHUNK READER */}
                       {settings.learningMode === 'rsvp' && (
                         <div>
                           <div className="rsvp-stage">
@@ -821,10 +1027,12 @@ export default function App() {
                         <div className="subbox" style={{ marginTop: 12 }}>
                           <div>
                             Hint 1:{' '}
-                            {settings.learningMode === 'echo'
+                            {settings.learningMode === 'echo' || settings.learningMode === 'shadow'
                               ? lang === 'zh'
                                 ? `${(currentItem.example || currentItem.headword).slice(0, 6)}…`
                                 : `${(currentItem.example || currentItem.headword).split(' ').slice(0, 3).join(' ')} …`
+                              : settings.learningMode === 'pattern' && patternPuzzle
+                              ? `先頭チャンク: ${patternPuzzle.chunks[0]}`
                               : (currentItem.collocations && currentItem.collocations[0]) ||
                                 (currentItem.paraphrase && currentItem.paraphrase[0]) ||
                                 currentItem.register ||
@@ -875,8 +1083,11 @@ export default function App() {
                               )}
                             </div>
                             <div className="row" style={{ alignItems: 'baseline', gap: 10, marginTop: 2 }}>
-                              <span style={{ fontSize: 21, fontWeight: 700 }}>
-                                {settings.learningMode === 'echo' || settings.learningMode === 'rsvp'
+                              <span style={{ fontSize: 20, fontWeight: 700 }}>
+                                {settings.learningMode === 'echo' ||
+                                settings.learningMode === 'rsvp' ||
+                                settings.learningMode === 'pattern' ||
+                                settings.learningMode === 'shadow'
                                   ? currentItem.example || currentItem.headword
                                   : currentItem.headword}
                               </span>
@@ -894,9 +1105,10 @@ export default function App() {
                                   </span>
                                 ))}
                             </div>
-                            {!(settings.learningMode === 'echo' && settings.echoHideJa) && currentItem.meaningJa && (
-                              <div style={{ fontSize: 15, marginTop: 4 }}>{currentItem.meaningJa}</div>
-                            )}
+                            {!((settings.learningMode === 'echo' || settings.learningMode === 'shadow') && settings.echoHideJa) &&
+                              currentItem.meaningJa && (
+                                <div style={{ fontSize: 15, marginTop: 4 }}>{currentItem.meaningJa}</div>
+                              )}
                             {currentItem.clozeNote && settings.learningMode === 'cloze' && (
                               <div style={{ fontSize: 12, color: 'var(--accent)', marginTop: 4 }}>
                                 {currentItem.clozeNote}
@@ -950,11 +1162,15 @@ export default function App() {
                             </div>
                           )}
 
-                          {settings.learningMode !== 'echo' && settings.learningMode !== 'rsvp' && currentItem.example && (
-                            <div style={{ fontSize: 13, fontStyle: 'italic', color: 'var(--muted)' }}>
-                              "{currentItem.example}"
-                            </div>
-                          )}
+                          {settings.learningMode !== 'echo' &&
+                            settings.learningMode !== 'rsvp' &&
+                            settings.learningMode !== 'pattern' &&
+                            settings.learningMode !== 'shadow' &&
+                            currentItem.example && (
+                              <div style={{ fontSize: 13, fontStyle: 'italic', color: 'var(--muted)' }}>
+                                "{currentItem.example}"
+                              </div>
+                            )}
                         </div>
                       )}
                     </div>
@@ -964,6 +1180,7 @@ export default function App() {
                       <span>[1-4] 判定</span>
                       <span>[H] ヒント</span>
                       <span>[A] 音声</span>
+                      {settings.learningMode === 'shadow' && <span>[R] 録音</span>}
                     </div>
                   </div>
 
