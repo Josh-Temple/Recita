@@ -1,8 +1,16 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BUILTIN_ITEMS } from './data/catalog';
 import { speakText } from './domain/audio';
+import { buildBackupJson, parseBackupJson } from './domain/backup';
 import { parseImportText } from './domain/importer';
-import { buildSessionQueue, computeNextProgress, isDue, reinsertCard } from './domain/scheduler';
+import { chunkSentence } from './domain/rsvp';
+import {
+  buildSessionQueue,
+  computeNextProgress,
+  getWeakReason,
+  isDue,
+  reinsertCard,
+} from './domain/scheduler';
 import type {
   AppSettings,
   LearningMode,
@@ -23,6 +31,10 @@ const DEFAULT_SETTINGS: AppSettings = {
   sessionSize: 20,
   speechRate: 1.0,
   echoHideJa: true,
+  autoSpeakOnReveal: false,
+  swipeEnabled: true,
+  slowThresholdMs: 4000,
+  rsvpWpm: 280,
   dark: false,
 };
 
@@ -70,18 +82,26 @@ export default function App() {
   const [revealed, setRevealed] = useState(false);
   const [hintLevel, setHintLevel] = useState(0);
   const [typed, setTyped] = useState('');
-  const [typeMatch, setTypeMatch] = useState<string>('');
+  const [typeMatch, setTypeMatch] = useState('');
   const [sessionTimes, setSessionTimes] = useState<number[]>([]);
   const [sessionWeak, setSessionWeak] = useState<string[]>([]);
   const [toast, setToast] = useState('');
 
+  // RSVP state
+  const [rsvpIdx, setRsvpIdx] = useState(0);
+  const [rsvpPlaying, setRsvpPlaying] = useState(false);
+
+  // Library / Import state
   const [search, setSearch] = useState('');
-  const [libFilter, setLibFilter] = useState<'all' | 'due' | 'weak' | 'unseen'>('all');
+  const [libFilter, setLibFilter] = useState<'all' | 'due' | 'weak' | 'slow' | 'unseen'>('all');
   const [importText, setImportText] = useState('');
   const [importTrack, setImportTrack] = useState<LexisItem['track']>('toeic990');
   const [importMsg, setImportMsg] = useState('');
 
   const shownAtRef = useRef<number>(Date.now());
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const restoreInputRef = useRef<HTMLInputElement | null>(null);
+
   const allItems = useMemo(() => [...BUILTIN_ITEMS, ...customItems], [customItems]);
   const itemMap = useMemo(() => new Map(allItems.map((i) => [i.id, i])), [allItems]);
 
@@ -99,17 +119,20 @@ export default function App() {
 
   function notify(msg: string) {
     setToast(msg);
-    window.setTimeout(() => setToast(''), 2000);
+    window.setTimeout(() => setToast(''), 2200);
   }
 
   function filterItemsForMode(items: LexisItem[], mode: LearningMode): LexisItem[] {
     if (mode === 'cloze') return items.filter((i) => Boolean(i.cloze));
     if (mode === 'echo') return items.filter((i) => Boolean(i.example || i.headword));
+    if (mode === 'rsvp') return items.filter((i) => Boolean(i.example && i.example.split(/\s+/).length >= 5));
     return items.filter((i) => i.track !== 'echoir');
   }
 
   function getTrackItems(t: TrackId): LexisItem[] {
-    if (t === 'weak') return allItems.filter((i) => (progress[i.id]?.lapses || 0) >= 1);
+    if (t === 'weak') {
+      return allItems.filter((i) => getWeakReason(progress[i.id], settings.slowThresholdMs) !== null);
+    }
     return allItems.filter((i) => i.track === t);
   }
 
@@ -131,6 +154,8 @@ export default function App() {
     setTypeMatch('');
     setSessionTimes([]);
     setSessionWeak([]);
+    setRsvpIdx(0);
+    setRsvpPlaying(mode === 'rsvp');
     shownAtRef.current = Date.now();
   }
 
@@ -141,20 +166,47 @@ export default function App() {
 
   const currentEntry = queue[qIndex];
   const currentItem = currentEntry ? itemMap.get(currentEntry.itemId) : undefined;
+  const rsvpChunks = useMemo(
+    () => (currentItem ? chunkSentence(currentItem.example || currentItem.headword) : []),
+    [currentItem?.id]
+  );
 
+  // Auto-play audio in Echo mode
   useEffect(() => {
     if (view === 'drill' && settings.learningMode === 'echo' && currentItem && !revealed) {
       speakText(currentItem.example || currentItem.headword, settings.speechRate);
     }
   }, [qIndex, view, settings.learningMode, currentItem?.id, revealed, settings.speechRate]);
 
+  // RSVP chunk playback timer
+  useEffect(() => {
+    if (view !== 'drill' || settings.learningMode !== 'rsvp' || !rsvpPlaying || revealed || !rsvpChunks.length) {
+      return;
+    }
+    const chunk = rsvpChunks[rsvpIdx] || '';
+    const wordCount = Math.max(1, chunk.split(/\s+/).length);
+    const delayMs = Math.max(180, Math.round((60000 / settings.rsvpWpm) * wordCount));
+    const timer = window.setTimeout(() => {
+      if (rsvpIdx + 1 < rsvpChunks.length) {
+        setRsvpIdx((i) => i + 1);
+      } else {
+        setRsvpPlaying(false);
+      }
+    }, delayMs);
+    return () => window.clearTimeout(timer);
+  }, [view, settings.learningMode, rsvpPlaying, revealed, rsvpIdx, rsvpChunks, settings.rsvpWpm]);
+
   function handleReveal() {
     if (revealed || !currentItem) return;
     setRevealed(true);
+    setRsvpPlaying(false);
+    if (settings.autoSpeakOnReveal && settings.learningMode !== 'echo') {
+      speakText(currentItem.headword, settings.speechRate);
+    }
     if (settings.judgeMode === 'type' && typed.trim()) {
       const target =
         settings.learningMode === 'cloze'
-          ? (currentItem.clozeAnswer || currentItem.headword)
+          ? currentItem.clozeAnswer || currentItem.headword
           : settings.direction === 'ja-en'
           ? currentItem.headword
           : currentItem.meaningJa;
@@ -169,10 +221,15 @@ export default function App() {
     const elapsed = Math.min(30000, Math.max(200, Date.now() - shownAtRef.current));
     setSessionTimes((prev) => [...prev, elapsed]);
 
-    const { record, reinsertOffset } = computeNextProgress(progress[currentItem.id], rating);
+    const { record, reinsertOffset } = computeNextProgress(
+      progress[currentItem.id],
+      rating,
+      elapsed,
+      settings.slowThresholdMs
+    );
     setProgress((prev) => ({ ...prev, [currentItem.id]: record }));
 
-    if (rating === 'again' || rating === 'hard') {
+    if (rating === 'again' || rating === 'hard' || elapsed >= settings.slowThresholdMs) {
       setSessionWeak((prev) => (prev.includes(currentItem.id) ? prev : [...prev, currentItem.id]));
     }
     if (reinsertOffset !== null) {
@@ -184,9 +241,31 @@ export default function App() {
     setHintLevel(0);
     setTyped('');
     setTypeMatch('');
+    setRsvpIdx(0);
+    setRsvpPlaying(settings.learningMode === 'rsvp');
     shownAtRef.current = Date.now();
   }
 
+  // Touch swipe handlers (left = Again, right = Good when revealed)
+  function onTouchStart(e: React.TouchEvent) {
+    if (!settings.swipeEnabled || !revealed) return;
+    const t = e.touches[0];
+    touchStartRef.current = { x: t.clientX, y: t.clientY };
+  }
+
+  function onTouchEnd(e: React.TouchEvent) {
+    if (!settings.swipeEnabled || !revealed || !touchStartRef.current) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStartRef.current.x;
+    const dy = t.clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+    if (Math.abs(dx) >= 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) handleRate('again');
+      else handleRate('good');
+    }
+  }
+
+  // Keyboard shortcuts
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (view !== 'drill') return;
@@ -205,7 +284,7 @@ export default function App() {
         setHintLevel((h) => Math.min(2, h + 1));
       } else if (e.key.toLowerCase() === 'a' && currentItem) {
         const text =
-          settings.learningMode === 'echo'
+          settings.learningMode === 'echo' || settings.learningMode === 'rsvp'
             ? currentItem.example || currentItem.headword
             : revealed && currentItem.example
             ? `${currentItem.headword}. ${currentItem.example}`
@@ -223,7 +302,10 @@ export default function App() {
   });
 
   const dueCount = useMemo(() => allItems.filter((i) => isDue(progress[i.id])).length, [allItems, progress]);
-  const weakCount = useMemo(() => allItems.filter((i) => (progress[i.id]?.lapses || 0) >= 1).length, [allItems, progress]);
+  const weakCount = useMemo(
+    () => allItems.filter((i) => getWeakReason(progress[i.id], settings.slowThresholdMs) !== null).length,
+    [allItems, progress, settings.slowThresholdMs]
+  );
   const avgSec = sessionTimes.length
     ? (sessionTimes.reduce((a, b) => a + b, 0) / sessionTimes.length / 1000).toFixed(1)
     : '--';
@@ -240,7 +322,8 @@ export default function App() {
   const libraryItems = useMemo(() => {
     let items = getTrackItems(track);
     if (libFilter === 'due') items = items.filter((i) => isDue(progress[i.id]));
-    if (libFilter === 'weak') items = items.filter((i) => (progress[i.id]?.lapses || 0) >= 1);
+    if (libFilter === 'weak') items = items.filter((i) => getWeakReason(progress[i.id], settings.slowThresholdMs) !== null);
+    if (libFilter === 'slow') items = items.filter((i) => (progress[i.id]?.avgResponseMs || 0) >= settings.slowThresholdMs);
     if (libFilter === 'unseen') items = items.filter((i) => !progress[i.id]);
     const q = search.trim().toLowerCase();
     if (q) {
@@ -252,7 +335,40 @@ export default function App() {
       );
     }
     return items;
-  }, [track, libFilter, search, progress, allItems]);
+  }, [track, libFilter, search, progress, allItems, settings.slowThresholdMs]);
+
+  function handleExportBackup() {
+    const json = buildBackupJson(progress, customItems, settings);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `lexis-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    notify('JSONバックアップを保存しました');
+  }
+
+  function handleRestoreFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const parsed = parseBackupJson(String(reader.result || ''));
+      if (!parsed) {
+        notify('バックアップJSONの読み込みに失敗しました');
+        return;
+      }
+      setProgress(parsed.progress);
+      setCustomItems(parsed.customItems);
+      if (parsed.settings) {
+        setSettings((prev) => ({ ...prev, ...parsed.settings }));
+      }
+      notify(`復元完了（進捗 ${Object.keys(parsed.progress).length}件 / 追加 ${parsed.customItems.length}件）`);
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
 
   function handleImport() {
     const added = parseImportText(importText, importTrack);
@@ -272,14 +388,25 @@ export default function App() {
     if (mode === 'echo' && track === 'core') setTrack('echoir');
     if (mode === 'cloze' && (track === 'core' || track === 'echoir')) setTrack('toeic990');
     if (mode === 'vocab' && track === 'echoir') setTrack('toeic990');
+    if (mode === 'rsvp' && track === 'core') setTrack('news');
   }
+
+  const currentWeakReason = currentItem ? getWeakReason(progress[currentItem.id], settings.slowThresholdMs) : null;
 
   return (
     <div className="wrap">
+      <input
+        ref={restoreInputRef}
+        type="file"
+        accept="application/json,.json"
+        style={{ display: 'none' }}
+        onChange={handleRestoreFile}
+      />
+
       <header className="header">
         <div className="brand">
           <span>LEXIS</span>
-          <span className="badge mono">v0.2 PWA</span>
+          <span className="badge mono">v3 PWA</span>
         </div>
         <nav className="nav">
           {(['drill', 'library', 'import'] as const).map((v) => (
@@ -298,9 +425,10 @@ export default function App() {
         <div className="row">
           {(
             [
-              ['vocab', 'Vocab 単語想起'],
-              ['cloze', 'Cloze 穴埋め即答'],
-              ['echo', 'Echo 音声再構成'],
+              ['vocab', 'Vocab 単語'],
+              ['cloze', 'Cloze 穴埋め'],
+              ['echo', 'Echo 音声'],
+              ['rsvp', 'RSVP 速読'],
             ] as [LearningMode, string][]
           ).map(([m, label]) => (
             <button
@@ -315,12 +443,12 @@ export default function App() {
         <div className="row mono" style={{ fontSize: 12, color: 'var(--subtle)' }}>
           <span>Due {dueCount}</span>
           <span>Weak {weakCount}</span>
-          <span>{avgSec}s/card</span>
+          <span>{avgSec}s</span>
         </div>
       </section>
 
       {/* Track Bar */}
-      <section className="row" style={{ paddingBottom: 10, overflowX: 'auto' }}>
+      <section className="row" style={{ paddingBottom: 8, overflowX: 'auto' }}>
         {trackButtons.map((t) => (
           <button key={t.id} className={`chip ${track === t.id ? 'active' : ''}`} onClick={() => setTrack(t.id)}>
             {t.label}
@@ -332,66 +460,88 @@ export default function App() {
         <>
           <div className="controls-bar row-between">
             <div className="row">
-              {settings.learningMode !== 'echo' && (
-                <label className="row" style={{ gap: 4 }}>
-                  <span style={{ color: 'var(--subtle)' }}>判定</span>
-                  <select
-                    value={settings.judgeMode}
-                    onChange={(e) => setSettings((s) => ({ ...s, judgeMode: e.target.value as 'self' | 'type' }))}
-                  >
-                    <option value="self">自己判定（最速）</option>
-                    <option value="type">入力確認</option>
-                  </select>
-                </label>
-              )}
-              <label className="row" style={{ gap: 4 }}>
-                <span style={{ color: 'var(--subtle)' }}>選択肢</span>
+              {(settings.learningMode === 'vocab' || settings.learningMode === 'cloze') && (
                 <select
-                  value={settings.scale}
-                  onChange={(e) => setSettings((s) => ({ ...s, scale: e.target.value as '2' | '4' }))}
+                  aria-label="Judge mode"
+                  value={settings.judgeMode}
+                  onChange={(e) => setSettings((s) => ({ ...s, judgeMode: e.target.value as 'self' | 'type' }))}
                 >
-                  <option value="4">4択</option>
-                  <option value="2">2択</option>
+                  <option value="self">自己判定</option>
+                  <option value="type">入力確認</option>
                 </select>
-              </label>
+              )}
+              <select
+                aria-label="Rating scale"
+                value={settings.scale}
+                onChange={(e) => setSettings((s) => ({ ...s, scale: e.target.value as '2' | '4' }))}
+              >
+                <option value="4">4択</option>
+                <option value="2">2択</option>
+              </select>
               {settings.learningMode === 'vocab' && (
-                <label className="row" style={{ gap: 4 }}>
-                  <span style={{ color: 'var(--subtle)' }}>方向</span>
-                  <select
-                    value={settings.direction}
-                    onChange={(e) => setSettings((s) => ({ ...s, direction: e.target.value as 'en-ja' | 'ja-en' }))}
-                  >
-                    <option value="en-ja">英 → 意味</option>
-                    <option value="ja-en">意味 → 英</option>
-                  </select>
-                </label>
+                <select
+                  aria-label="Direction"
+                  value={settings.direction}
+                  onChange={(e) => setSettings((s) => ({ ...s, direction: e.target.value as 'en-ja' | 'ja-en' }))}
+                >
+                  <option value="en-ja">英→意味</option>
+                  <option value="ja-en">意味→英</option>
+                </select>
+              )}
+              {settings.learningMode === 'rsvp' && (
+                <select
+                  aria-label="RSVP WPM"
+                  value={String(settings.rsvpWpm)}
+                  onChange={(e) => setSettings((s) => ({ ...s, rsvpWpm: Number(e.target.value) }))}
+                >
+                  {[180, 240, 280, 340, 420, 500].map((w) => (
+                    <option key={w} value={w}>
+                      {w} WPM
+                    </option>
+                  ))}
+                </select>
               )}
               {settings.learningMode === 'echo' && (
                 <>
-                  <label className="row" style={{ gap: 4 }}>
-                    <span style={{ color: 'var(--subtle)' }}>速度</span>
-                    <select
-                      value={String(settings.speechRate)}
-                      onChange={(e) => setSettings((s) => ({ ...s, speechRate: Number(e.target.value) }))}
-                    >
-                      <option value="0.8">0.8x</option>
-                      <option value="1">1.0x</option>
-                      <option value="1.2">1.2x</option>
-                    </select>
-                  </label>
+                  <select
+                    aria-label="Speech speed"
+                    value={String(settings.speechRate)}
+                    onChange={(e) => setSettings((s) => ({ ...s, speechRate: Number(e.target.value) }))}
+                  >
+                    <option value="0.8">0.8x</option>
+                    <option value="1">1.0x</option>
+                    <option value="1.2">1.2x</option>
+                  </select>
                   <label className="row" style={{ gap: 4, cursor: 'pointer' }}>
                     <input
                       type="checkbox"
                       checked={settings.echoHideJa}
                       onChange={(e) => setSettings((s) => ({ ...s, echoHideJa: e.target.checked }))}
                     />
-                    <span>日本語なし</span>
+                    <span>英語のみ</span>
                   </label>
                 </>
               )}
+              <label className="row" style={{ gap: 4, cursor: 'pointer' }} title="解答を開いた瞬間に英語を自動再生">
+                <input
+                  type="checkbox"
+                  checked={settings.autoSpeakOnReveal}
+                  onChange={(e) => setSettings((s) => ({ ...s, autoSpeakOnReveal: e.target.checked }))}
+                />
+                <span>自動音声</span>
+              </label>
+              <label className="row" style={{ gap: 4, cursor: 'pointer' }} title="解答表示後に左スワイプ=Again / 右スワイプ=Good">
+                <input
+                  type="checkbox"
+                  checked={settings.swipeEnabled}
+                  onChange={(e) => setSettings((s) => ({ ...s, swipeEnabled: e.target.checked }))}
+                />
+                <span>スワイプ</span>
+              </label>
             </div>
             <div className="row">
               <select
+                aria-label="Session size"
                 value={String(settings.sessionSize)}
                 onChange={(e) => setSettings((s) => ({ ...s, sessionSize: Number(e.target.value) }))}
               >
@@ -423,15 +573,15 @@ export default function App() {
           ) : qIndex >= queue.length ? (
             <div className="card" style={{ textAlign: 'center', padding: 28 }}>
               <h2 style={{ margin: '0 0 12px', fontSize: 18 }}>セッション完了</h2>
-              <div className="row" style={{ justifyContent: 'center', gap: 16, marginBottom: 16 }}>
+              <div className="row" style={{ justifyContent: 'center', gap: 12, marginBottom: 16 }}>
                 <div className="subbox mono">Reviewed: {sessionTimes.length}</div>
                 <div className="subbox mono">Avg: {avgSec}s/card</div>
-                <div className="subbox mono">Re-queued: {sessionWeak.length}</div>
+                <div className="subbox mono">Weak/Slow: {sessionWeak.length}</div>
               </div>
               <div className="row" style={{ justifyContent: 'center' }}>
                 {sessionWeak.length > 0 && (
                   <button className="btn" onClick={() => startSession(track, settings.learningMode, sessionWeak)}>
-                    落とした語だけ回す ({sessionWeak.length})
+                    落とした・遅かった語だけ回す ({sessionWeak.length})
                   </button>
                 )}
                 <button className="btn btn-primary" onClick={() => startSession()}>
@@ -440,256 +590,323 @@ export default function App() {
               </div>
             </div>
           ) : currentItem ? (
-            <div className="card stage">
-              <div>
-                <div className="row-between mono" style={{ fontSize: 11, color: 'var(--subtle)' }}>
-                  <div className="row" style={{ gap: 6 }}>
-                    <span className="badge">{currentItem.source}</span>
-                    <span className="badge">{currentItem.kind}</span>
-                    {currentEntry.reinserted && (
-                      <span className="badge" style={{ color: 'var(--again)' }}>
-                        REINSERT
+            <>
+              <div className="card stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+                <div>
+                  <div className="row-between mono" style={{ fontSize: 11, color: 'var(--subtle)' }}>
+                    <div className="row" style={{ gap: 6 }}>
+                      <span className="badge">{currentItem.source}</span>
+                      <span className="badge">{currentItem.kind}</span>
+                      {currentEntry.reinserted && <span className="badge badge-err">REINSERT</span>}
+                      {currentWeakReason === 'slow' && (
+                        <span className="badge badge-warn">
+                          SLOW {((progress[currentItem.id]?.avgResponseMs || 0) / 1000).toFixed(1)}s
+                        </span>
+                      )}
+                      {currentWeakReason === 'both' && <span className="badge badge-err">LAPSE + SLOW</span>}
+                    </div>
+                    <div className="row" style={{ gap: 8 }}>
+                      <span>
+                        {qIndex + 1} / {queue.length}
                       </span>
+                      <button
+                        className="btn"
+                        onClick={() =>
+                          speakText(
+                            settings.learningMode === 'echo' || settings.learningMode === 'rsvp'
+                              ? currentItem.example || currentItem.headword
+                              : revealed && currentItem.example
+                              ? `${currentItem.headword}. ${currentItem.example}`
+                              : currentItem.headword,
+                            settings.speechRate
+                          )
+                        }
+                      >
+                        音声 [A]
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* MODE 1: VOCAB */}
+                  {settings.learningMode === 'vocab' && (
+                    <div>
+                      <div className="prompt-main">
+                        {settings.direction === 'ja-en'
+                          ? currentItem.meaningJa || currentItem.nuanceEn
+                          : currentItem.headword}
+                      </div>
+                      <div style={{ fontSize: 13, color: 'var(--subtle)' }}>
+                        {settings.direction === 'ja-en'
+                          ? currentItem.register
+                            ? `register: ${currentItem.register}`
+                            : ''
+                          : (currentItem.tags || []).slice(0, 3).map((t) => `#${t}`).join('  ')}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* MODE 2: CLOZE */}
+                  {settings.learningMode === 'cloze' && (
+                    <div>
+                      <div className="prompt-main" style={{ fontSize: 'clamp(18px, 3.2vw, 24px)' }}>
+                        {(currentItem.cloze || '').split('____').map((seg, i, arr) => (
+                          <React.Fragment key={i}>
+                            {seg}
+                            {i < arr.length - 1 && (
+                              <span className="cloze-blank">
+                                {revealed ? currentItem.clozeAnswer || currentItem.headword : '____'}
+                              </span>
+                            )}
+                          </React.Fragment>
+                        ))}
+                      </div>
+                      <div style={{ fontSize: 12, color: 'var(--subtle)' }}>
+                        文脈から最適な語・言い換えを想起してください
+                      </div>
+                    </div>
+                  )}
+
+                  {/* MODE 3: ECHO */}
+                  {settings.learningMode === 'echo' && (
+                    <div style={{ padding: '16px 0' }}>
+                      <button
+                        className="btn btn-primary"
+                        style={{ padding: '12px 18px', fontSize: 14 }}
+                        onClick={() => speakText(currentItem.example || currentItem.headword, settings.speechRate)}
+                      >
+                        もう一度聴く ({settings.speechRate}x) [A]
+                      </button>
+                      <p style={{ fontSize: 13, color: 'var(--subtle)', marginTop: 10 }}>
+                        音だけを聴いて頭の中（または口頭）で再構成してから解答を開いてください。
+                      </p>
+                    </div>
+                  )}
+
+                  {/* MODE 4: RSVP CHUNK READER */}
+                  {settings.learningMode === 'rsvp' && (
+                    <div>
+                      <div className="rsvp-stage">
+                        <div className="rsvp-chunk">{rsvpChunks[rsvpIdx] || ''}</div>
+                        <div className="mono" style={{ fontSize: 11, color: 'var(--subtle)', marginTop: 8 }}>
+                          chunk {Math.min(rsvpIdx + 1, rsvpChunks.length)} / {rsvpChunks.length} · {settings.rsvpWpm} WPM
+                        </div>
+                      </div>
+                      <div className="row" style={{ justifyContent: 'center' }}>
+                        <button
+                          className="btn"
+                          onClick={() => {
+                            setRsvpIdx((i) => Math.max(0, i - 1));
+                            setRsvpPlaying(false);
+                          }}
+                        >
+                          ◀ 1チャンク戻る
+                        </button>
+                        <button
+                          className="btn btn-primary"
+                          onClick={() => {
+                            if (rsvpIdx >= rsvpChunks.length - 1) setRsvpIdx(0);
+                            setRsvpPlaying((p) => !p);
+                          }}
+                        >
+                          {rsvpPlaying ? '一時停止' : rsvpIdx >= rsvpChunks.length - 1 ? '最初から再生' : '再生'}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Hint */}
+                  {hintLevel > 0 && !revealed && (
+                    <div className="subbox" style={{ marginTop: 12 }}>
+                      <div>
+                        Hint 1:{' '}
+                        {settings.learningMode === 'echo'
+                          ? `${(currentItem.example || currentItem.headword).split(' ').slice(0, 3).join(' ')} …`
+                          : (currentItem.collocations && currentItem.collocations[0]) ||
+                            (currentItem.paraphrase && currentItem.paraphrase[0]) ||
+                            currentItem.register ||
+                            ''}
+                      </div>
+                      {hintLevel >= 2 && (
+                        <div style={{ marginTop: 4 }}>
+                          Hint 2:{' '}
+                          {settings.learningMode === 'cloze'
+                            ? `${(currentItem.clozeAnswer || currentItem.headword).slice(0, 2)}…`
+                            : currentItem.example || currentItem.headword.slice(0, 2) + '…'}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Optional Type Input */}
+                  {settings.judgeMode === 'type' &&
+                    (settings.learningMode === 'vocab' || settings.learningMode === 'cloze') && (
+                      <div style={{ marginTop: 12 }}>
+                        <input
+                          type="text"
+                          value={typed}
+                          onChange={(e) => setTyped(e.target.value)}
+                          placeholder="入力して Enter で確認..."
+                          style={{ width: '100%', padding: '9px 12px', fontSize: 14 }}
+                        />
+                        {typeMatch && (
+                          <div className="mono" style={{ fontSize: 12, marginTop: 6, color: 'var(--accent)' }}>
+                            {typeMatch}
+                          </div>
+                        )}
+                      </div>
                     )}
-                  </div>
-                  <div className="row" style={{ gap: 8 }}>
-                    <span>
-                      {qIndex + 1} / {queue.length}
-                    </span>
-                    <button
-                      className="btn"
-                      onClick={() =>
-                        speakText(
-                          settings.learningMode === 'echo'
-                            ? currentItem.example || currentItem.headword
-                            : revealed && currentItem.example
-                            ? `${currentItem.headword}. ${currentItem.example}`
-                            : currentItem.headword,
-                          settings.speechRate
-                        )
-                      }
-                    >
-                      音声 [A]
-                    </button>
-                  </div>
+
+                  {/* REVEAL AREA (IPA + Stress + Connected Speech appear ONLY after reveal) */}
+                  {revealed && (
+                    <div className="reveal-box">
+                      <div>
+                        <div className="row-between">
+                          <span className="mono" style={{ fontSize: 10, textTransform: 'uppercase', color: 'var(--subtle)' }}>
+                            Answer
+                          </span>
+                          {settings.swipeEnabled && (
+                            <span className="mono" style={{ fontSize: 10, color: 'var(--subtle)' }}>
+                              ← Again / Good →
+                            </span>
+                          )}
+                        </div>
+                        <div className="row" style={{ alignItems: 'baseline', gap: 10, marginTop: 2 }}>
+                          <span style={{ fontSize: 20, fontWeight: 700 }}>
+                            {settings.learningMode === 'echo' || settings.learningMode === 'rsvp'
+                              ? currentItem.example || currentItem.headword
+                              : currentItem.headword}
+                          </span>
+                          {currentItem.ipa && (
+                            <span className="mono" style={{ fontSize: 13, color: 'var(--muted)' }}>
+                              {currentItem.ipa}
+                            </span>
+                          )}
+                          {currentItem.stress && (
+                            <span className="badge mono" style={{ fontSize: 12 }}>
+                              {renderStress(currentItem.stress)}
+                            </span>
+                          )}
+                        </div>
+                        {!(settings.learningMode === 'echo' && settings.echoHideJa) && currentItem.meaningJa && (
+                          <div style={{ fontSize: 15, marginTop: 4 }}>{currentItem.meaningJa}</div>
+                        )}
+                        {currentItem.clozeNote && settings.learningMode === 'cloze' && (
+                          <div style={{ fontSize: 12, color: 'var(--accent)', marginTop: 4 }}>
+                            {currentItem.clozeNote}
+                          </div>
+                        )}
+                        {currentItem.nuanceEn && (
+                          <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>{currentItem.nuanceEn}</div>
+                        )}
+                      </div>
+
+                      {currentItem.connectedSpeech && (
+                        <div className="subbox mono" style={{ fontSize: 11 }}>
+                          <strong style={{ color: 'var(--accent)', marginRight: 6 }}>LINKING</strong>
+                          {currentItem.connectedSpeech}
+                        </div>
+                      )}
+
+                      {currentItem.collocations?.length || currentItem.paraphrase?.length ? (
+                        <div className="grid-2">
+                          {currentItem.collocations && currentItem.collocations.length > 0 && (
+                            <div className="subbox">
+                              <div className="mono" style={{ fontSize: 10, color: 'var(--subtle)', marginBottom: 4 }}>
+                                COLLOCATIONS / SLOTS
+                              </div>
+                              {currentItem.collocations.map((c, i) => (
+                                <div key={i}>• {c}</div>
+                              ))}
+                            </div>
+                          )}
+                          {currentItem.paraphrase && currentItem.paraphrase.length > 0 && (
+                            <div className="subbox">
+                              <div className="mono" style={{ fontSize: 10, color: 'var(--subtle)', marginBottom: 4 }}>
+                                PARAPHRASE / SIMILAR
+                              </div>
+                              {currentItem.paraphrase.map((p, i) => (
+                                <div key={i}>• {p}</div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ) : null}
+
+                      {currentItem.contrast && currentItem.contrast.length > 0 && (
+                        <div className="contrast-box">
+                          <strong className="mono" style={{ fontSize: 10, color: 'var(--accent)', marginRight: 6 }}>
+                            CONTRAST
+                          </strong>
+                          {currentItem.contrast.join(' / ')}
+                        </div>
+                      )}
+
+                      {settings.learningMode !== 'echo' && settings.learningMode !== 'rsvp' && currentItem.example && (
+                        <div style={{ fontSize: 13, fontStyle: 'italic', color: 'var(--muted)' }}>
+                          "{currentItem.example}"
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
-                {/* PROMPT AREA (no IPA/stress before reveal!) */}
-                {settings.learningMode === 'vocab' && (
-                  <div>
-                    <div className="prompt-main">
-                      {settings.direction === 'ja-en'
-                        ? currentItem.meaningJa || currentItem.nuanceEn
-                        : currentItem.headword}
-                    </div>
-                    <div style={{ fontSize: 13, color: 'var(--subtle)' }}>
-                      {settings.direction === 'ja-en'
-                        ? currentItem.register
-                          ? `register: ${currentItem.register}`
-                          : ''
-                        : (currentItem.tags || []).slice(0, 3).map((t) => `#${t}`).join('  ')}
-                    </div>
-                  </div>
-                )}
-
-                {settings.learningMode === 'cloze' && (
-                  <div>
-                    <div className="prompt-main" style={{ fontSize: 'clamp(18px, 3vw, 24px)' }}>
-                      {(currentItem.cloze || '').split('____').map((seg, i, arr) => (
-                        <React.Fragment key={i}>
-                          {seg}
-                          {i < arr.length - 1 && (
-                            <span className="cloze-blank">{revealed ? currentItem.clozeAnswer || currentItem.headword : '____'}</span>
-                          )}
-                        </React.Fragment>
-                      ))}
-                    </div>
-                    <div style={{ fontSize: 12, color: 'var(--subtle)' }}>
-                      文脈から最適な語・言い換えを想起してください
-                    </div>
-                  </div>
-                )}
-
-                {settings.learningMode === 'echo' && (
-                  <div style={{ padding: '18px 0' }}>
-                    <button
-                      className="btn btn-primary"
-                      style={{ padding: '12px 18px', fontSize: 14 }}
-                      onClick={() => speakText(currentItem.example || currentItem.headword, settings.speechRate)}
-                    >
-                      もう一度聴く ({settings.speechRate}x) [A]
-                    </button>
-                    <p style={{ fontSize: 13, color: 'var(--subtle)', marginTop: 10 }}>
-                      音を聴いて頭の中（または声に出して）英文を再構成してから、解答を表示してください。
-                    </p>
-                  </div>
-                )}
-
-                {/* Hint */}
-                {hintLevel > 0 && !revealed && (
-                  <div className="subbox" style={{ marginTop: 12 }}>
-                    <div>
-                      Hint 1:{' '}
-                      {settings.learningMode === 'echo'
-                        ? `${(currentItem.example || currentItem.headword).split(' ').slice(0, 3).join(' ')} …`
-                        : (currentItem.collocations && currentItem.collocations[0]) ||
-                          (currentItem.paraphrase && currentItem.paraphrase[0]) ||
-                          currentItem.register ||
-                          ''}
-                    </div>
-                    {hintLevel >= 2 && (
-                      <div style={{ marginTop: 4 }}>
-                        Hint 2:{' '}
-                        {settings.learningMode === 'cloze'
-                          ? `${(currentItem.clozeAnswer || currentItem.headword).slice(0, 2)}…`
-                          : currentItem.example || currentItem.headword.slice(0, 2) + '…'}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Optional Type Input */}
-                {settings.judgeMode === 'type' && settings.learningMode !== 'echo' && (
-                  <div style={{ marginTop: 12 }}>
-                    <input
-                      type="text"
-                      value={typed}
-                      onChange={(e) => setTyped(e.target.value)}
-                      placeholder="入力して Enter で確認..."
-                      style={{ width: '100%', padding: '9px 12px', fontSize: 14 }}
-                    />
-                    {typeMatch && (
-                      <div className="mono" style={{ fontSize: 12, marginTop: 6, color: 'var(--accent)' }}>
-                        {typeMatch}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* REVEAL AREA (IPA + Stress appear HERE after reveal) */}
-                {revealed && (
-                  <div className="reveal-box">
-                    <div>
-                      <div className="mono" style={{ fontSize: 10, textTransform: 'uppercase', color: 'var(--subtle)' }}>
-                        Answer
-                      </div>
-                      <div className="row" style={{ alignItems: 'baseline', gap: 10, marginTop: 2 }}>
-                        <span style={{ fontSize: 20, fontWeight: 700 }}>
-                          {settings.learningMode === 'echo'
-                            ? currentItem.example || currentItem.headword
-                            : currentItem.headword}
-                        </span>
-                        {currentItem.ipa && (
-                          <span className="mono" style={{ fontSize: 13, color: 'var(--muted)' }}>
-                            {currentItem.ipa}
-                          </span>
-                        )}
-                        {currentItem.stress && (
-                          <span className="badge mono" style={{ fontSize: 12 }}>
-                            {renderStress(currentItem.stress)}
-                          </span>
-                        )}
-                      </div>
-                      {!(settings.learningMode === 'echo' && settings.echoHideJa) && currentItem.meaningJa && (
-                        <div style={{ fontSize: 15, marginTop: 4 }}>{currentItem.meaningJa}</div>
-                      )}
-                      {currentItem.clozeNote && settings.learningMode === 'cloze' && (
-                        <div style={{ fontSize: 12, color: 'var(--accent)', marginTop: 4 }}>{currentItem.clozeNote}</div>
-                      )}
-                      {currentItem.nuanceEn && (
-                        <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>{currentItem.nuanceEn}</div>
-                      )}
-                    </div>
-
-                    {(currentItem.collocations?.length || currentItem.paraphrase?.length) ? (
-                      <div className="grid-2">
-                        {currentItem.collocations && currentItem.collocations.length > 0 && (
-                          <div className="subbox">
-                            <div className="mono" style={{ fontSize: 10, color: 'var(--subtle)', marginBottom: 4 }}>
-                              COLLOCATIONS / SLOTS
-                            </div>
-                            {currentItem.collocations.map((c, i) => (
-                              <div key={i}>• {c}</div>
-                            ))}
-                          </div>
-                        )}
-                        {currentItem.paraphrase && currentItem.paraphrase.length > 0 && (
-                          <div className="subbox">
-                            <div className="mono" style={{ fontSize: 10, color: 'var(--subtle)', marginBottom: 4 }}>
-                              PARAPHRASE / SIMILAR
-                            </div>
-                            {currentItem.paraphrase.map((p, i) => (
-                              <div key={i}>• {p}</div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    ) : null}
-
-                    {currentItem.contrast && currentItem.contrast.length > 0 && (
-                      <div className="contrast-box">
-                        <strong className="mono" style={{ fontSize: 10, color: 'var(--accent)', marginRight: 6 }}>
-                          CONTRAST
-                        </strong>
-                        {currentItem.contrast.join(' / ')}
-                      </div>
-                    )}
-
-                    {settings.learningMode !== 'echo' && currentItem.example && (
-                      <div style={{ fontSize: 13, fontStyle: 'italic', color: 'var(--muted)' }}>
-                        "{currentItem.example}"
-                      </div>
-                    )}
-                  </div>
-                )}
+                <div className="kbd-footer mono">
+                  <span>[Space] 表示</span>
+                  <span>[1-4] 判定</span>
+                  <span>[H] ヒント</span>
+                  <span>[A] 音声</span>
+                </div>
               </div>
 
-              {/* Action Buttons */}
-              <div style={{ paddingTop: 18 }}>
-                {!revealed ? (
-                  <div className="row" style={{ gap: 8 }}>
-                    <button className="btn" style={{ padding: '12px 14px' }} onClick={() => setHintLevel((h) => Math.min(2, h + 1))}>
-                      Hint [H]
-                    </button>
-                    <button className="btn btn-primary" style={{ flex: 1, padding: '12px 14px', fontSize: 14 }} onClick={handleReveal}>
-                      表示して判定 [Space]
-                    </button>
-                  </div>
-                ) : settings.scale === '2' ? (
-                  <div className="rate-grid-2">
-                    <button className="btn-rate again" onClick={() => handleRate('again')}>
-                      Again <small>2問後 [1]</small>
-                    </button>
-                    <button className="btn-rate good" onClick={() => handleRate('good')}>
-                      Good <small>次へ進む [3]</small>
-                    </button>
-                  </div>
-                ) : (
-                  <div className="rate-grid-4">
-                    <button className="btn-rate again" onClick={() => handleRate('again')}>
-                      Again <small>2問後 [1]</small>
-                    </button>
-                    <button className="btn-rate hard" onClick={() => handleRate('hard')}>
-                      Hard <small>4問後 [2]</small>
-                    </button>
-                    <button className="btn-rate good" onClick={() => handleRate('good')}>
-                      Good <small>+1段 [3]</small>
-                    </button>
-                    <button className="btn-rate easy" onClick={() => handleRate('easy')}>
-                      Easy <small>+2段 [4]</small>
-                    </button>
-                  </div>
-                )}
+              {/* Sticky Thumb Dock (always reachable on mobile) */}
+              <div className="thumb-dock">
+                <div className="thumb-dock-inner">
+                  {!revealed ? (
+                    <div className="row" style={{ gap: 8 }}>
+                      <button
+                        className="btn"
+                        style={{ padding: '13px 14px' }}
+                        onClick={() => setHintLevel((h) => Math.min(2, h + 1))}
+                      >
+                        Hint [H]
+                      </button>
+                      <button
+                        className="btn btn-primary"
+                        style={{ flex: 1, padding: '13px 14px', fontSize: 14 }}
+                        onClick={handleReveal}
+                      >
+                        表示して判定 [Space]
+                      </button>
+                    </div>
+                  ) : settings.scale === '2' ? (
+                    <div className="rate-grid-2">
+                      <button className="btn-rate again" onClick={() => handleRate('again')}>
+                        Again <small>2問後 [1]</small>
+                      </button>
+                      <button className="btn-rate good" onClick={() => handleRate('good')}>
+                        Good <small>次へ進む [3]</small>
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="rate-grid-4">
+                      <button className="btn-rate again" onClick={() => handleRate('again')}>
+                        Again <small>2問後 [1]</small>
+                      </button>
+                      <button className="btn-rate hard" onClick={() => handleRate('hard')}>
+                        Hard <small>4問後 [2]</small>
+                      </button>
+                      <button className="btn-rate good" onClick={() => handleRate('good')}>
+                        Good <small>+1段 [3]</small>
+                      </button>
+                      <button className="btn-rate easy" onClick={() => handleRate('easy')}>
+                        Easy <small>+2段 [4]</small>
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
+            </>
           ) : null}
-
-          <div className="kbd-footer mono">
-            <span>[Space] 表示</span>
-            <span>[1-4] 判定</span>
-            <span>[H] ヒント</span>
-            <span>[A] 音声</span>
-          </div>
         </>
       )}
 
@@ -701,32 +918,51 @@ export default function App() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="単語・意味・言い換え・タグで検索..."
-              style={{ flex: 1, minWidth: 200, padding: '8px 10px' }}
+              style={{ flex: 1, minWidth: 180, padding: '8px 10px' }}
             />
             <select value={libFilter} onChange={(e) => setLibFilter(e.target.value as typeof libFilter)}>
               <option value="all">すべて</option>
               <option value="due">復習期限 (Due)</option>
-              <option value="weak">弱点 (Lapses ≥ 1)</option>
+              <option value="weak">弱点 (誤答/遅延)</option>
+              <option value="slow">反応遅延 (≥{settings.slowThresholdMs / 1000}s)</option>
               <option value="unseen">未学習</option>
             </select>
+            <button className="btn" onClick={handleExportBackup}>
+              JSON書出
+            </button>
+            <button className="btn" onClick={() => restoreInputRef.current?.click()}>
+              JSON復元
+            </button>
           </div>
           <div className="mono" style={{ fontSize: 12, color: 'var(--subtle)' }}>
             {libraryItems.length} items
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {libraryItems.slice(0, 100).map((it) => {
+            {libraryItems.slice(0, 120).map((it) => {
               const p = progress[it.id];
+              const reason = getWeakReason(p, settings.slowThresholdMs);
               return (
                 <div key={it.id} className="card" style={{ padding: 12 }}>
                   <div className="row-between">
                     <div className="row" style={{ gap: 8, alignItems: 'baseline' }}>
                       <strong>{it.headword}</strong>
-                      {it.ipa && <span className="mono" style={{ fontSize: 12, color: 'var(--subtle)' }}>{it.ipa}</span>}
+                      {it.ipa && (
+                        <span className="mono" style={{ fontSize: 12, color: 'var(--subtle)' }}>
+                          {it.ipa}
+                        </span>
+                      )}
                       {it.stress && <span className="mono" style={{ fontSize: 11 }}>{renderStress(it.stress)}</span>}
                     </div>
-                    <span className="mono" style={{ fontSize: 11, color: 'var(--subtle)' }}>
-                      {it.source} · {p ? `step ${p.intervalStep} / lapse ${p.lapses}` : 'unseen'}
-                    </span>
+                    <div className="row mono" style={{ fontSize: 11, color: 'var(--subtle)' }}>
+                      {reason === 'slow' && <span className="badge badge-warn">SLOW</span>}
+                      {reason === 'both' && <span className="badge badge-err">WEAK</span>}
+                      <span>
+                        {it.source} ·{' '}
+                        {p
+                          ? `step ${p.intervalStep} · ${((p.avgResponseMs || 0) / 1000).toFixed(1)}s`
+                          : 'unseen'}
+                      </span>
+                    </div>
                   </div>
                   {it.meaningJa && <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>{it.meaningJa}</div>}
                 </div>
@@ -737,57 +973,91 @@ export default function App() {
       )}
 
       {view === 'import' && (
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div className="row-between">
-            <div>
-              <strong>単語・フレーズの一括取り込み（JSONL / TSV）</strong>
-              <div style={{ fontSize: 12, color: 'var(--subtle)', marginTop: 2 }}>
-                収録資産: TOEIC 900+ (100) / Drama (10) / News (10) / Parla+Lilt+Recita (226) / Echoir (156) / 追加 ({customItems.length})
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div className="row-between">
+              <div>
+                <strong>単語・フレーズの一括取り込み（JSONL / TSV）</strong>
+                <div style={{ fontSize: 12, color: 'var(--subtle)', marginTop: 2 }}>
+                  収録資産: TOEIC 900+ ({allItems.filter((i) => i.track === 'toeic990').length}) / Drama (
+                  {allItems.filter((i) => i.track === 'drama').length}) / News (
+                  {allItems.filter((i) => i.track === 'news').length}) / Core (
+                  {allItems.filter((i) => i.track === 'core').length}) / Echoir (
+                  {allItems.filter((i) => i.track === 'echoir').length})
+                </div>
+              </div>
+              <select value={importTrack} onChange={(e) => setImportTrack(e.target.value as LexisItem['track'])}>
+                <option value="toeic990">TOEIC 900+</option>
+                <option value="drama">Drama</option>
+                <option value="news">News</option>
+                <option value="core">Core</option>
+              </select>
+            </div>
+            <textarea
+              rows={7}
+              value={importText}
+              onChange={(e) => setImportText(e.target.value)}
+              className="mono"
+              placeholder='{"headword":"prudent","ipa":"/ˈpruː.dənt/","stress":"PRU-dent","meaningJa":"慎重な、賢明な","cloze":"A ____ investor diversifies risk.","clozeAnswer":"prudent"}'
+            />
+            <div className="row-between">
+              <div className="row">
+                <button className="btn btn-primary" onClick={handleImport}>
+                  取り込む
+                </button>
+                <button
+                  className="btn"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(
+                      'TOEIC 900+ 帯の単語を JSONL 形式（1行1JSON）で20件作成してください。キー: headword, ipa(第1アクセントˈ付き), stress(強勢大文字 例: com-MEN-su-rate), meaningJa, nuanceEn, collocations(配列), paraphrase(配列), contrast(配列), example, cloze(____穴埋め文), clozeAnswer, clozeNote, register, tags(配列)。'
+                    );
+                    notify('AI生成プロンプトをコピーしました');
+                  }}
+                >
+                  AI生成プロンプトをコピー
+                </button>
+              </div>
+              <div className="row">
+                <button className="btn" onClick={handleExportBackup}>
+                  JSON書出
+                </button>
+                <button className="btn" onClick={() => restoreInputRef.current?.click()}>
+                  JSON復元
+                </button>
               </div>
             </div>
-            <select value={importTrack} onChange={(e) => setImportTrack(e.target.value as LexisItem['track'])}>
-              <option value="toeic990">TOEIC 900+</option>
-              <option value="drama">Drama</option>
-              <option value="news">News</option>
-              <option value="core">Core</option>
-            </select>
+            {importMsg && <div className="mono" style={{ fontSize: 12, color: 'var(--good)' }}>{importMsg}</div>}
           </div>
-          <textarea
-            rows={7}
-            value={importText}
-            onChange={(e) => setImportText(e.target.value)}
-            className="mono"
-            placeholder='{"headword":"prudent","ipa":"/ˈpruː.dənt/","stress":"PRU-dent","meaningJa":"慎重な、賢明な","cloze":"A ____ investor diversifies risk.","clozeAnswer":"prudent"}'
-          />
-          <div className="row-between">
+
+          <div className="card row-between" style={{ fontSize: 12 }}>
+            <div>
+              <strong>遅延Weak判定しきい値</strong>
+              <div style={{ color: 'var(--subtle)', marginTop: 2 }}>
+                平均回答時間がこの秒数以上の語を自動で Weak トラックへ抽出します
+              </div>
+            </div>
             <div className="row">
-              <button className="btn btn-primary" onClick={handleImport}>
-                取り込む
-              </button>
+              <select
+                value={String(settings.slowThresholdMs)}
+                onChange={(e) => setSettings((s) => ({ ...s, slowThresholdMs: Number(e.target.value) }))}
+              >
+                <option value="3000">3.0秒</option>
+                <option value="4000">4.0秒（推奨）</option>
+                <option value="5000">5.0秒</option>
+                <option value="6000">6.0秒</option>
+              </select>
               <button
                 className="btn"
+                style={{ color: 'var(--again)' }}
                 onClick={() => {
-                  navigator.clipboard?.writeText(
-                    'TOEIC 900+ 帯の単語を JSONL 形式（1行1JSON）で20件作成してください。キー: headword, ipa(第1アクセントˈ付き), stress(強勢大文字 例: com-MEN-su-rate), meaningJa, nuanceEn, collocations(配列), paraphrase(配列), contrast(配列), example, cloze(____穴埋め文), clozeAnswer, clozeNote, register, tags(配列)。'
-                  );
-                  notify('AI生成プロンプトをコピーしました');
+                  setProgress({});
+                  notify('学習進捗をリセットしました');
                 }}
               >
-                AI生成プロンプトをコピー
+                進捗リセット
               </button>
             </div>
-            <button
-              className="btn"
-              style={{ color: 'var(--again)' }}
-              onClick={() => {
-                setProgress({});
-                notify('学習進捗をリセットしました');
-              }}
-            >
-              進捗リセット
-            </button>
           </div>
-          {importMsg && <div className="mono" style={{ fontSize: 12, color: 'var(--good)' }}>{importMsg}</div>}
         </div>
       )}
 
