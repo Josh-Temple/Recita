@@ -1,18 +1,23 @@
-export type TrackId = 'toeic990' | 'drama' | 'news' | 'core' | 'echoir' | 'weak';
+export type LanguageId = 'en' | 'zh';
+export type TrackId = string;
 export type LearningMode = 'vocab' | 'cloze' | 'echo' | 'rsvp';
 export type JudgeMode = 'self' | 'type';
 export type RatingScale = '2' | '4';
-export type Direction = 'en-ja' | 'ja-en';
+export type Direction = 'target-ja' | 'ja-target' | 'en-ja' | 'ja-en';
 export type Rating = 'again' | 'hard' | 'good' | 'easy';
 
 export interface LexisItem {
   id: string;
-  track: 'toeic990' | 'drama' | 'news' | 'core' | 'echoir';
+  lang?: LanguageId;
+  track: string;
   source: string;
   kind: string;
   headword: string;
+  /** IPA for English; Pinyin with tone marks for Chinese */
   ipa?: string;
+  /** Stressed-syllable guide for English; numeric tone pattern (e.g. 1-3-3-2) for Chinese */
   stress?: string;
+  /** Linking/reduction for English; tone sandhi / er-hua / spoken change for Chinese */
   connectedSpeech?: string;
   meaningJa: string;
   nuanceEn?: string;
@@ -38,6 +43,7 @@ export interface ProgressRecord {
   slowCount?: number;
   dueAt: string;
   lastRatedAt: string;
+  updatedAt?: string;
 }
 
 export interface SessionCard {
@@ -46,6 +52,7 @@ export interface SessionCard {
 }
 
 export interface AppSettings {
+  language: LanguageId;
   learningMode: LearningMode;
   judgeMode: JudgeMode;
   scale: RatingScale;
@@ -58,4 +65,5 @@ export interface AppSettings {
   slowThresholdMs: number;
   rsvpWpm: number;
   dark: boolean;
+  updatedAt?: string;
 }
