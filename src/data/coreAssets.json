@@ -24,7 +24,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/wət dɪz ðɪs wərd min?/",
+    "stress": "WHAT does this WORD MEAN"
   },
   {
     "id": "parla_ai_002",
@@ -51,7 +53,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/wət dɪz  min?/",
+    "stress": "WHAT does MEAN"
   },
   {
     "id": "parla_ai_003",
@@ -78,7 +82,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/kən ju ɪkˈspleɪn ðɪs wərd ɪn ˈsɪmpəl ˈɪŋlɪʃ?/",
+    "stress": "can you EXPLAIN this WORD in SIMPLE ENGLISH"
   },
   {
     "id": "parla_ai_004",
@@ -105,7 +111,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/kən ju gɪv mi ən ɪgˈzæmpəl?/",
+    "stress": "can you GIVE me an EXAMPLE"
   },
   {
     "id": "parla_ai_005",
@@ -132,7 +140,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/kən ju juz ɪt ɪn ə ˈsɛntəns?/",
+    "stress": "can you USE it in a SENTENCE"
   },
   {
     "id": "parla_ai_006",
@@ -159,7 +169,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/ɪz ðɪs wərd ˈkɑmən?/",
+    "stress": "is this WORD COMMON"
   },
   {
     "id": "parla_ai_007",
@@ -186,7 +198,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/ɪz ðɪs ˈfɔrməl ər ˈkæʒəwəl?/",
+    "stress": "is this FORMAL or CASUAL"
   },
   {
     "id": "parla_ai_008",
@@ -214,7 +228,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/wət ɪz ðə ˈdɪfərəns bɪtˈwin ə ənd bi?/",
+    "stress": "WHAT is the DIFFERENCE BETWEEN a and b"
   },
   {
     "id": "parla_ai_009",
@@ -241,7 +257,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/dɪz ðɪs saʊnd ˈnæʧərəl?/",
+    "stress": "does this SOUND NATURAL"
   },
   {
     "id": "parla_ai_010",
@@ -268,7 +286,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/wət dɪz ðɪs ˈsɛntəns min?/",
+    "stress": "WHAT does this SENTENCE MEAN"
   },
   {
     "id": "parla_ai_011",
@@ -295,7 +315,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/kən ju ɪkˈspleɪn ðɪs freɪz?/",
+    "stress": "can you EXPLAIN this PHRASE"
   },
   {
     "id": "parla_ai_012",
@@ -322,7 +344,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/wɪn du ˈpipəl juz ðɪs ɪkˈsprɛʃən?/",
+    "stress": "WHEN do PEOPLE USE this EXPRESSION"
   },
   {
     "id": "parla_ai_013",
@@ -349,7 +373,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/ɪz ðɪs ðə raɪt ˈminɪŋ hir?/",
+    "stress": "is this the RIGHT MEANING HERE"
   },
   {
     "id": "parla_ai_014",
@@ -376,7 +402,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/kən ju gɪv mi tu ˈsɪmpəl ɪgˈzæmpəlz?/",
+    "stress": "can you GIVE me TWO SIMPLE EXAMPLES"
   },
   {
     "id": "parla_ai_015",
@@ -404,7 +432,9 @@
       "survival",
       "core",
       "Meaning Help"
-    ]
+    ],
+    "ipa": "/kən ju kəmˈpɛr ðiz tu wərdz?/",
+    "stress": "can you COMPARE THESE TWO WORDS"
   },
   {
     "id": "parla_ai_016",
@@ -431,7 +461,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/haʊ kən aɪ seɪ ðɪs ɪn ˈɪŋlɪʃ?/",
+    "stress": "HOW can i SAY this in ENGLISH"
   },
   {
     "id": "parla_ai_017",
@@ -458,7 +490,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/haʊ du ˈneɪtɪv ˈspikərz seɪ ðɪs?/",
+    "stress": "HOW do NATIVE SPEAKERS SAY this"
   },
   {
     "id": "parla_ai_018",
@@ -485,7 +519,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/wət ɪz ə ˈnæʧərəl weɪ tɪ seɪ ðɪs?/",
+    "stress": "WHAT is a NATURAL WAY to SAY this"
   },
   {
     "id": "parla_ai_019",
@@ -512,7 +548,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/kən ju gɪv mi θri weɪz tɪ seɪ ðɪs?/",
+    "stress": "can you GIVE me THREE WAYS to SAY"
   },
   {
     "id": "parla_ai_020",
@@ -539,7 +577,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/wət ɪz ə ˈsɪmpələr weɪ tɪ seɪ ðɪs?/",
+    "stress": "WHAT is a SIMPLER WAY to SAY this"
   },
   {
     "id": "parla_ai_021",
@@ -566,7 +606,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/wət ɪz ə mɔr pəˈlaɪt weɪ tɪ seɪ ðɪs?/",
+    "stress": "WHAT is a MORE POLITE WAY to SAY"
   },
   {
     "id": "parla_ai_022",
@@ -593,7 +635,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/wət ɪz ə mɔr ˈkæʒəwəl weɪ tɪ seɪ ðɪs?/",
+    "stress": "WHAT is a MORE CASUAL WAY to SAY"
   },
   {
     "id": "parla_ai_023",
@@ -620,7 +664,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/kən aɪ seɪ ɪt laɪk ðɪs?/",
+    "stress": "can i SAY it LIKE this"
   },
   {
     "id": "parla_ai_024",
@@ -648,7 +694,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/ɪz ðɪs freɪz ˌoʊˈkeɪ?/",
+    "stress": "is this PHRASE OKAY"
   },
   {
     "id": "parla_ai_025",
@@ -675,7 +723,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/wət ʃʊd aɪ seɪ ɪn ðɪs ˌsɪʧuˈeɪʃən?/",
+    "stress": "WHAT should i SAY in this SITUATION"
   },
   {
     "id": "parla_ai_026",
@@ -702,7 +752,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/kən ju hɛlp mi freɪz ðɪs kˈwɛʃən?/",
+    "stress": "can you HELP me PHRASE this QUESTION"
   },
   {
     "id": "parla_ai_027",
@@ -729,7 +781,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/haʊ kən aɪ æsk ðɪs mɔr ˈklɪrli?/",
+    "stress": "HOW can i ASK this MORE CLEARLY"
   },
   {
     "id": "parla_ai_028",
@@ -756,7 +810,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/kən ju gɪv mi ə ʃɔrt ˈvərʒən?/",
+    "stress": "can you GIVE me a SHORT VERSION"
   },
   {
     "id": "parla_ai_029",
@@ -783,7 +839,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/kən ju gɪv mi ə ˈfrɛndli ˈvərʒən?/",
+    "stress": "can you GIVE me a FRIENDLY VERSION"
   },
   {
     "id": "parla_ai_030",
@@ -810,7 +868,9 @@
       "survival",
       "core",
       "Expression Help"
-    ]
+    ],
+    "ipa": "/kən ju gɪv mi ə ˈfɔrməl ˈvərʒən?/",
+    "stress": "can you GIVE me a FORMAL VERSION"
   },
   {
     "id": "parla_ai_031",
@@ -838,7 +898,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/pliz juz ˈsɪmpələr ˈɪŋlɪʃ./",
+    "stress": "PLEASE USE SIMPLER ENGLISH"
   },
   {
     "id": "parla_ai_032",
@@ -866,7 +928,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/pliz juz ˈiziər wərdz./",
+    "stress": "PLEASE USE EASIER WORDS"
   },
   {
     "id": "parla_ai_033",
@@ -894,7 +958,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/pliz seɪ ðət mɔr ˈsɪmpli./",
+    "stress": "PLEASE SAY that MORE SIMPLY"
   },
   {
     "id": "parla_ai_034",
@@ -922,7 +988,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/kən ju ɪkˈspleɪn ɪt laɪk i’m ə bɪˈgɪnər?/",
+    "stress": "can you EXPLAIN it LIKE i m a"
   },
   {
     "id": "parla_ai_035",
@@ -950,7 +1018,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/pliz juz ʃɔrt ˈsɛntənsɪz./",
+    "stress": "PLEASE USE SHORT SENTENCES"
   },
   {
     "id": "parla_ai_036",
@@ -978,7 +1048,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/pliz don’t juz ˈdɪfəkəlt wərdz./",
+    "stress": "PLEASE DON t USE DIFFICULT WORDS"
   },
   {
     "id": "parla_ai_037",
@@ -1006,7 +1078,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/kən ju seɪ ðət ɪn əˈnəðər weɪ?/",
+    "stress": "can you SAY that in ANOTHER WAY"
   },
   {
     "id": "parla_ai_038",
@@ -1034,7 +1108,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/kən ju breɪk ɪt daʊn?/",
+    "stress": "can you BREAK it DOWN"
   },
   {
     "id": "parla_ai_039",
@@ -1062,7 +1138,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/kən ju ɪkˈspleɪn ɪt stɛp baɪ stɛp?/",
+    "stress": "can you EXPLAIN it STEP by STEP"
   },
   {
     "id": "parla_ai_040",
@@ -1090,7 +1168,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/kən ju gɪv mi ə ˈvɛri ˈsɪmpəl ɪgˈzæmpəl?/",
+    "stress": "can you GIVE me a VERY SIMPLE EXAMPLE"
   },
   {
     "id": "parla_ai_041",
@@ -1118,7 +1198,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/pliz kip ɪt ˈsɪmpəl./",
+    "stress": "PLEASE KEEP it SIMPLE"
   },
   {
     "id": "parla_ai_042",
@@ -1146,7 +1228,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/kən ju ɪkˈspleɪn ðɪs sˈloʊli ənd ˈsɪmpli?/",
+    "stress": "can you EXPLAIN this SLOWLY and SIMPLY"
   },
   {
     "id": "parla_ai_043",
@@ -1174,7 +1258,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/pliz meɪk jʊr ˈænsər ˈʃɔrtər./",
+    "stress": "PLEASE MAKE your ANSWER SHORTER"
   },
   {
     "id": "parla_ai_044",
@@ -1202,7 +1288,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/kən ju juz ˈɛvriˈdeɪ wərdz?/",
+    "stress": "can you USE EVERYDAY WORDS"
   },
   {
     "id": "parla_ai_045",
@@ -1230,7 +1318,9 @@
       "survival",
       "core",
       "Simpler English"
-    ]
+    ],
+    "ipa": "/kən ju ɪkˈspleɪn ˈoʊnli ðə ki pɔɪnt?/",
+    "stress": "can you EXPLAIN ONLY the KEY POINT"
   },
   {
     "id": "parla_ai_046",
@@ -1258,7 +1348,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/pliz kərˈɛkt maɪ ˈɪŋlɪʃ./",
+    "stress": "PLEASE CORRECT my ENGLISH"
   },
   {
     "id": "parla_ai_047",
@@ -1286,7 +1378,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/pliz kərˈɛkt ˈoʊnli bɪg mɪˈsteɪks./",
+    "stress": "PLEASE CORRECT ONLY BIG MISTAKES"
   },
   {
     "id": "parla_ai_048",
@@ -1314,7 +1408,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/pliz kərˈɛkt maɪ ˈsɛntəns./",
+    "stress": "PLEASE CORRECT my SENTENCE"
   },
   {
     "id": "parla_ai_049",
@@ -1342,7 +1438,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/pliz meɪk ðɪs ˈsɛntəns mɔr ˈnæʧərəl./",
+    "stress": "PLEASE MAKE this SENTENCE MORE NATURAL"
   },
   {
     "id": "parla_ai_050",
@@ -1370,7 +1468,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/pliz ɪkˈspleɪn waɪ ɪt ɪz rɔŋ./",
+    "stress": "PLEASE EXPLAIN WHY it is WRONG"
   },
   {
     "id": "parla_ai_051",
@@ -1398,7 +1498,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/pliz ʃoʊ mi ðə ˈbɛtər ˈsɛntəns./",
+    "stress": "PLEASE SHOW me the BETTER SENTENCE"
   },
   {
     "id": "parla_ai_052",
@@ -1426,7 +1528,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/pliz gɪv mi wən ˈsɛntəns tɪ ˈpræktɪs./",
+    "stress": "PLEASE GIVE me ONE SENTENCE to PRACTICE"
   },
   {
     "id": "parla_ai_053",
@@ -1454,7 +1558,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/pliz kərˈɛkt mi æt ðə ɛnd./",
+    "stress": "PLEASE CORRECT me at the END"
   },
   {
     "id": "parla_ai_054",
@@ -1482,7 +1588,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/pliz don’t stɑp ðə ˌkɑnvərˈseɪʃən ˈɛvəri taɪm aɪ meɪk ə mɪˈsteɪk./",
+    "stress": "PLEASE DON t STOP the CONVERSATION EVERY TIME"
   },
   {
     "id": "parla_ai_055",
@@ -1510,7 +1618,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/kən ju ˈriˌraɪt ðɪs ɪn ˈnæʧərəl ˈɪŋlɪʃ?/",
+    "stress": "can you REWRITE this in NATURAL ENGLISH"
   },
   {
     "id": "parla_ai_056",
@@ -1538,7 +1648,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/kən ju ʧɛk maɪ kˈwɛʃən?/",
+    "stress": "can you CHECK my QUESTION"
   },
   {
     "id": "parla_ai_057",
@@ -1566,7 +1678,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/kən ju fɪks maɪ ˈgræmər ˈoʊnli?/",
+    "stress": "can you FIX my GRAMMAR ONLY"
   },
   {
     "id": "parla_ai_058",
@@ -1594,7 +1708,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/kən ju fɪks maɪ wərd ʧɔɪs?/",
+    "stress": "can you FIX my WORD CHOICE"
   },
   {
     "id": "parla_ai_059",
@@ -1622,7 +1738,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/kən ju ʃoʊ ə native-like ˈvərʒən?/",
+    "stress": "can you SHOW a NATIVE LIKE VERSION"
   },
   {
     "id": "parla_ai_060",
@@ -1650,7 +1768,9 @@
       "survival",
       "core",
       "Corrections"
-    ]
+    ],
+    "ipa": "/kən ju gɪv ˈfidˌbæk ˈæftər maɪ ˈænsər?/",
+    "stress": "can you GIVE FEEDBACK AFTER my ANSWER"
   },
   {
     "id": "parla_ai_061",
@@ -1678,7 +1798,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/pliz spik mɔr sˈloʊli./",
+    "stress": "PLEASE SPEAK MORE SLOWLY"
   },
   {
     "id": "parla_ai_062",
@@ -1706,7 +1828,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/pliz seɪ ðət əˈgɛn./",
+    "stress": "PLEASE SAY that AGAIN"
   },
   {
     "id": "parla_ai_063",
@@ -1734,7 +1858,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/pliz rɪˈpit ðə kˈwɛʃən./",
+    "stress": "PLEASE REPEAT the QUESTION"
   },
   {
     "id": "parla_ai_064",
@@ -1762,7 +1888,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/pliz æsk mi wən kˈwɛʃən æt ə taɪm./",
+    "stress": "PLEASE ASK me ONE QUESTION at a TIME"
   },
   {
     "id": "parla_ai_065",
@@ -1790,7 +1918,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/pliz weɪt waɪl aɪ θɪŋk./",
+    "stress": "PLEASE WAIT WHILE i THINK"
   },
   {
     "id": "parla_ai_066",
@@ -1818,7 +1948,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/aɪ didn’t kæʧ ðət./",
+    "stress": "i DIDN t CATCH that"
   },
   {
     "id": "parla_ai_067",
@@ -1846,7 +1978,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/aɪ hərd ðə wərdz, bət aɪ didn’t ˌəndərˈstænd ðə ˈminɪŋ./",
+    "stress": "i HEARD the WORDS but i DIDN t"
   },
   {
     "id": "parla_ai_068",
@@ -1874,7 +2008,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/kən ju seɪ ɪt mɔr ˈklɪrli?/",
+    "stress": "can you SAY it MORE CLEARLY"
   },
   {
     "id": "parla_ai_069",
@@ -1902,7 +2038,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/kən ju æsk ən ˈiziər kˈwɛʃən?/",
+    "stress": "can you ASK an EASIER QUESTION"
   },
   {
     "id": "parla_ai_070",
@@ -1930,7 +2068,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/pliz kənˈtɪnju ɪn ˈsɪmpəl ˈɪŋlɪʃ./",
+    "stress": "PLEASE CONTINUE in SIMPLE ENGLISH"
   },
   {
     "id": "parla_ai_071",
@@ -1958,7 +2098,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/kʊd ju pɔz bɪtˈwin ˈsɛntənsɪz?/",
+    "stress": "could you PAUSE BETWEEN SENTENCES"
   },
   {
     "id": "parla_ai_072",
@@ -1986,7 +2128,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/pliz juz ə sloʊər peɪs./",
+    "stress": "PLEASE USE a SLOWER PACE"
   },
   {
     "id": "parla_ai_073",
@@ -2014,7 +2158,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/kən ju æsk ˈʃɔrtər kˈwɛsʧənz?/",
+    "stress": "can you ASK SHORTER QUESTIONS"
   },
   {
     "id": "parla_ai_074",
@@ -2042,7 +2188,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/pliz rɪˈpit ðə læst pɑrt./",
+    "stress": "PLEASE REPEAT the LAST PART"
   },
   {
     "id": "parla_ai_075",
@@ -2070,7 +2218,9 @@
       "survival",
       "core",
       "Voice Practice"
-    ]
+    ],
+    "ipa": "/kən ju ˈɛmfəˌsaɪz ðə ki wərd?/",
+    "stress": "can you EMPHASIZE the KEY WORD"
   },
   {
     "id": "parla_ai_076",
@@ -2098,7 +2248,9 @@
       "survival",
       "core",
       "Conversation Control"
-    ]
+    ],
+    "ipa": "/aɪ don’t ˌəndərˈstænd./",
+    "stress": "i DON t UNDERSTAND"
   },
   {
     "id": "parla_ai_077",
@@ -2126,7 +2278,9 @@
       "survival",
       "core",
       "Conversation Control"
-    ]
+    ],
+    "ipa": "/i’m nɑt ʃʊr./",
+    "stress": "i m not SURE"
   },
   {
     "id": "parla_ai_078",
@@ -2154,7 +2308,9 @@
       "survival",
       "core",
       "Conversation Control"
-    ]
+    ],
+    "ipa": "/lɛt mi θɪŋk./",
+    "stress": "LET me THINK"
   },
   {
     "id": "parla_ai_079",
@@ -2182,7 +2338,9 @@
       "survival",
       "core",
       "Conversation Control"
-    ]
+    ],
+    "ipa": "/aɪ wɔnt tɪ traɪ əˈgɛn./",
+    "stress": "i WANT to TRY AGAIN"
   },
   {
     "id": "parla_ai_080",
@@ -2210,7 +2368,9 @@
       "survival",
       "core",
       "Conversation Control"
-    ]
+    ],
+    "ipa": "/pliz æsk mi əˈnəðər kˈwɛʃən./",
+    "stress": "PLEASE ASK me ANOTHER QUESTION"
   },
   {
     "id": "parla_ai_081",
@@ -2238,7 +2398,9 @@
       "survival",
       "core",
       "Conversation Control"
-    ]
+    ],
+    "ipa": "/kən wi ˈpræktɪs ðɪs ˈtɑpɪk?/",
+    "stress": "can we PRACTICE this TOPIC"
   },
   {
     "id": "parla_ai_082",
@@ -2266,7 +2428,9 @@
       "survival",
       "core",
       "Conversation Control"
-    ]
+    ],
+    "ipa": "/let’s tɔk əˈbaʊt ˈsəmθɪŋ ˈiziər./",
+    "stress": "LET s TALK ABOUT SOMETHING EASIER"
   },
   {
     "id": "parla_ai_083",
@@ -2294,7 +2458,9 @@
       "survival",
       "core",
       "Conversation Control"
-    ]
+    ],
+    "ipa": "/pliz gɪv mi ə hɪnt./",
+    "stress": "PLEASE GIVE me a HINT"
   },
   {
     "id": "parla_ai_084",
@@ -2322,7 +2488,9 @@
       "survival",
       "core",
       "Conversation Control"
-    ]
+    ],
+    "ipa": "/kən ju hɛlp mi kənˈtɪnju?/",
+    "stress": "can you HELP me CONTINUE"
   },
   {
     "id": "parla_ai_085",
@@ -2350,7 +2518,9 @@
       "survival",
       "core",
       "Conversation Control"
-    ]
+    ],
+    "ipa": "/pliz ˈsəmərˌaɪz wət wi tɔkt əˈbaʊt./",
+    "stress": "PLEASE SUMMARIZE WHAT we TALKED ABOUT"
   },
   {
     "id": "parla_ai_086",
@@ -2378,7 +2548,9 @@
       "survival",
       "core",
       "Learning State"
-    ]
+    ],
+    "ipa": "/i’m ə bɪˈgɪnər./",
+    "stress": "i m a BEGINNER"
   },
   {
     "id": "parla_ai_087",
@@ -2406,7 +2578,9 @@
       "survival",
       "core",
       "Learning State"
-    ]
+    ],
+    "ipa": "/i’m ˈlərnɪŋ ˈɪŋlɪʃ./",
+    "stress": "i m LEARNING ENGLISH"
   },
   {
     "id": "parla_ai_088",
@@ -2434,7 +2608,9 @@
       "survival",
       "core",
       "Learning State"
-    ]
+    ],
+    "ipa": "/ˈlɪsənɪŋ ɪz ˈdɪfəkəlt fər mi./",
+    "stress": "LISTENING is DIFFICULT for me"
   },
   {
     "id": "parla_ai_089",
@@ -2462,7 +2638,9 @@
       "survival",
       "core",
       "Learning State"
-    ]
+    ],
+    "ipa": "/aɪ kən rɛd ə ˈlɪtəl, bət ˈspikɪŋ ɪz hɑrd./",
+    "stress": "i can READ a LITTLE but SPEAKING is"
   },
   {
     "id": "parla_ai_090",
@@ -2490,7 +2668,9 @@
       "survival",
       "core",
       "Learning State"
-    ]
+    ],
+    "ipa": "/aɪ noʊ ðɪs wərd, bət aɪ can’t hir ɪt./",
+    "stress": "i KNOW this WORD but i can t"
   },
   {
     "id": "parla_ai_091",
@@ -2518,7 +2698,9 @@
       "survival",
       "core",
       "Learning State"
-    ]
+    ],
+    "ipa": "/aɪ wɔnt tɪ ˌɪmˈpruv maɪ ˈlɪsənɪŋ./",
+    "stress": "i WANT to IMPROVE my LISTENING"
   },
   {
     "id": "parla_ai_092",
@@ -2546,7 +2728,9 @@
       "survival",
       "core",
       "Learning State"
-    ]
+    ],
+    "ipa": "/aɪ wɔnt tɪ spik mɔr sˈmuðli./",
+    "stress": "i WANT to SPEAK MORE SMOOTHLY"
   },
   {
     "id": "parla_ai_093",
@@ -2574,7 +2758,9 @@
       "survival",
       "core",
       "Learning State"
-    ]
+    ],
+    "ipa": "/aɪ nid mɔr ɪgˈzæmpəlz./",
+    "stress": "i NEED MORE EXAMPLES"
   },
   {
     "id": "parla_ai_094",
@@ -2602,7 +2788,9 @@
       "survival",
       "core",
       "Learning State"
-    ]
+    ],
+    "ipa": "/ðət ˌɛkspləˈneɪʃən wɑz ˈhɛlpfəl./",
+    "stress": "that EXPLANATION was HELPFUL"
   },
   {
     "id": "parla_ai_095",
@@ -2630,7 +2818,9 @@
       "survival",
       "core",
       "Learning State"
-    ]
+    ],
+    "ipa": "/ðɪs ɪz tu ˈdɪfəkəlt fər mi./",
+    "stress": "this is TOO DIFFICULT for me"
   },
   {
     "id": "parla_ai_096",
@@ -2658,7 +2848,9 @@
       "survival",
       "core",
       "Topic Practice"
-    ]
+    ],
+    "ipa": "/aɪ wɔnt tɪ tɔk əˈbaʊt ˈlæŋgwɪʤ ˈlərnɪŋ./",
+    "stress": "i WANT to TALK ABOUT LANGUAGE LEARNING"
   },
   {
     "id": "parla_ai_097",
@@ -2686,7 +2878,9 @@
       "survival",
       "core",
       "Topic Practice"
-    ]
+    ],
+    "ipa": "/aɪ wɔnt tɪ tɔk əˈbaʊt maɪ ˈdeɪli ruˈtin./",
+    "stress": "i WANT to TALK ABOUT my DAILY ROUTINE"
   },
   {
     "id": "parla_ai_098",
@@ -2714,7 +2908,9 @@
       "survival",
       "core",
       "Topic Practice"
-    ]
+    ],
+    "ipa": "/aɪ wɔnt tɪ tɔk əˈbaʊt bʊks./",
+    "stress": "i WANT to TALK ABOUT BOOKS"
   },
   {
     "id": "parla_ai_099",
@@ -2742,7 +2938,9 @@
       "survival",
       "core",
       "Topic Practice"
-    ]
+    ],
+    "ipa": "/aɪ wɔnt tɪ tɔk əˈbaʊt eɪaɪ./",
+    "stress": "i WANT to TALK ABOUT ai"
   },
   {
     "id": "parla_ai_100",
@@ -2770,7 +2968,9 @@
       "survival",
       "core",
       "Topic Practice"
-    ]
+    ],
+    "ipa": "/pliz æsk mi ˈizi kˈwɛsʧənz əˈbaʊt ðɪs ˈtɑpɪk./",
+    "stress": "PLEASE ASK me EASY QUESTIONS ABOUT this TOPIC"
   },
   {
     "id": "parla_request_001",
@@ -2798,7 +2998,9 @@
       "update",
       "meeting",
       "Requests"
-    ]
+    ],
+    "ipa": "/kʊd ju gɪv mi ə kwɪk ˈəpˌdeɪt?/",
+    "stress": "could you GIVE me a QUICK UPDATE"
   },
   {
     "id": "parla_request_002",
@@ -2826,7 +3028,9 @@
       "schedule",
       "request",
       "Requests"
-    ]
+    ],
+    "ipa": "/wʊd ɪt bi ˈpɑsəbəl tɪ muv ðɪs tɪ ˈfraɪˌdeɪ?/",
+    "stress": "would it be POSSIBLE to MOVE this to"
   },
   {
     "id": "parla_request_003",
@@ -2854,7 +3058,9 @@
       "polite",
       "daily",
       "Requests"
-    ]
+    ],
+    "ipa": "/wʊd ju maɪnd ˈoʊpənɪŋ ðə ˈwɪndoʊ?/",
+    "stress": "would you MIND OPENING the WINDOW"
   },
   {
     "id": "parla_request_004",
@@ -2882,7 +3088,9 @@
       "schedule",
       "polite",
       "Requests"
-    ]
+    ],
+    "ipa": "/aɪ wɑz ˈwəndərɪŋ ɪf wi kʊd stɑrt ə bɪt ˈleɪtər./",
+    "stress": "i was WONDERING if we could START a"
   },
   {
     "id": "parla_request_005",
@@ -2911,7 +3119,9 @@
       "work",
       "polite",
       "Requests"
-    ]
+    ],
+    "ipa": "/wʊd ju bi ˈeɪbəl tɪ sɛnd ðət təˈdeɪ?/",
+    "stress": "would you be ABLE to SEND that TODAY"
   },
   {
     "id": "parla_request_006",
@@ -2939,7 +3149,9 @@
       "work",
       "softening",
       "Requests"
-    ]
+    ],
+    "ipa": "/ɪf ˈpɑsəbəl, kʊd ju ʧɛk ðə læst ˈsɛkʃən?/",
+    "stress": "if POSSIBLE could you CHECK the LAST SECTION"
   },
   {
     "id": "parla_request_007",
@@ -2967,7 +3179,9 @@
       "permission",
       "daily",
       "Requests"
-    ]
+    ],
+    "ipa": "/du ju maɪnd ɪf aɪ sɪt hir?/",
+    "stress": "do you MIND if i SIT HERE"
   },
   {
     "id": "parla_request_008",
@@ -2995,7 +3209,9 @@
       "permission",
       "polite",
       "Requests"
-    ]
+    ],
+    "ipa": "/wʊd ɪt bi ˌoʊˈkeɪ ɪf aɪ lɛft ə ˈlɪtəl ˈərli?/",
+    "stress": "would it be OKAY if i LEFT a"
   },
   {
     "id": "parla_refusal_001",
@@ -3021,7 +3237,9 @@
       "social",
       "refusal",
       "Refusals / Limits"
-    ]
+    ],
+    "ipa": "/aɪ woʊnt bi ˈeɪbəl tɪ meɪk ɪt ðɪs taɪm./",
+    "stress": "i WON'T be ABLE to MAKE it this"
   },
   {
     "id": "parla_refusal_002",
@@ -3048,7 +3266,9 @@
       "schedule",
       "alternative",
       "Refusals / Limits"
-    ]
+    ],
+    "ipa": "/əm taɪd əp ðɛn, bət aɪ kən du ˈmənˌdeɪ./",
+    "stress": "I'M TIED up THEN but i can do"
   },
   {
     "id": "parla_opinion_001",
@@ -3074,7 +3294,9 @@
       "work",
       "opinion",
       "Opinions"
-    ]
+    ],
+    "ipa": "/frəm maɪ pərˈspɛktɪv, ðɪs ɪz ðə ˈseɪfəst ˈɔpʃən./",
+    "stress": "FROM my PERSPECTIVE this is the SAFEST OPTION"
   },
   {
     "id": "parla_opinion_002",
@@ -3100,7 +3322,9 @@
       "disagreement",
       "meeting",
       "Opinions"
-    ]
+    ],
+    "ipa": "/əm nɑt ˈfʊli kənˈvɪnst jɛt./",
+    "stress": "I'M not FULLY CONVINCED YET"
   },
   {
     "id": "parla_softening_001",
@@ -3126,7 +3350,9 @@
       "proposal",
       "softening",
       "Softeners / Cushioning"
-    ]
+    ],
+    "ipa": "/ɪt maɪt meɪk sɛns tɪ stɑrt smɔl./",
+    "stress": "it MIGHT MAKE SENSE to START SMALL"
   },
   {
     "id": "parla_softening_002",
@@ -3153,7 +3379,9 @@
       "disagreement",
       "softening",
       "Softeners / Cushioning"
-    ]
+    ],
+    "ipa": "/aɪ meɪ bi rɔŋ, bət ðɪs filz ˈrɪski./",
+    "stress": "i MAY be WRONG but this FEELS RISKY"
   },
   {
     "id": "parla_core_001",
@@ -3180,7 +3408,9 @@
       "identity",
       "intro",
       "Core Patterns"
-    ]
+    ],
+    "ipa": "/aɪ æm frəm oʊˈsɑkə./",
+    "stress": "i am FROM OSAKA"
   },
   {
     "id": "parla_core_002",
@@ -3207,7 +3437,9 @@
       "identity",
       "daily",
       "Core Patterns"
-    ]
+    ],
+    "ipa": "/aɪ lɪv ɪn ˌjoʊkəˈhɑmə./",
+    "stress": "i LIVE in YOKOHAMA"
   },
   {
     "id": "parla_core_003",
@@ -3234,7 +3466,9 @@
       "identity",
       "work",
       "Core Patterns"
-    ]
+    ],
+    "ipa": "/aɪ wərk ɪn dɪˈzaɪn./",
+    "stress": "i WORK in DESIGN"
   },
   {
     "id": "parla_core_004",
@@ -3262,7 +3496,9 @@
       "study",
       "daily",
       "Core Patterns"
-    ]
+    ],
+    "ipa": "/aɪ ˈstədi ˈɪŋlɪʃ ˈɛvəri deɪ./",
+    "stress": "i STUDY ENGLISH EVERY DAY"
   },
   {
     "id": "parla_core_005",
@@ -3289,7 +3525,9 @@
       "identity",
       "hobby",
       "Core Patterns"
-    ]
+    ],
+    "ipa": "/aɪ laɪk ˈkʊkɪŋ æt hoʊm./",
+    "stress": "i LIKE COOKING at HOME"
   },
   {
     "id": "parla_core_006",
@@ -3316,7 +3554,9 @@
       "identity",
       "interest",
       "Core Patterns"
-    ]
+    ],
+    "ipa": "/aɪ æm ˈɪntəˌrɛstɪd ɪn ˈloʊkəl ˈhɪstəri./",
+    "stress": "i am INTERESTED in LOCAL HISTORY"
   },
   {
     "id": "parla_core_007",
@@ -3343,7 +3583,9 @@
       "intent",
       "goal",
       "Intent / Plans"
-    ]
+    ],
+    "ipa": "/aɪ wɔnt tɪ ˌɪmˈpruv maɪ ˈspikɪŋ./",
+    "stress": "i WANT to IMPROVE my SPEAKING"
   },
   {
     "id": "parla_core_008",
@@ -3370,7 +3612,9 @@
       "intent",
       "need",
       "Intent / Plans"
-    ]
+    ],
+    "ipa": "/aɪ nid mɔr taɪm./",
+    "stress": "i NEED MORE TIME"
   },
   {
     "id": "parla_core_009",
@@ -3397,7 +3641,9 @@
       "intent",
       "habit",
       "Intent / Plans"
-    ]
+    ],
+    "ipa": "/aɪ æm traɪɪŋ tɪ weɪk əp ˈərliər./",
+    "stress": "i am TRYING to WAKE up EARLIER"
   },
   {
     "id": "parla_core_010",
@@ -3425,7 +3671,9 @@
       "intent",
       "plan",
       "Intent / Plans"
-    ]
+    ],
+    "ipa": "/aɪ æm goʊɪŋ tɪ kɔl hər təˈnaɪt./",
+    "stress": "i am GOING to CALL her TONIGHT"
   },
   {
     "id": "parla_core_011",
@@ -3453,7 +3701,9 @@
       "intent",
       "question",
       "Intent / Plans"
-    ]
+    ],
+    "ipa": "/aɪ wɔnt tɪ æsk ju ˈsəmθɪŋ./",
+    "stress": "i WANT to ASK you SOMETHING"
   },
   {
     "id": "parla_core_012",
@@ -3480,7 +3730,9 @@
       "intent",
       "search",
       "Intent / Plans"
-    ]
+    ],
+    "ipa": "/aɪ æm ˈlʊkɪŋ fər ə kwaɪət kəˈfeɪ./",
+    "stress": "i am LOOKING for a QUIET CAFE"
   },
   {
     "id": "parla_core_013",
@@ -3508,7 +3760,9 @@
       "daily",
       "habit",
       "Daily Actions / Time"
-    ]
+    ],
+    "ipa": "/aɪ ˈjuʒəwəli ˈstədi ˌbiˈfɔr wərk./",
+    "stress": "i USUALLY STUDY BEFORE WORK"
   },
   {
     "id": "parla_core_014",
@@ -3535,7 +3789,9 @@
       "daily",
       "frequency",
       "Daily Actions / Time"
-    ]
+    ],
+    "ipa": "/aɪ ˈɔfən ˈlɪsən tɪ podcasts./",
+    "stress": "i OFTEN LISTEN to PODCASTS"
   },
   {
     "id": "parla_core_015",
@@ -3563,7 +3819,9 @@
       "daily",
       "action",
       "Daily Actions / Time"
-    ]
+    ],
+    "ipa": "/aɪ rɛd ɔn ðə treɪn./",
+    "stress": "i READ on the TRAIN"
   },
   {
     "id": "parla_core_016",
@@ -3591,7 +3849,9 @@
       "daily",
       "past",
       "Daily Actions / Time"
-    ]
+    ],
+    "ipa": "/aɪ ˈpræktɪst ˈspikɪŋ ˈjɛstərˌdeɪ./",
+    "stress": "i PRACTICED SPEAKING YESTERDAY"
   },
   {
     "id": "parla_core_017",
@@ -3619,7 +3879,9 @@
       "daily",
       "learning",
       "Daily Actions / Time"
-    ]
+    ],
+    "ipa": "/aɪ ˈlərnɪd ə nu wərd təˈdeɪ./",
+    "stress": "i LEARNED a NEW WORD TODAY"
   },
   {
     "id": "parla_core_018",
@@ -3646,7 +3908,9 @@
       "daily",
       "recent",
       "Daily Actions / Time"
-    ]
+    ],
+    "ipa": "/aɪ hæv bɪn ˈbɪzi ˈleɪtli./",
+    "stress": "i HAVE BEEN BUSY LATELY"
   },
   {
     "id": "parla_core_019",
@@ -3673,7 +3937,9 @@
       "opinion",
       "thinking",
       "Opinions / Uncertainty"
-    ]
+    ],
+    "ipa": "/aɪ θɪŋk ðɪs wɪl hɛlp./",
+    "stress": "i THINK this will HELP"
   },
   {
     "id": "parla_core_020",
@@ -3700,7 +3966,9 @@
       "opinion",
       "disagreement",
       "Opinions / Uncertainty"
-    ]
+    ],
+    "ipa": "/aɪ du nɑt θɪŋk ðət ɪz tru./",
+    "stress": "i do not THINK that is TRUE"
   },
   {
     "id": "parla_core_021",
@@ -3727,7 +3995,9 @@
       "opinion",
       "softening",
       "Opinions / Uncertainty"
-    ]
+    ],
+    "ipa": "/ɪt simz ˈbɛtər ðɪs weɪ./",
+    "stress": "it SEEMS BETTER this WAY"
   },
   {
     "id": "parla_core_022",
@@ -3754,7 +4024,9 @@
       "opinion",
       "uncertainty",
       "Opinions / Uncertainty"
-    ]
+    ],
+    "ipa": "/aɪ æm nɑt ʃʊr jɛt./",
+    "stress": "i am not SURE YET"
   },
   {
     "id": "parla_core_023",
@@ -3781,7 +4053,9 @@
       "opinion",
       "nuance",
       "Opinions / Uncertainty"
-    ]
+    ],
+    "ipa": "/ɪt dɪˈpɛndz ɔn ðə ˌsɪʧuˈeɪʃən./",
+    "stress": "it DEPENDS on the SITUATION"
   },
   {
     "id": "parla_core_024",
@@ -3809,7 +4083,9 @@
       "opinion",
       "comparison",
       "Opinions / Uncertainty"
-    ]
+    ],
+    "ipa": "/ðɪs ɪz ˈiziər ðən aɪ ɪkˈspɛktɪd./",
+    "stress": "this is EASIER THAN i EXPECTED"
   },
   {
     "id": "parla_core_025",
@@ -3834,7 +4110,9 @@
       "survival",
       "repair",
       "Repair / Survival"
-    ]
+    ],
+    "ipa": "/aɪ du nɑt ˌəndərˈstænd./",
+    "stress": "i do not UNDERSTAND"
   },
   {
     "id": "parla_core_026",
@@ -3861,7 +4139,9 @@
       "survival",
       "listening",
       "Repair / Survival"
-    ]
+    ],
+    "ipa": "/aɪ dɪd nɑt kæʧ ðət./",
+    "stress": "i did not CATCH that"
   },
   {
     "id": "parla_core_027",
@@ -3888,7 +4168,9 @@
       "survival",
       "repair",
       "Repair / Survival"
-    ]
+    ],
+    "ipa": "/kʊd ju seɪ ðət əˈgɛn?/",
+    "stress": "could you SAY that AGAIN"
   },
   {
     "id": "parla_core_028",
@@ -3915,7 +4197,9 @@
       "survival",
       "speed",
       "Repair / Survival"
-    ]
+    ],
+    "ipa": "/kʊd ju spik mɔr sˈloʊli?/",
+    "stress": "could you SPEAK MORE SLOWLY"
   },
   {
     "id": "parla_core_029",
@@ -3942,7 +4226,9 @@
       "survival",
       "vocabulary",
       "Repair / Survival"
-    ]
+    ],
+    "ipa": "/wət dɪz ðɪs wərd min?/",
+    "stress": "WHAT does this WORD MEAN"
   },
   {
     "id": "parla_core_030",
@@ -3970,7 +4256,9 @@
       "survival",
       "translation",
       "Repair / Survival"
-    ]
+    ],
+    "ipa": "/haʊ du ju seɪ ðɪs ɪn ˈɪŋlɪʃ?/",
+    "stress": "HOW do you SAY this in ENGLISH"
   },
   {
     "id": "parla_core_031",
@@ -3995,7 +4283,9 @@
       "question",
       "conversation",
       "Conversation Questions"
-    ]
+    ],
+    "ipa": "/wɛr ər ju frəm?/",
+    "stress": "WHERE are you FROM"
   },
   {
     "id": "parla_core_032",
@@ -4020,7 +4310,9 @@
       "question",
       "work",
       "Conversation Questions"
-    ]
+    ],
+    "ipa": "/wət du ju du?/",
+    "stress": "WHAT do you do"
   },
   {
     "id": "parla_core_033",
@@ -4047,7 +4339,9 @@
       "question",
       "daily",
       "Conversation Questions"
-    ]
+    ],
+    "ipa": "/wət du ju ˈjuʒəwəli du ˈæftər wərk?/",
+    "stress": "WHAT do you USUALLY do AFTER WORK"
   },
   {
     "id": "parla_core_034",
@@ -4074,7 +4368,9 @@
       "question",
       "experience",
       "Conversation Questions"
-    ]
+    ],
+    "ipa": "/hæv ju ˈɛvər bɪn tɪ hoʊˈkaɪdoʊ?/",
+    "stress": "HAVE you EVER BEEN to HOKKAIDO"
   },
   {
     "id": "parla_core_035",
@@ -4101,7 +4397,9 @@
       "question",
       "opinion",
       "Conversation Questions"
-    ]
+    ],
+    "ipa": "/waɪ du ju θɪŋk soʊ?/",
+    "stress": "WHY do you THINK so"
   },
   {
     "id": "parla_core_036",
@@ -4128,7 +4426,9 @@
       "question",
       "clarification",
       "Conversation Questions"
-    ]
+    ],
+    "ipa": "/wət du ju min baɪ ðət?/",
+    "stress": "WHAT do you MEAN by that"
   },
   {
     "id": "lilt_could-i-get",
@@ -4151,7 +4451,9 @@
     "difficulty": 1,
     "tags": [
       "request"
-    ]
+    ],
+    "ipa": "/kʊd aɪ gɪt/",
+    "stress": "could i GET"
   },
   {
     "id": "lilt_when-you-have-a-second",
@@ -4174,7 +4476,9 @@
     "difficulty": 1,
     "tags": [
       "request"
-    ]
+    ],
+    "ipa": "/wɪn ju hæv ə ˈsɛkənd/",
+    "stress": "WHEN you HAVE a SECOND"
   },
   {
     "id": "lilt_to-go",
@@ -4197,7 +4501,9 @@
     "difficulty": 1,
     "tags": [
       "cafe"
-    ]
+    ],
+    "ipa": "/tɪ goʊ/",
+    "stress": "to go"
   },
   {
     "id": "lilt_whenever-works",
@@ -4220,7 +4526,9 @@
     "difficulty": 1,
     "tags": [
       "polite"
-    ]
+    ],
+    "ipa": "/wɛˈnɛvər wərks/",
+    "stress": "WHENEVER WORKS"
   },
   {
     "id": "lilt_just-to-make-sure",
@@ -4243,7 +4551,9 @@
     "difficulty": 1,
     "tags": [
       "clarification"
-    ]
+    ],
+    "ipa": "/ʤɪst tɪ meɪk ʃʊr/",
+    "stress": "just to MAKE SURE"
   },
   {
     "id": "lilt_on-the-same-page",
@@ -4266,7 +4576,9 @@
     "difficulty": 2,
     "tags": [
       "clarification"
-    ]
+    ],
+    "ipa": "/ɔn ðə seɪm peɪʤ/",
+    "stress": "on the SAME PAGE"
   },
   {
     "id": "lilt_run-that-by-me",
@@ -4289,7 +4601,9 @@
     "difficulty": 2,
     "tags": [
       "clarification"
-    ]
+    ],
+    "ipa": "/rən ðət baɪ mi/",
+    "stress": "RUN that by me"
   },
   {
     "id": "lilt_one-more-time",
@@ -4312,7 +4626,9 @@
     "difficulty": 1,
     "tags": [
       "clarification"
-    ]
+    ],
+    "ipa": "/wən mɔr taɪm/",
+    "stress": "ONE MORE TIME"
   },
   {
     "id": "lilt_that-makes-sense",
@@ -4335,7 +4651,9 @@
     "difficulty": 1,
     "tags": [
       "reaction"
-    ]
+    ],
+    "ipa": "/ðət meɪks sɛns./",
+    "stress": "that MAKES SENSE"
   },
   {
     "id": "lilt_didnt-see-that-coming",
@@ -4358,7 +4676,9 @@
     "difficulty": 2,
     "tags": [
       "reaction"
-    ]
+    ],
+    "ipa": "/aɪ ˈdɪdənt si ðət ˈkəmɪŋ./",
+    "stress": "i DIDN'T SEE that COMING"
   },
   {
     "id": "lilt_sounds-fair",
@@ -4381,7 +4701,9 @@
     "difficulty": 1,
     "tags": [
       "reaction"
-    ]
+    ],
+    "ipa": "/ɪt saʊnz fɛr/",
+    "stress": "it SOUNDS FAIR"
   },
   {
     "id": "lilt_good-call",
@@ -4404,7 +4726,9 @@
     "difficulty": 1,
     "tags": [
       "reaction"
-    ]
+    ],
+    "ipa": "/gʊd kɔl./",
+    "stress": "GOOD CALL"
   },
   {
     "id": "lilt_if-you-ask-me",
@@ -4427,7 +4751,9 @@
     "difficulty": 1,
     "tags": [
       "opinion"
-    ]
+    ],
+    "ipa": "/ɪf ju æsk mi,/",
+    "stress": "if you ASK me"
   },
   {
     "id": "lilt_easier-to-maintain",
@@ -4450,7 +4776,9 @@
     "difficulty": 2,
     "tags": [
       "opinion"
-    ]
+    ],
+    "ipa": "/ˈiziər tɪ meɪnˈteɪn/",
+    "stress": "EASIER to MAINTAIN"
   },
   {
     "id": "lilt_not-totally-sold",
@@ -4473,7 +4801,9 @@
     "difficulty": 2,
     "tags": [
       "opinion"
-    ]
+    ],
+    "ipa": "/əm nɑt ˈtoʊtəli soʊld ɔn/",
+    "stress": "I'M not TOTALLY SOLD on"
   },
   {
     "id": "lilt_right-now",
@@ -4496,7 +4826,9 @@
     "difficulty": 1,
     "tags": [
       "time"
-    ]
+    ],
+    "ipa": "/raɪt naʊ/",
+    "stress": "RIGHT NOW"
   },
   {
     "id": "lilt_might-be-wrong",
@@ -4519,7 +4851,9 @@
     "difficulty": 1,
     "tags": [
       "uncertainty"
-    ]
+    ],
+    "ipa": "/aɪ maɪt bi rɔŋ, bət/",
+    "stress": "i MIGHT be WRONG but"
   },
   {
     "id": "lilt_get-the-feeling",
@@ -4542,7 +4876,9 @@
     "difficulty": 2,
     "tags": [
       "uncertainty"
-    ]
+    ],
+    "ipa": "/aɪ gɪt ðə ˈfilɪŋ/",
+    "stress": "i GET the FEELING"
   },
   {
     "id": "lilt_wait-and-see",
@@ -4565,7 +4901,9 @@
     "difficulty": 1,
     "tags": [
       "uncertainty"
-    ]
+    ],
+    "ipa": "/weɪt ənd si/",
+    "stress": "WAIT and SEE"
   },
   {
     "id": "lilt_lock-anything-in",
@@ -4588,7 +4926,9 @@
     "difficulty": 2,
     "tags": [
       "planning"
-    ]
+    ],
+    "ipa": "/lɑk ˈɛniˌθɪŋ ɪn/",
+    "stress": "LOCK ANYTHING in"
   },
   {
     "id": "lilt_how-about-we",
@@ -4611,7 +4951,9 @@
     "difficulty": 1,
     "tags": [
       "planning"
-    ]
+    ],
+    "ipa": "/haʊ əˈbaʊt wi/",
+    "stress": "HOW ABOUT we"
   },
   {
     "id": "lilt_wrap-up-by",
@@ -4634,7 +4976,9 @@
     "difficulty": 1,
     "tags": [
       "planning"
-    ]
+    ],
+    "ipa": "/ræp əp baɪ/",
+    "stress": "WRAP up by"
   },
   {
     "id": "lilt_im-free-after",
@@ -4657,7 +5001,9 @@
     "difficulty": 1,
     "tags": [
       "planning"
-    ]
+    ],
+    "ipa": "/əm fri ˈæftər/",
+    "stress": "I'M FREE AFTER"
   },
   {
     "id": "lilt_works-for-me",
@@ -4680,7 +5026,9 @@
     "difficulty": 1,
     "tags": [
       "planning"
-    ]
+    ],
+    "ipa": "/ðət wərks fər mi/",
+    "stress": "that WORKS for me"
   },
   {
     "id": "lilt_its-been-a-while",
@@ -4703,7 +5051,9 @@
     "difficulty": 1,
     "tags": [
       "small-talk"
-    ]
+    ],
+    "ipa": "/ɪts bɪn ə waɪl./",
+    "stress": "IT'S BEEN a WHILE"
   },
   {
     "id": "lilt_been-around",
@@ -4726,7 +5076,9 @@
     "difficulty": 2,
     "tags": [
       "small-talk"
-    ]
+    ],
+    "ipa": "/hæv ju bɪn əraʊnd/",
+    "stress": "HAVE you BEEN AROUND"
   },
   {
     "id": "lilt_cleared-up",
@@ -4749,7 +5101,9 @@
     "difficulty": 1,
     "tags": [
       "small-talk"
-    ]
+    ],
+    "ipa": "/klɪrd əp/",
+    "stress": "CLEARED up"
   },
   {
     "id": "lilt_which-is-nice",
@@ -4772,7 +5126,9 @@
     "difficulty": 1,
     "tags": [
       "small-talk"
-    ]
+    ],
+    "ipa": "/wɪʧ ɪz nis/",
+    "stress": "WHICH is NICE"
   },
   {
     "id": "lilt_could-you-take",
@@ -4795,7 +5151,9 @@
     "difficulty": 1,
     "tags": [
       "request"
-    ]
+    ],
+    "ipa": "/kʊd ju teɪk ə kwɪk lʊk/",
+    "stress": "could you TAKE a QUICK LOOK"
   },
   {
     "id": "lilt_when-you-get-a-chance",
@@ -4818,7 +5176,9 @@
     "difficulty": 1,
     "tags": [
       "request"
-    ]
+    ],
+    "ipa": "/wɪn ju gɪt ə ʧæns/",
+    "stress": "WHEN you GET a CHANCE"
   },
   {
     "id": "lilt_feel-free-to",
@@ -4841,7 +5201,9 @@
     "difficulty": 1,
     "tags": [
       "request"
-    ]
+    ],
+    "ipa": "/fil fri tɪ/",
+    "stress": "FEEL FREE to"
   },
   {
     "id": "lilt_leave-comments",
@@ -4864,7 +5226,9 @@
     "difficulty": 1,
     "tags": [
       "office"
-    ]
+    ],
+    "ipa": "/liv ˈkɑmɛnts/",
+    "stress": "LEAVE COMMENTS"
   },
   {
     "id": "recita_soft_refusal_001",
@@ -4891,7 +5255,9 @@
     "tags": [
       "soft_refusal",
       "oral"
-    ]
+    ],
+    "ipa": "/əm əˈfreɪd aɪ kænt/",
+    "stress": "I'M AFRAID i CAN'T"
   },
   {
     "id": "recita_soft_refusal_002",
@@ -4918,7 +5284,9 @@
     "tags": [
       "soft_refusal",
       "oral"
-    ]
+    ],
+    "ipa": "/aɪ meɪ nɑt bi ˈeɪbəl tɪ/",
+    "stress": "i MAY not be ABLE to"
   },
   {
     "id": "recita_soft_refusal_003",
@@ -4945,7 +5313,9 @@
     "tags": [
       "soft_refusal",
       "oral"
-    ]
+    ],
+    "ipa": "/aɪ doʊnt θɪŋk aɪ kən meɪk təˈmɑˌroʊ./",
+    "stress": "i DON'T THINK i can MAKE TOMORROW"
   },
   {
     "id": "recita_soft_refusal_004",
@@ -4972,7 +5342,9 @@
     "tags": [
       "soft_refusal",
       "oral"
-    ]
+    ],
+    "ipa": "/əm əˈfreɪd aɪ kænt meɪk ɪt ðɪs wik./",
+    "stress": "I'M AFRAID i CAN'T MAKE it this WEEK"
   },
   {
     "id": "recita_soft_refusal_005",
@@ -4999,7 +5371,9 @@
     "tags": [
       "soft_refusal",
       "oral"
-    ]
+    ],
+    "ipa": "/əm ˈsɑri, bət aɪ kænt kəˈmɪt tɪ ðət raɪt naʊ./",
+    "stress": "I'M SORRY but i CAN'T COMMIT to that"
   },
   {
     "id": "recita_soft_refusal_006",
@@ -5026,7 +5400,9 @@
     "tags": [
       "soft_refusal",
       "oral"
-    ]
+    ],
+    "ipa": "/aɪ woʊnt bi ˈeɪbəl tɪ meɪk ˈfraɪˌdeɪ./",
+    "stress": "i WON'T be ABLE to MAKE FRIDAY"
   },
   {
     "id": "recita_soft_refusal_007",
@@ -5053,7 +5429,9 @@
     "tags": [
       "soft_refusal",
       "oral"
-    ]
+    ],
+    "ipa": "/aɪ wɪʃ aɪ kʊd, bət aɪ kænt təˈdeɪ./",
+    "stress": "i WISH i could but i CAN'T TODAY"
   },
   {
     "id": "recita_soft_refusal_008",
@@ -5080,7 +5458,9 @@
     "tags": [
       "soft_refusal",
       "oral"
-    ]
+    ],
+    "ipa": "/aɪd ləv tɪ, bət/",
+    "stress": "I'D LOVE to but"
   },
   {
     "id": "recita_soft_refusal_009",
@@ -5107,7 +5487,9 @@
     "tags": [
       "soft_refusal",
       "oral"
-    ]
+    ],
+    "ipa": "/əm əˈfreɪd aɪ kænt meɪk ˈfraɪˌdeɪ./",
+    "stress": "I'M AFRAID i CAN'T MAKE FRIDAY"
   },
   {
     "id": "recita_soft_refusal_010",
@@ -5134,7 +5516,9 @@
     "tags": [
       "soft_refusal",
       "oral"
-    ]
+    ],
+    "ipa": "/aɪ doʊnt θɪŋk ðæts goʊɪŋ tɪ wərk fər mi./",
+    "stress": "i DON'T THINK THAT'S GOING to WORK for"
   },
   {
     "id": "recita_soft_refusal_011",
@@ -5161,7 +5545,9 @@
     "tags": [
       "soft_refusal",
       "oral"
-    ]
+    ],
+    "ipa": "/aɪ wɪʃ aɪ kʊd, bət aɪ kænt teɪk ɪt təˈdeɪ./",
+    "stress": "i WISH i could but i CAN'T TAKE"
   },
   {
     "id": "recita_clarification_001",
@@ -5188,7 +5574,9 @@
     "tags": [
       "clarification",
       "oral"
-    ]
+    ],
+    "ipa": "/kʊd ju seɪ ðət əˈgɛn?/",
+    "stress": "could you SAY that AGAIN"
   },
   {
     "id": "recita_clarification_002",
@@ -5215,7 +5603,9 @@
     "tags": [
       "clarification",
       "oral"
-    ]
+    ],
+    "ipa": "/wət du ju min baɪ ðət?/",
+    "stress": "WHAT do you MEAN by that"
   },
   {
     "id": "recita_clarification_003",
@@ -5242,7 +5632,9 @@
     "tags": [
       "clarification",
       "oral"
-    ]
+    ],
+    "ipa": "/soʊ ju min/",
+    "stress": "so you MEAN"
   },
   {
     "id": "recita_clarification_004",
@@ -5269,7 +5661,9 @@
     "tags": [
       "clarification",
       "oral"
-    ]
+    ],
+    "ipa": "/ˈsɑri, aɪ ˈdɪdənt kæʧ ðət./",
+    "stress": "SORRY i DIDN'T CATCH that"
   },
   {
     "id": "recita_clarification_005",
@@ -5296,7 +5690,9 @@
     "tags": [
       "clarification",
       "oral"
-    ]
+    ],
+    "ipa": "/kʊd ju spik ə ˈlɪtəl mɔr sˈloʊli?/",
+    "stress": "could you SPEAK a LITTLE MORE SLOWLY"
   },
   {
     "id": "recita_clarification_006",
@@ -5323,7 +5719,9 @@
     "tags": [
       "clarification",
       "oral"
-    ]
+    ],
+    "ipa": "/ʤɪst tɪ kənˈfərm, ðə ˈdɛˌdlaɪn ɪz ˈmənˌdeɪ?/",
+    "stress": "just to CONFIRM the DEADLINE is MONDAY"
   },
   {
     "id": "recita_clarification_007",
@@ -5350,7 +5748,9 @@
     "tags": [
       "clarification",
       "oral"
-    ]
+    ],
+    "ipa": "/du ju min/",
+    "stress": "do you MEAN"
   },
   {
     "id": "recita_clarification_008",
@@ -5377,7 +5777,9 @@
     "tags": [
       "clarification",
       "oral"
-    ]
+    ],
+    "ipa": "/kən ju gɪv mi ən ɪgˈzæmpəl?/",
+    "stress": "can you GIVE me an EXAMPLE"
   },
   {
     "id": "recita_clarification_009",
@@ -5404,7 +5806,9 @@
     "tags": [
       "clarification",
       "oral"
-    ]
+    ],
+    "ipa": "/ˈsɑri, wət du ju min baɪ əˈlaɪn hir?/",
+    "stress": "SORRY WHAT do you MEAN by ALIGN HERE"
   },
   {
     "id": "recita_clarification_010",
@@ -5431,7 +5835,9 @@
     "tags": [
       "clarification",
       "oral"
-    ]
+    ],
+    "ipa": "/kʊd ju wɔk mi θru ðət?/",
+    "stress": "could you WALK me THROUGH that"
   },
   {
     "id": "recita_clarification_011",
@@ -5458,7 +5864,9 @@
     "tags": [
       "clarification",
       "oral"
-    ]
+    ],
+    "ipa": "/ʤɪst tɪ kənˈfərm, du ju min ˈæftər today’s ˈmitɪŋ?/",
+    "stress": "just to CONFIRM do you MEAN AFTER TODAY"
   },
   {
     "id": "recita_polite_request_001",
@@ -5485,7 +5893,9 @@
     "tags": [
       "polite_request",
       "oral"
-    ]
+    ],
+    "ipa": "/kʊd ju/",
+    "stress": "could you"
   },
   {
     "id": "recita_polite_request_002",
@@ -5512,7 +5922,9 @@
     "tags": [
       "polite_request",
       "oral"
-    ]
+    ],
+    "ipa": "/wʊd ju maɪnd ɪŋ?/",
+    "stress": "would you MIND ING"
   },
   {
     "id": "recita_polite_request_003",
@@ -5539,7 +5951,9 @@
     "tags": [
       "polite_request",
       "oral"
-    ]
+    ],
+    "ipa": "/aɪ wɑz ˈwəndərɪŋ ɪf/",
+    "stress": "i was WONDERING if"
   },
   {
     "id": "recita_polite_request_004",
@@ -5566,7 +5980,9 @@
     "tags": [
       "polite_request",
       "oral"
-    ]
+    ],
+    "ipa": "/kʊd ju sɛnd mi ðə ˈleɪtəst faɪl?/",
+    "stress": "could you SEND me the LATEST FILE"
   },
   {
     "id": "recita_polite_request_005",
@@ -5593,7 +6009,9 @@
     "tags": [
       "polite_request",
       "oral"
-    ]
+    ],
+    "ipa": "/wʊd ju maɪnd ˈteɪkɪŋ ə kwɪk lʊk?/",
+    "stress": "would you MIND TAKING a QUICK LOOK"
   },
   {
     "id": "recita_polite_request_006",
@@ -5620,7 +6038,9 @@
     "tags": [
       "polite_request",
       "oral"
-    ]
+    ],
+    "ipa": "/aɪ wɑz ˈwəndərɪŋ ɪf wi kʊd muv ðɪs tɪ təˈmɑˌroʊ./",
+    "stress": "i was WONDERING if we could MOVE this"
   },
   {
     "id": "recita_polite_request_007",
@@ -5647,7 +6067,9 @@
     "tags": [
       "polite_request",
       "oral"
-    ]
+    ],
+    "ipa": "/kʊd ju hɛlp mi wɪθ ðɪs pɑrt?/",
+    "stress": "could you HELP me with this PART"
   },
   {
     "id": "recita_polite_request_008",
@@ -5674,7 +6096,9 @@
     "tags": [
       "polite_request",
       "oral"
-    ]
+    ],
+    "ipa": "/greɪt, kʊd ju ʃɛr jʊr skrin?/",
+    "stress": "GREAT could you SHARE your SCREEN"
   },
   {
     "id": "recita_polite_request_009",
@@ -5701,7 +6125,9 @@
     "tags": [
       "polite_request",
       "oral"
-    ]
+    ],
+    "ipa": "/wʊd ɪt bi ˈpɑsəbəl tɪ stɑrt faɪv ˈmɪnəts ˈleɪtər?/",
+    "stress": "would it be POSSIBLE to START FIVE MINUTES"
   },
   {
     "id": "recita_polite_request_010",
@@ -5728,7 +6154,9 @@
     "tags": [
       "polite_request",
       "oral"
-    ]
+    ],
+    "ipa": "/kʊd ju lɛt mi noʊ baɪ nun?/",
+    "stress": "could you LET me KNOW by NOON"
   },
   {
     "id": "recita_polite_request_011",
@@ -5755,7 +6183,9 @@
     "tags": [
       "polite_request",
       "oral"
-    ]
+    ],
+    "ipa": "/θæŋks. kʊd ju lɛt mi noʊ baɪ θri?/",
+    "stress": "THANKS could you LET me KNOW by THREE"
   },
   {
     "id": "recita_soft_opinion_001",
@@ -5782,7 +6212,9 @@
     "tags": [
       "soft_opinion",
       "oral"
-    ]
+    ],
+    "ipa": "/əm nɑt ʃʊr/",
+    "stress": "I'M not SURE"
   },
   {
     "id": "recita_soft_opinion_002",
@@ -5809,7 +6241,9 @@
     "tags": [
       "soft_opinion",
       "oral"
-    ]
+    ],
+    "ipa": "/aɪ θɪŋk/",
+    "stress": "i THINK"
   },
   {
     "id": "recita_soft_opinion_003",
@@ -5836,7 +6270,9 @@
     "tags": [
       "soft_opinion",
       "oral"
-    ]
+    ],
+    "ipa": "/əm nɑt kənˈvɪnst/",
+    "stress": "I'M not CONVINCED"
   },
   {
     "id": "recita_soft_opinion_004",
@@ -5863,7 +6299,9 @@
     "tags": [
       "soft_opinion",
       "oral"
-    ]
+    ],
+    "ipa": "/əm nɑt ʃʊr ðɪs ɪz ðə raɪt ˈtaɪmɪŋ./",
+    "stress": "I'M not SURE this is the RIGHT TIMING"
   },
   {
     "id": "recita_soft_opinion_005",
@@ -5890,7 +6328,9 @@
     "tags": [
       "soft_opinion",
       "oral"
-    ]
+    ],
+    "ipa": "/aɪ θɪŋk wi ʃʊd kip ɪt ˈsɪmpəl./",
+    "stress": "i THINK we should KEEP it SIMPLE"
   },
   {
     "id": "recita_soft_opinion_006",
@@ -5917,7 +6357,9 @@
     "tags": [
       "soft_opinion",
       "oral"
-    ]
+    ],
+    "ipa": "/əm nɑt kənˈvɪnst ðət ðɪs wɪl wərk./",
+    "stress": "I'M not CONVINCED that this will WORK"
   },
   {
     "id": "recita_soft_opinion_007",
@@ -5944,7 +6386,9 @@
     "tags": [
       "soft_opinion",
       "oral"
-    ]
+    ],
+    "ipa": "/frəm maɪ saɪd, ðɪs filz ə bɪt ˈrɪski./",
+    "stress": "FROM my SIDE this FEELS a BIT RISKY"
   },
   {
     "id": "recita_soft_opinion_008",
@@ -5971,7 +6415,9 @@
     "tags": [
       "soft_opinion",
       "oral"
-    ]
+    ],
+    "ipa": "/əm nɑt ʃʊr wɪr ˈrɛdi fər ðət./",
+    "stress": "I'M not SURE WE'RE READY for that"
   },
   {
     "id": "recita_soft_opinion_009",
@@ -5998,7 +6444,9 @@
     "tags": [
       "soft_opinion",
       "oral"
-    ]
+    ],
+    "ipa": "/aɪ si jʊr pɔɪnt, bət aɪ hæv ə ˈdɪfərənt vju./",
+    "stress": "i SEE your POINT but i HAVE a"
   },
   {
     "id": "recita_soft_opinion_010",
@@ -6025,7 +6473,9 @@
     "tags": [
       "soft_opinion",
       "oral"
-    ]
+    ],
+    "ipa": "/maɪ sɛns ɪz ðət wi ʃʊd weɪt ə ˈlɪtəl./",
+    "stress": "my SENSE is that we should WAIT a"
   },
   {
     "id": "recita_soft_opinion_011",
@@ -6052,6 +6502,8 @@
     "tags": [
       "soft_opinion",
       "oral"
-    ]
+    ],
+    "ipa": "/aɪ si jʊr pɔɪnt, bət aɪ stɪl hæv kənˈsərnz əˈbaʊt ðət./",
+    "stress": "i SEE your POINT but i STILL HAVE"
   }
 ]

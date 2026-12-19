@@ -8,9 +8,24 @@ export function isDue(record: ProgressRecord | undefined, nowMs = Date.now()): b
   return new Date(record.dueAt).getTime() <= nowMs;
 }
 
+export function getWeakReason(
+  record: ProgressRecord | undefined,
+  slowThresholdMs = 4000
+): 'lapse' | 'slow' | 'both' | null {
+  if (!record) return null;
+  const hasLapse = (record.lapses || 0) >= 1;
+  const isSlow = (record.avgResponseMs || 0) >= slowThresholdMs;
+  if (hasLapse && isSlow) return 'both';
+  if (hasLapse) return 'lapse';
+  if (isSlow) return 'slow';
+  return null;
+}
+
 export function computeNextProgress(
   prev: ProgressRecord | undefined,
   rating: Rating,
+  responseMs = 2000,
+  slowThresholdMs = 4000,
   nowMs = Date.now()
 ): { record: ProgressRecord; reinsertOffset: number | null } {
   const base = prev ?? {
@@ -18,6 +33,8 @@ export function computeNextProgress(
     lapses: 0,
     reps: 0,
     streak: 0,
+    avgResponseMs: 0,
+    slowCount: 0,
     dueAt: new Date(nowMs).toISOString(),
     lastRatedAt: new Date(nowMs).toISOString(),
   };
@@ -45,6 +62,11 @@ export function computeNextProgress(
     streak += 1;
   }
 
+  const clampedMs = Math.min(30000, Math.max(200, Math.round(responseMs)));
+  const prevAvg = base.avgResponseMs || clampedMs;
+  const avgResponseMs = base.reps === 0 ? clampedMs : Math.round(prevAvg * 0.65 + clampedMs * 0.35);
+  const slowCount = (base.slowCount || 0) + (clampedMs >= slowThresholdMs ? 1 : 0);
+
   const days = INTERVAL_DAYS[intervalStep];
   return {
     record: {
@@ -52,6 +74,8 @@ export function computeNextProgress(
       lapses,
       reps: base.reps + 1,
       streak,
+      avgResponseMs,
+      slowCount,
       dueAt: new Date(nowMs + days * DAY_MS).toISOString(),
       lastRatedAt: new Date(nowMs).toISOString(),
     },

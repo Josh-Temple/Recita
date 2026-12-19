@@ -1,5 +1,5 @@
 export type TrackId = 'toeic990' | 'drama' | 'news' | 'core' | 'echoir' | 'weak';
-export type LearningMode = 'vocab' | 'cloze' | 'echo';
+export type LearningMode = 'vocab' | 'cloze' | 'echo' | 'rsvp';
 export type JudgeMode = 'self' | 'type';
 export type RatingScale = '2' | '4';
 export type Direction = 'en-ja' | 'ja-en';
@@ -13,6 +13,7 @@ export interface LexisItem {
   headword: string;
   ipa?: string;
   stress?: string;
+  connectedSpeech?: string;
   meaningJa: string;
   nuanceEn?: string;
   pattern?: string;
@@ -33,6 +34,8 @@ export interface ProgressRecord {
   lapses: number;
   reps: number;
   streak: number;
+  avgResponseMs?: number;
+  slowCount?: number;
   dueAt: string;
   lastRatedAt: string;
 }
@@ -50,5 +53,9 @@ export interface AppSettings {
   sessionSize: number;
   speechRate: number;
   echoHideJa: boolean;
+  autoSpeakOnReveal: boolean;
+  swipeEnabled: boolean;
+  slowThresholdMs: number;
+  rsvpWpm: number;
   dark: boolean;
 }
