@@ -1,8 +1,9 @@
-import type { LexisItem } from './types';
+import type { LanguageId, LexisItem } from './types';
 
 export function parseImportText(
   raw: string,
-  defaultTrack: LexisItem['track']
+  defaultTrack: LexisItem['track'],
+  defaultLang: LanguageId = 'en'
 ): LexisItem[] {
   const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   const out: LexisItem[] = [];
@@ -11,14 +12,17 @@ export function parseImportText(
       try {
         const obj = JSON.parse(line);
         if (!obj.headword) continue;
+        const lang: LanguageId = obj.lang === 'zh' ? 'zh' : obj.lang === 'en' ? 'en' : defaultLang;
         out.push({
-          id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          id: `custom_${lang}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          lang,
           track: obj.track || defaultTrack,
           source: 'Imported',
           kind: obj.kind || 'word',
           headword: String(obj.headword),
           ipa: obj.ipa ? String(obj.ipa) : undefined,
           stress: obj.stress ? String(obj.stress) : undefined,
+          connectedSpeech: obj.connectedSpeech ? String(obj.connectedSpeech) : undefined,
           meaningJa: String(obj.meaningJa || ''),
           nuanceEn: obj.nuanceEn ? String(obj.nuanceEn) : undefined,
           collocations: Array.isArray(obj.collocations) ? obj.collocations : [],
@@ -30,7 +34,7 @@ export function parseImportText(
           clozeNote: obj.clozeNote ? String(obj.clozeNote) : undefined,
           register: obj.register || 'business',
           difficulty: obj.difficulty || 4,
-          tags: Array.isArray(obj.tags) ? obj.tags : ['imported'],
+          tags: Array.isArray(obj.tags) ? obj.tags : ['imported', lang],
         });
       } catch {
         // skip malformed JSONL line
@@ -39,7 +43,8 @@ export function parseImportText(
       const [headword, meaningJa = '', example = '', ipa = '', stress = ''] = line.split('\t');
       if (!headword.trim()) continue;
       out.push({
-        id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        id: `custom_${defaultLang}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        lang: defaultLang,
         track: defaultTrack,
         source: 'Imported',
         kind: 'word',
@@ -50,7 +55,7 @@ export function parseImportText(
         example: example.trim() || undefined,
         register: 'business',
         difficulty: 4,
-        tags: ['imported'],
+        tags: ['imported', defaultLang],
       });
     }
   }

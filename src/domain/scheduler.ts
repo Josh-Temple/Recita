@@ -1,4 +1,5 @@
-import type { LexisItem, ProgressRecord, Rating, SessionCard } from './types';
+import { getProgressForItem } from './language';
+import type { LanguageId, LexisItem, ProgressRecord, Rating, SessionCard } from './types';
 
 export const INTERVAL_DAYS = [0, 1, 3, 7, 14, 30] as const;
 const DAY_MS = 86_400_000;
@@ -28,6 +29,7 @@ export function computeNextProgress(
   slowThresholdMs = 4000,
   nowMs = Date.now()
 ): { record: ProgressRecord; reinsertOffset: number | null } {
+  const nowIso = new Date(nowMs).toISOString();
   const base = prev ?? {
     intervalStep: 0,
     lapses: 0,
@@ -35,8 +37,9 @@ export function computeNextProgress(
     streak: 0,
     avgResponseMs: 0,
     slowCount: 0,
-    dueAt: new Date(nowMs).toISOString(),
-    lastRatedAt: new Date(nowMs).toISOString(),
+    dueAt: nowIso,
+    lastRatedAt: nowIso,
+    updatedAt: nowIso,
   };
 
   let intervalStep = base.intervalStep;
@@ -77,7 +80,8 @@ export function computeNextProgress(
       avgResponseMs,
       slowCount,
       dueAt: new Date(nowMs + days * DAY_MS).toISOString(),
-      lastRatedAt: new Date(nowMs).toISOString(),
+      lastRatedAt: nowIso,
+      updatedAt: nowIso,
     },
     reinsertOffset,
   };
@@ -110,11 +114,13 @@ export function buildSessionQueue(
   items: LexisItem[],
   progress: Record<string, ProgressRecord>,
   limit: number,
-  nowMs = Date.now()
+  nowMs = Date.now(),
+  lang: LanguageId = 'en'
 ): SessionCard[] {
-  const due = shuffle(items.filter((it) => isDue(progress[it.id], nowMs)));
-  const unseen = shuffle(items.filter((it) => !progress[it.id]));
-  const later = shuffle(items.filter((it) => progress[it.id] && !isDue(progress[it.id], nowMs)));
+  const getRec = (it: LexisItem) => getProgressForItem(progress, it.lang || lang, it.id);
+  const due = shuffle(items.filter((it) => isDue(getRec(it), nowMs)));
+  const unseen = shuffle(items.filter((it) => !getRec(it)));
+  const later = shuffle(items.filter((it) => getRec(it) && !isDue(getRec(it), nowMs)));
   return [...due, ...unseen, ...later].slice(0, limit).map((it) => ({
     itemId: it.id,
     reinserted: false,
