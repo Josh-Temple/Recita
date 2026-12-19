@@ -54,9 +54,10 @@ export const LANGUAGE_PACKS: Record<LanguageId, LanguagePackMeta> = {
     typePlaceholder: '中国語（簡体字）を入力して Enter',
     defaultTrack: 'hsk56',
     tracks: [
-      { id: 'hsk56', label: 'HSK 5–6 / 実務', shortLabel: 'HSK5-6', description: '上級語彙・成語・ビジネス実務 60語' },
-      { id: 'zh_drama', label: 'Drama 口語', shortLabel: 'Drama', description: 'ドラマ口語・変調・儿化 30語' },
-      { id: 'zh_news', label: 'News 時事', shortLabel: 'News', description: '経済・AI・国際ニュース語彙 30語' },
+      { id: 'hsk56', label: 'HSK 5–6 / 実務', shortLabel: 'HSK5-6', description: '上級語彙・成語・ビジネス実務 250語' },
+      { id: 'zh_drama', label: 'Drama 口語', shortLabel: 'Drama', description: 'ドラマ口語・変調・儿化 100語' },
+      { id: 'zh_news', label: 'News 時事', shortLabel: 'News', description: '経済・AI・国際ニュース語彙 100語' },
+      { id: 'zh_echo', label: 'Echo 聴解', shortLabel: 'Echo', description: '聴解・シャドーイング短文 50文' },
       { id: 'weak', label: 'Weak', shortLabel: 'Weak', description: '誤答・4秒超の遅延語を集中復習' },
     ],
   },
@@ -94,6 +95,7 @@ export async function loadLanguageItems(lang: LanguageId): Promise<LexisItem[]> 
     ...(zhRaw.hsk56 as LexisItem[]),
     ...(zhRaw.zh_drama as LexisItem[]),
     ...(zhRaw.zh_news as LexisItem[]),
+    ...(zhRaw.zh_echo as LexisItem[]),
   ].map((it) => ({ ...it, lang: 'zh' as const }));
   packCache.zh = items;
   return items;
