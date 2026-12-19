@@ -33,7 +33,9 @@ export function parseBackupJson(raw: string): LexisBackup | null {
     );
     const customItems = Array.isArray(parsed.customItems)
       ? parsed.customItems
-          .filter((it: unknown) => Boolean(it && typeof it === 'object' && (it as LexisItem).headword))
+          .filter((it: unknown): it is LexisItem =>
+            Boolean(it && typeof it === 'object' && (it as LexisItem).id && (it as LexisItem).headword)
+          )
           .map((it: LexisItem) => ({
             ...it,
             lang: it.lang === 'zh' ? ('zh' as const) : ('en' as const),

@@ -2,6 +2,7 @@ import { normalizeDirection, normalizeProgressMap } from './language';
 import type { AppSettings, LexisItem, ProgressRecord } from './types';
 
 export const LEGACY_STORAGE_KEY = 'lexis_pwa_v1';
+const FALLBACK_STATE_KEY = 'lexis_fallback_v4';
 const SETTINGS_BOOT_KEY = 'lexis_boot_v4';
 const DB_NAME = 'lexis_db';
 const DB_VERSION = 1;
@@ -32,9 +33,12 @@ export const DEFAULT_SETTINGS: AppSettings = {
   dark: false,
 };
 
+let dbPromise: Promise<IDBDatabase | null> | null = null;
+
 function openDb(): Promise<IDBDatabase | null> {
   if (typeof indexedDB === 'undefined') return Promise.resolve(null);
-  return new Promise((resolve) => {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve) => {
     try {
       const req = indexedDB.open(DB_NAME, DB_VERSION);
       req.onupgradeneeded = () => {
@@ -44,11 +48,20 @@ function openDb(): Promise<IDBDatabase | null> {
         }
       };
       req.onsuccess = () => resolve(req.result);
-      req.onerror = () => resolve(null);
+      req.onerror = () => {
+        dbPromise = null;
+        resolve(null);
+      };
+      req.onblocked = () => {
+        dbPromise = null;
+        resolve(null);
+      };
     } catch {
+      dbPromise = null;
       resolve(null);
     }
   });
+  return dbPromise;
 }
 
 async function idbGet<T>(key: string): Promise<T | null> {
@@ -89,7 +102,9 @@ function hydrateState(raw: Partial<PersistedState> | null): PersistedState {
     language: raw?.settings?.language === 'zh' ? 'zh' : 'en',
   };
   const customItems = Array.isArray(raw?.customItems)
-    ? raw.customItems.map((it) => ({ ...it, lang: it.lang === 'zh' ? ('zh' as const) : ('en' as const) }))
+    ? raw.customItems
+        .filter((it) => Boolean(it && it.id && it.headword))
+        .map((it) => ({ ...it, lang: it.lang === 'zh' ? ('zh' as const) : ('en' as const) }))
     : [];
   return {
     schemaVersion: 4,
@@ -106,10 +121,13 @@ export function loadBootSettingsSync(): AppSettings {
     if (bootRaw) {
       return hydrateState({ settings: JSON.parse(bootRaw) }).settings;
     }
+    const fallbackRaw = localStorage.getItem(FALLBACK_STATE_KEY);
+    if (fallbackRaw) {
+      return hydrateState(JSON.parse(fallbackRaw)).settings;
+    }
     const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
     if (legacyRaw) {
-      const parsed = JSON.parse(legacyRaw);
-      return hydrateState({ settings: parsed.settings }).settings;
+      return hydrateState(JSON.parse(legacyRaw)).settings;
     }
   } catch {
     // ignore
@@ -124,10 +142,13 @@ export async function loadPersistedState(): Promise<{ state: PersistedState; mig
   }
 
   try {
+    const fallbackRaw = localStorage.getItem(FALLBACK_STATE_KEY);
+    if (fallbackRaw) {
+      return { state: hydrateState(JSON.parse(fallbackRaw)), migratedFromV3: false };
+    }
     const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
     if (legacyRaw) {
-      const parsed = JSON.parse(legacyRaw);
-      const migrated = hydrateState(parsed);
+      const migrated = hydrateState(JSON.parse(legacyRaw));
       await idbSet(STATE_KEY, migrated);
       return { state: migrated, migratedFromV3: true };
     }
@@ -160,7 +181,7 @@ export async function savePersistedState(
   const saved = await idbSet(STATE_KEY, payload);
   if (!saved) {
     try {
-      localStorage.setItem(LEGACY_STORAGE_KEY, JSON.stringify(payload));
+      localStorage.setItem(FALLBACK_STATE_KEY, JSON.stringify(payload));
     } catch {
       // ignore quota errors
     }

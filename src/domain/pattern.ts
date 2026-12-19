@@ -21,11 +21,12 @@ function hashSeed(str: string): number {
   return h >>> 0;
 }
 
-export function buildPatternPuzzle(sentence: string, lang: LanguageId, seed: string): PatternPuzzle {
+export function buildPatternPuzzle(sentence: string, lang: LanguageId, seed: string): PatternPuzzle | null {
   const target = sentence.trim();
-  let chunks = chunkSentence(target, lang);
+  if (!target) return null;
+  let chunks = chunkSentence(target, lang).filter(Boolean);
+  if (chunks.length < 2) return null;
 
-  // Merge excess chunks down to at most 7 tap-friendly tiles for mobile speed
   while (chunks.length > 7) {
     const merged: string[] = [];
     for (let i = 0; i < chunks.length; i += 2) {
@@ -48,7 +49,6 @@ export function buildPatternPuzzle(sentence: string, lang: LanguageId, seed: str
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
 
-  // Guarantee shuffled order differs from target order when >= 2 tiles
   if (shuffled.length >= 2 && shuffled.every((t, idx) => t.id === idx)) {
     [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
   }
