@@ -394,17 +394,18 @@ export default function App() {
     [currentItem?.id, settings.learningMode, lang, qIndex]
   );
 
-  // Auto-play audio in Echo & Shadow modes
+  // Auto-play audio in Echo & Shadow modes (configurable in Settings)
   useEffect(() => {
     if (
       view === 'drill' &&
+      settings.autoSpeakOnPrompt &&
       (settings.learningMode === 'echo' || settings.learningMode === 'shadow') &&
       currentItem &&
       !revealed
     ) {
       speakText(currentItem.example || currentItem.headword, settings.speechRate, lang);
     }
-  }, [qIndex, view, settings.learningMode, currentItem?.id, revealed, settings.speechRate, lang]);
+  }, [qIndex, view, settings.autoSpeakOnPrompt, settings.learningMode, currentItem?.id, revealed, settings.speechRate, lang]);
 
   // RSVP chunk playback timer
   useEffect(() => {
@@ -824,11 +825,11 @@ export default function App() {
         onChange={handleRestoreFile}
       />
 
-      {/* Compact single-row Header */}
+      {/* Editorial Header (2px ink rule) */}
       <header className="header">
         <div className="brand">
-          <span>LEXIS</span>
-          <span className="badge mono">v5</span>
+          <span className="brand-title">LEXIS</span>
+          <span className="badge mono">v5.1</span>
           <div className="lang-switch" role="group" aria-label="Language switcher">
             {SUPPORTED_LANGUAGES.map((l) => (
               <button
@@ -855,12 +856,13 @@ export default function App() {
         </div>
       </header>
 
-      {/* Single-row 5-tab Navigation Rail */}
+      {/* Editorial Underline Navigation Rail */}
       <nav className="nav-rail" aria-label="Primary views">
         {NAV_TABS.map(([v, label]) => (
           <button
             key={v}
-            className={`btn btn-ghost ${view === v ? 'active' : ''}`}
+            className={`nav-tab ${view === v ? 'active' : ''}`}
+            aria-current={view === v ? 'page' : undefined}
             onClick={() => setView(v)}
           >
             {label}
@@ -903,138 +905,175 @@ export default function App() {
                 ))}
               </section>
 
-              {/* Collapsible Settings Drawer (default collapsed on mobile) */}
+              {/* Fragmenta-style Collapsible Settings Accordion */}
               <button
                 type="button"
                 className="controls-toggle"
                 aria-expanded={controlsOpen}
                 onClick={() => setControlsOpen((o) => !o)}
               >
-                <span>セッション設定</span>
+                <span>学習設定</span>
                 <span className="controls-summary">
-                  {controlsSummary} {controlsOpen ? '▲' : '▼'}
+                  <span>{controlsSummary}</span>
+                  <span className="controls-plus" aria-hidden="true">
+                    {controlsOpen ? '−' : '+'}
+                  </span>
                 </span>
               </button>
 
               {controlsOpen && (
                 <div className="controls-panel">
-                  <div className="controls-grid">
-                    {(settings.learningMode === 'vocab' || settings.learningMode === 'cloze') && (
+                  <div>
+                    <div className="controls-section-label">Drill / 出題・判定</div>
+                    <div className="controls-grid">
+                      {(settings.learningMode === 'vocab' || settings.learningMode === 'cloze') && (
+                        <label className="controls-field">
+                          <span>判定方式</span>
+                          <select
+                            value={settings.judgeMode}
+                            onChange={(e) =>
+                              setSettings((s) => ({ ...s, judgeMode: e.target.value as 'self' | 'type' }))
+                            }
+                          >
+                            <option value="self">自己判定</option>
+                            <option value="type">入力確認</option>
+                          </select>
+                        </label>
+                      )}
                       <label className="controls-field">
-                        <span>判定方式</span>
+                        <span>評価ボタン</span>
                         <select
-                          value={settings.judgeMode}
-                          onChange={(e) =>
-                            setSettings((s) => ({ ...s, judgeMode: e.target.value as 'self' | 'type' }))
-                          }
+                          value={settings.scale}
+                          onChange={(e) => setSettings((s) => ({ ...s, scale: e.target.value as '2' | '4' }))}
                         >
-                          <option value="self">自己判定</option>
-                          <option value="type">入力確認</option>
+                          <option value="4">4択 (Again/Hard/Good/Easy)</option>
+                          <option value="2">2択 (Again/Good)</option>
                         </select>
                       </label>
-                    )}
-                    <label className="controls-field">
-                      <span>評価ボタン</span>
-                      <select
-                        value={settings.scale}
-                        onChange={(e) => setSettings((s) => ({ ...s, scale: e.target.value as '2' | '4' }))}
-                      >
-                        <option value="4">4択 (Again/Hard/Good/Easy)</option>
-                        <option value="2">2択 (Again/Good)</option>
-                      </select>
-                    </label>
-                    {settings.learningMode === 'vocab' && (
+                      {settings.learningMode === 'vocab' && (
+                        <label className="controls-field">
+                          <span>出題方向</span>
+                          <select
+                            value={normalizedDirection}
+                            onChange={(e) =>
+                              setSettings((s) => ({
+                                ...s,
+                                direction: e.target.value as 'target-ja' | 'ja-target',
+                              }))
+                            }
+                          >
+                            <option value="target-ja">{packMeta.targetToJaLabel}</option>
+                            <option value="ja-target">{packMeta.jaToTargetLabel}</option>
+                          </select>
+                        </label>
+                      )}
+                      {settings.learningMode === 'rsvp' && (
+                        <label className="controls-field">
+                          <span>RSVP速度</span>
+                          <select
+                            value={String(settings.rsvpWpm)}
+                            onChange={(e) => setSettings((s) => ({ ...s, rsvpWpm: Number(e.target.value) }))}
+                          >
+                            {[180, 240, 280, 340, 420, 500].map((w) => (
+                              <option key={w} value={w}>
+                                {w} WPM
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      )}
                       <label className="controls-field">
-                        <span>出題方向</span>
+                        <span>出題数</span>
                         <select
-                          value={normalizedDirection}
-                          onChange={(e) =>
-                            setSettings((s) => ({
-                              ...s,
-                              direction: e.target.value as 'target-ja' | 'ja-target',
-                            }))
-                          }
+                          value={String(settings.sessionSize)}
+                          onChange={(e) => setSettings((s) => ({ ...s, sessionSize: Number(e.target.value) }))}
                         >
-                          <option value="target-ja">{packMeta.targetToJaLabel}</option>
-                          <option value="ja-target">{packMeta.jaToTargetLabel}</option>
-                        </select>
-                      </label>
-                    )}
-                    {settings.learningMode === 'rsvp' && (
-                      <label className="controls-field">
-                        <span>RSVP速度</span>
-                        <select
-                          value={String(settings.rsvpWpm)}
-                          onChange={(e) => setSettings((s) => ({ ...s, rsvpWpm: Number(e.target.value) }))}
-                        >
-                          {[180, 240, 280, 340, 420, 500].map((w) => (
-                            <option key={w} value={w}>
-                              {w} WPM
+                          {[10, 20, 30, 50].map((n) => (
+                            <option key={n} value={n}>
+                              {n}問
                             </option>
                           ))}
                         </select>
                       </label>
-                    )}
-                    <label className="controls-field">
-                      <span>音声速度</span>
-                      <select
-                        value={String(settings.speechRate)}
-                        onChange={(e) => setSettings((s) => ({ ...s, speechRate: Number(e.target.value) }))}
-                      >
-                        <option value="0.8">0.8x</option>
-                        <option value="1">1.0x</option>
-                        <option value="1.2">1.2x</option>
-                      </select>
-                    </label>
-                    <label className="controls-field">
-                      <span>出題数</span>
-                      <select
-                        value={String(settings.sessionSize)}
-                        onChange={(e) => setSettings((s) => ({ ...s, sessionSize: Number(e.target.value) }))}
-                      >
-                        {[10, 20, 30, 50].map((n) => (
-                          <option key={n} value={n}>
-                            {n}問
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  </div>
-
-                  <div className="row-between">
-                    <div className="row" style={{ gap: 12 }}>
-                      {(settings.learningMode === 'echo' || settings.learningMode === 'shadow') && (
-                        <label className="row" style={{ gap: 5, cursor: 'pointer' }}>
-                          <input
-                            type="checkbox"
-                            checked={settings.echoHideJa}
-                            onChange={(e) => setSettings((s) => ({ ...s, echoHideJa: e.target.checked }))}
-                          />
-                          <span>原語のみ</span>
-                        </label>
-                      )}
-                      <label className="row" style={{ gap: 5, cursor: 'pointer' }}>
-                        <input
-                          type="checkbox"
-                          checked={settings.autoSpeakOnReveal}
+                      <label className="controls-field">
+                        <span>遅延Weak基準</span>
+                        <select
+                          value={String(settings.slowThresholdMs)}
                           onChange={(e) =>
-                            setSettings((s) => ({ ...s, autoSpeakOnReveal: e.target.checked }))
+                            setSettings((s) => ({ ...s, slowThresholdMs: Number(e.target.value) }))
                           }
-                        />
-                        <span>自動音声</span>
-                      </label>
-                      <label className="row" style={{ gap: 5, cursor: 'pointer' }}>
-                        <input
-                          type="checkbox"
-                          checked={settings.swipeEnabled}
-                          onChange={(e) => setSettings((s) => ({ ...s, swipeEnabled: e.target.checked }))}
-                        />
-                        <span>スワイプ</span>
+                        >
+                          <option value="3000">3.0秒</option>
+                          <option value="4000">4.0秒（推奨）</option>
+                          <option value="5000">5.0秒</option>
+                          <option value="6000">6.0秒</option>
+                        </select>
                       </label>
                     </div>
-                    <button className="btn" onClick={() => startSession()}>
-                      セッション再開
-                    </button>
+                  </div>
+
+                  <div>
+                    <div className="controls-section-label">Audio &amp; Controls / 音声・操作</div>
+                    <div className="row-between" style={{ gap: 10 }}>
+                      <div className="row" style={{ gap: 12 }}>
+                        <label className="row" style={{ gap: 6 }}>
+                          <span style={{ fontSize: 11, color: 'var(--subtle)' }}>速度</span>
+                          <select
+                            aria-label="Speech speed"
+                            value={String(settings.speechRate)}
+                            onChange={(e) =>
+                              setSettings((s) => ({ ...s, speechRate: Number(e.target.value) }))
+                            }
+                            style={{ minHeight: 32, padding: '4px 8px' }}
+                          >
+                            <option value="0.8">0.8x</option>
+                            <option value="1">1.0x</option>
+                            <option value="1.2">1.2x</option>
+                          </select>
+                        </label>
+                        <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
+                          <input
+                            type="checkbox"
+                            checked={settings.autoSpeakOnPrompt}
+                            onChange={(e) =>
+                              setSettings((s) => ({ ...s, autoSpeakOnPrompt: e.target.checked }))
+                            }
+                          />
+                          <span>出題時自動音声 (Echo/Shadow)</span>
+                        </label>
+                        <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
+                          <input
+                            type="checkbox"
+                            checked={settings.autoSpeakOnReveal}
+                            onChange={(e) =>
+                              setSettings((s) => ({ ...s, autoSpeakOnReveal: e.target.checked }))
+                            }
+                          />
+                          <span>解答時自動音声</span>
+                        </label>
+                        {(settings.learningMode === 'echo' || settings.learningMode === 'shadow') && (
+                          <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
+                            <input
+                              type="checkbox"
+                              checked={settings.echoHideJa}
+                              onChange={(e) => setSettings((s) => ({ ...s, echoHideJa: e.target.checked }))}
+                            />
+                            <span>原語のみ</span>
+                          </label>
+                        )}
+                        <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
+                          <input
+                            type="checkbox"
+                            checked={settings.swipeEnabled}
+                            onChange={(e) => setSettings((s) => ({ ...s, swipeEnabled: e.target.checked }))}
+                          />
+                          <span>スワイプ判定</span>
+                        </label>
+                      </div>
+                      <button className="btn" onClick={() => startSession()}>
+                        セッション再開
+                      </button>
+                    </div>
                   </div>
                 </div>
               )}

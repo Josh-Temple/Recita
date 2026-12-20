@@ -60,6 +60,7 @@ export interface AppSettings {
   sessionSize: number;
   speechRate: number;
   echoHideJa: boolean;
+  autoSpeakOnPrompt: boolean;
   autoSpeakOnReveal: boolean;
   swipeEnabled: boolean;
   slowThresholdMs: number;
