@@ -26,6 +26,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   sessionSize: 20,
   speechRate: 1.0,
   echoHideJa: true,
+  autoSpeakOnPrompt: true,
   autoSpeakOnReveal: false,
   swipeEnabled: true,
   slowThresholdMs: 4000,
