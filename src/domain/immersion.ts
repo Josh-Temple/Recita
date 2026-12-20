@@ -25,7 +25,10 @@ export interface ImmersionStats {
   learningCount: number;
   weakCount: number;
   unseenCount: number;
+  /** Encountered coverage (mastered + learning + weak) */
   coveragePct: number;
+  /** Strict SLA known coverage (mastered + learning, excluding weak; floored to 1 decimal) */
+  strictCoveragePct: number;
 }
 
 export interface ImmersionAnalysis {
@@ -381,7 +384,8 @@ export function analyzeImmersionText(
 
   const knownCount = masteredCount + learningCount;
   const coveredCount = knownCount + weakCount;
-  const coveragePct = totalTokens === 0 ? 0 : Math.round((coveredCount / totalTokens) * 100);
+  const coveragePct = totalTokens === 0 ? 0 : Math.floor((coveredCount / totalTokens) * 1000) / 10;
+  const strictCoveragePct = totalTokens === 0 ? 0 : Math.floor((knownCount / totalTokens) * 1000) / 10;
 
   return {
     cleanedText,
@@ -394,6 +398,7 @@ export function analyzeImmersionText(
       weakCount,
       unseenCount,
       coveragePct,
+      strictCoveragePct,
     },
   };
 }
@@ -429,7 +434,7 @@ export function buildImmersionCard(
       : 'word';
 
   return {
-    id: `imm_${lang}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    id: `imm_${lang}_${hashString(cleanTerm.toLowerCase())}`,
     lang,
     track,
     source: 'Immersion',
@@ -470,4 +475,43 @@ export function buildImmersionDeckFromSentences(
   }
 
   return deck;
+}
+
+export interface ComprehensibilityBand {
+  level: 'optimal' | 'sweet_spot' | 'stretch' | 'overload';
+  label: string;
+  guidance: string;
+}
+
+/**
+ * Classifies lexical coverage against SLA comprehensible-input thresholds
+ * (Nation 2006; Hu & Nation 2000; Laufer 1989; VanPatten 1990).
+ */
+export function getComprehensibilityBand(coveragePct: number): ComprehensibilityBand {
+  if (coveragePct >= 98) {
+    return {
+      level: 'optimal',
+      label: '自力習得ゾーン (98%+)',
+      guidance: '文脈から自然に運用力へ定着する理想的な難易度です（Hu & Nation 98%基準）。',
+    };
+  }
+  if (coveragePct >= 95) {
+    return {
+      level: 'sweet_spot',
+      label: 'i+1 最適ゾーン (95–97%)',
+      guidance: '未知語を文脈から推測しつつ吸収できる最適帯です。気になる語だけ1タップ登録を推奨。',
+    };
+  }
+  if (coveragePct >= 90) {
+    return {
+      level: 'stretch',
+      label: '負荷高め (90–94%)',
+      guidance: '先に重要な未知語を3〜5語だけSRSカード化してから読むと認知負荷が下がります。',
+    };
+  }
+  return {
+    level: 'overload',
+    label: '認知負荷過多 (<90%)',
+    guidance: '未知語が多く処理負荷が高い状態です（VanPatten）。まず未知語マイニングか0.8x音声で慣らしてください。',
+  };
 }

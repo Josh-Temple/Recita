@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { computeLanguageAnalytics, FAST_RESPONSE_THRESHOLD_MS } from './domain/analytics';
-import { speakText, stopSpeech } from './domain/audio';
-import { buildBackupJson, parseBackupJson } from './domain/backup';
+import { listVoicesForLang, speakStepUp, speakText, stopSpeech, type VoiceOption } from './domain/audio';
+import { buildBackupJson, parseBackupJson, type LexisBackup } from './domain/backup';
 import {
   analyzeImmersionText,
   buildImmersionCard,
   buildImmersionDeckFromSentences,
+  getComprehensibilityBand,
+  type ImmersionStats,
   type ImmersionToken,
 } from './domain/immersion';
 import { parseImportText } from './domain/importer';
@@ -18,10 +20,13 @@ import {
   SUPPORTED_LANGUAGES,
 } from './domain/language';
 import { buildPatternPuzzle, isPatternExactMatch, type PatternTile } from './domain/pattern';
+import { applyStudyPreset, detectActivePreset, STUDY_PRESETS } from './domain/presets';
 import { chunkSentence } from './domain/rsvp';
 import {
   buildSessionQueue,
   computeNextProgress,
+  countNewIntroducedToday,
+  getLatencyBand,
   getWeakReason,
   isDue,
   reinsertCard,
@@ -38,11 +43,13 @@ import type {
   LexisItem,
   ProgressRecord,
   Rating,
+  SavedImmersionDoc,
   SessionCard,
+  StudyPresetId,
   TrackId,
 } from './domain/types';
 
-type AppView = 'drill' | 'immerse' | 'stats' | 'library' | 'import';
+type AppView = 'drill' | 'immerse' | 'stats' | 'library' | 'import' | 'settings';
 
 const SAMPLE_IMMERSION: Record<LanguageId, string> = {
   en: `1
@@ -76,6 +83,7 @@ const NAV_TABS: [AppView, string][] = [
   ['stats', 'Stats'],
   ['library', 'Library'],
   ['import', 'Import'],
+  ['settings', 'Settings'],
 ];
 
 function renderEnglishStress(stress: string) {
@@ -128,6 +136,10 @@ function pctWidth(count: number, total: number): string {
   return `${Math.max(2, Math.round((count / total) * 100))}%`;
 }
 
+function shouldMeasureLatency(mode: LearningMode): boolean {
+  return mode === 'vocab' || mode === 'cloze' || mode === 'pattern';
+}
+
 export default function App() {
   const bootSettings = useMemo(loadBootSettingsSync, []);
   const [hydrated, setHydrated] = useState(false);
@@ -137,6 +149,7 @@ export default function App() {
   const [view, setView] = useState<AppView>('drill');
   const [progress, setProgress] = useState<Record<string, ProgressRecord>>({});
   const [customItems, setCustomItems] = useState<LexisItem[]>([]);
+  const [savedImmersion, setSavedImmersion] = useState<SavedImmersionDoc[]>([]);
   const [settings, setSettings] = useState<AppSettings>(bootSettings);
   const [track, setTrack] = useState<TrackId>(LANGUAGE_PACKS[bootSettings.language].defaultTrack);
   const [controlsOpen, setControlsOpen] = useState(false);
@@ -144,12 +157,18 @@ export default function App() {
   const [queue, setQueue] = useState<SessionCard[]>([]);
   const [qIndex, setQIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [revealElapsedMs, setRevealElapsedMs] = useState<number | null>(null);
   const [hintLevel, setHintLevel] = useState(0);
   const [typed, setTyped] = useState('');
   const [typeMatch, setTypeMatch] = useState('');
   const [sessionTimes, setSessionTimes] = useState<number[]>([]);
   const [sessionWeak, setSessionWeak] = useState<string[]>([]);
   const [toast, setToast] = useState('');
+
+  // Two-tap destructive safeguard + backup restore preview confirmation
+  const [armedKey, setArmedKey] = useState<string | null>(null);
+  const armedTimerRef = useRef<number | null>(null);
+  const [pendingRestore, setPendingRestore] = useState<LexisBackup | null>(null);
 
   // RSVP state
   const [rsvpIdx, setRsvpIdx] = useState(0);
@@ -158,16 +177,23 @@ export default function App() {
   // Pattern state
   const [patternSelected, setPatternSelected] = useState<PatternTile[]>([]);
 
-  // Shadow (voice recording self-check) state with iOS Safari safeguards
+  // Shadow state (iOS Safari safeguards + rep counter)
   const [isRecording, setIsRecording] = useState(false);
   const [recordedUrl, setRecordedUrl] = useState<string | null>(null);
   const [micNote, setMicNote] = useState('');
+  const [shadowReps, setShadowReps] = useState(0);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const recChunksRef = useRef<Blob[]>([]);
   const recGenRef = useRef(0);
   const playbackRef = useRef<HTMLAudioElement | null>(null);
 
-  // Immersion Reader (Phase 4) state
+  // Voices list for Settings
+  const [voicesEn, setVoicesEn] = useState<VoiceOption[]>([]);
+  const [voicesZh, setVoicesZh] = useState<VoiceOption[]>([]);
+
+  // Immersion Reader (Phase 4 + v6.1 Saved Library with activeDocId)
+  const [activeDocId, setActiveDocId] = useState<string | null>(null);
+  const [immTitle, setImmTitle] = useState('');
   const [immRawText, setImmRawText] = useState('');
   const [immSubmitted, setImmSubmitted] = useState('');
   const [selectedImm, setSelectedImm] = useState<{
@@ -178,14 +204,19 @@ export default function App() {
   } | null>(null);
   const [immMeaningInput, setImmMeaningInput] = useState('');
 
-  // Library / Import state
+  // Library / Custom Card Editor / Import state
   const [search, setSearch] = useState('');
-  const [libFilter, setLibFilter] = useState<'all' | 'due' | 'weak' | 'slow' | 'unseen'>('all');
+  const [libFilter, setLibFilter] = useState<'all' | 'due' | 'weak' | 'slow' | 'unseen' | 'custom'>('all');
+  const [libLimit, setLibLimit] = useState(120);
+  const [editingItem, setEditingItem] = useState<(LexisItem & { _origHeadword?: string }) | null>(null);
   const [importText, setImportText] = useState('');
   const [importTrack, setImportTrack] = useState<string>(LANGUAGE_PACKS[bootSettings.language].defaultTrack);
   const [importMsg, setImportMsg] = useState('');
 
-  const shownAtRef = useRef<number>(Date.now());
+  // Visibility-aware recall timer (pauses on tab switch / phone lock)
+  const visibleSinceRef = useRef<number | null>(Date.now());
+  const elapsedAccumRef = useRef<number>(0);
+
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const restoreInputRef = useRef<HTMLInputElement | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -193,6 +224,67 @@ export default function App() {
   const lang: LanguageId = settings.language;
   const packMeta = LANGUAGE_PACKS[lang];
   const normalizedDirection = normalizeDirection(settings.direction);
+  const activeVoice = lang === 'zh' ? settings.voiceNameZh : settings.voiceNameEn;
+  const activePreset = useMemo(() => detectActivePreset(settings), [settings]);
+
+  function resetCardTimer() {
+    elapsedAccumRef.current = 0;
+    visibleSinceRef.current = typeof document !== 'undefined' && document.hidden ? null : Date.now();
+  }
+
+  function readCardElapsedMs(): number {
+    const running = visibleSinceRef.current !== null ? Math.max(0, Date.now() - visibleSinceRef.current) : 0;
+    return Math.min(30000, Math.max(200, elapsedAccumRef.current + running));
+  }
+
+  // Pause recall timer when tab is hidden / phone locked
+  useEffect(() => {
+    function onVis() {
+      if (document.hidden) {
+        if (visibleSinceRef.current !== null) {
+          elapsedAccumRef.current += Math.max(0, Date.now() - visibleSinceRef.current);
+          visibleSinceRef.current = null;
+        }
+      } else if (visibleSinceRef.current === null) {
+        visibleSinceRef.current = Date.now();
+      }
+    }
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
+
+  function armOrRun(key: string, action: () => void) {
+    if (armedKey === key) {
+      if (armedTimerRef.current !== null) {
+        window.clearTimeout(armedTimerRef.current);
+        armedTimerRef.current = null;
+      }
+      setArmedKey(null);
+      action();
+      return;
+    }
+    setArmedKey(key);
+    if (armedTimerRef.current !== null) window.clearTimeout(armedTimerRef.current);
+    armedTimerRef.current = window.setTimeout(() => {
+      setArmedKey(null);
+      armedTimerRef.current = null;
+    }, 4000);
+  }
+
+  function refreshVoiceLists() {
+    setVoicesEn(listVoicesForLang('en'));
+    setVoicesZh(listVoicesForLang('zh'));
+  }
+
+  useEffect(() => {
+    refreshVoiceLists();
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      const handler = () => refreshVoiceLists();
+      window.speechSynthesis.addEventListener?.('voiceschanged', handler);
+      return () => window.speechSynthesis.removeEventListener?.('voiceschanged', handler);
+    }
+    return undefined;
+  }, []);
 
   function notify(msg: string) {
     setToast(msg);
@@ -202,7 +294,7 @@ export default function App() {
     toastTimerRef.current = window.setTimeout(() => {
       setToast('');
       toastTimerRef.current = null;
-    }, 2400);
+    }, 2600);
   }
 
   function stopPlayback() {
@@ -241,17 +333,19 @@ export default function App() {
       cleanupRecording();
       stopSpeech();
       if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+      if (armedTimerRef.current !== null) window.clearTimeout(armedTimerRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Hydrate from IndexedDB (migrating v3 localStorage automatically)
+  // Hydrate from IndexedDB
   useEffect(() => {
     let active = true;
     loadPersistedState().then(({ state, migratedFromV3 }) => {
       if (!active) return;
       setProgress(state.progress);
       setCustomItems(state.customItems);
+      setSavedImmersion(state.savedImmersion || []);
       setSettings(state.settings);
       const nextPack = LANGUAGE_PACKS[state.settings.language];
       setTrack(nextPack.defaultTrack);
@@ -286,10 +380,9 @@ export default function App() {
 
   useEffect(() => {
     if (!hydrated) return;
-    void savePersistedState(progress, customItems, settings);
-  }, [hydrated, progress, customItems, settings]);
+    void savePersistedState(progress, customItems, settings, savedImmersion);
+  }, [hydrated, progress, customItems, settings, savedImmersion]);
 
-  // Stop speech when leaving drill view
   useEffect(() => {
     if (view !== 'drill') {
       stopSpeech();
@@ -302,8 +395,19 @@ export default function App() {
     () => customItems.filter((i) => (i.lang || 'en') === lang),
     [customItems, lang]
   );
+  const customIdSet = useMemo(() => new Set(langCustomItems.map((i) => i.id)), [langCustomItems]);
   const allItems = useMemo(() => [...builtinItems, ...langCustomItems], [builtinItems, langCustomItems]);
   const itemMap = useMemo(() => new Map(allItems.map((i) => [i.id, i])), [allItems]);
+  const existingHeadwordSet = useMemo(
+    () => new Set(allItems.map((i) => i.headword.trim().toLowerCase())),
+    [allItems]
+  );
+  const customHeadwordSet = useMemo(
+    () => new Set(langCustomItems.map((i) => i.headword.trim().toLowerCase())),
+    [langCustomItems]
+  );
+
+  const introducedToday = useMemo(() => countNewIntroducedToday(progress, lang), [progress, lang]);
 
   function getRec(itemId: string): ProgressRecord | undefined {
     return getProgressForItem(progress, lang, itemId);
@@ -328,7 +432,12 @@ export default function App() {
     return allItems.filter((i) => i.track === t);
   }
 
-  function startSession(targetTrack = track, mode = settings.learningMode, forcedIds?: string[]) {
+  function startSession(
+    targetTrack = track,
+    mode = settings.learningMode,
+    forcedIds?: string[],
+    allowAhead = false
+  ) {
     cleanupRecording();
     stopSpeech();
     if (!allItems.length) {
@@ -345,26 +454,40 @@ export default function App() {
       const base = getTrackItems(targetTrack);
       pool = filterItemsForMode(base, mode);
     }
-    const nextQueue = buildSessionQueue(pool, progress, settings.sessionSize, Date.now(), lang);
+    const remainingNewToday =
+      settings.dailyNewLimit >= 999
+        ? undefined
+        : Math.max(0, settings.dailyNewLimit - countNewIntroducedToday(progress, lang));
+    const nextQueue = buildSessionQueue(
+      pool,
+      progress,
+      settings.sessionSize,
+      Date.now(),
+      lang,
+      allowAhead ? undefined : remainingNewToday,
+      allowAhead
+    );
     setQueue(nextQueue);
     setQIndex(0);
     setRevealed(false);
+    setRevealElapsedMs(null);
     setHintLevel(0);
     setTyped('');
     setTypeMatch('');
     setPatternSelected([]);
+    setShadowReps(0);
     setSessionTimes([]);
     setSessionWeak([]);
     setRsvpIdx(0);
     setRsvpPlaying(mode === 'rsvp');
-    shownAtRef.current = Date.now();
+    resetCardTimer();
   }
 
   useEffect(() => {
     if (packLoading || !hydrated) return;
     startSession(track, settings.learningMode);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [packLoading, hydrated, lang, track, settings.learningMode, settings.sessionSize]);
+  }, [packLoading, hydrated, lang, track, settings.learningMode, settings.sessionSize, settings.dailyNewLimit]);
 
   function handleSwitchLanguage(nextLang: LanguageId) {
     if (nextLang === lang) return;
@@ -375,8 +498,12 @@ export default function App() {
     setTrack(nextPack.defaultTrack);
     setImportTrack(nextPack.defaultTrack);
     setSearch('');
+    setLibLimit(120);
     setSelectedImm(null);
     setImmSubmitted('');
+    setImmTitle('');
+    setActiveDocId(null);
+    setEditingItem(null);
     notify(`${nextPack.label} に切り替えました`);
   }
 
@@ -394,18 +521,20 @@ export default function App() {
     [currentItem?.id, settings.learningMode, lang, qIndex]
   );
 
-  // Auto-play audio in Echo & Shadow modes (configurable in Settings)
+  // Per-mode prompt auto-play
   useEffect(() => {
-    if (
-      view === 'drill' &&
-      settings.autoSpeakOnPrompt &&
-      (settings.learningMode === 'echo' || settings.learningMode === 'shadow') &&
-      currentItem &&
-      !revealed
-    ) {
-      speakText(currentItem.example || currentItem.headword, settings.speechRate, lang);
-    }
-  }, [qIndex, view, settings.autoSpeakOnPrompt, settings.learningMode, currentItem?.id, revealed, settings.speechRate, lang]);
+    if (view !== 'drill' || !currentItem || revealed) return;
+    const shouldSpeak = Boolean(settings.autoSpeakModes?.[settings.learningMode]);
+    if (!shouldSpeak) return;
+    const text =
+      settings.learningMode === 'echo' ||
+      settings.learningMode === 'shadow' ||
+      settings.learningMode === 'rsvp' ||
+      settings.learningMode === 'pattern'
+        ? currentItem.example || currentItem.headword
+        : currentItem.headword;
+    speakText(text, settings.speechRate, lang, activeVoice);
+  }, [qIndex, view, settings.autoSpeakModes, settings.learningMode, currentItem?.id, revealed, settings.speechRate, lang, activeVoice]);
 
   // RSVP chunk playback timer
   useEffect(() => {
@@ -476,6 +605,7 @@ export default function App() {
       recorderRef.current = rec;
       rec.start();
       setIsRecording(true);
+      setShadowReps((r) => r + 1);
       setMicNote('');
     } catch {
       setMicNote('マイク権限がないため、口頭シャドーイングで自己判定してください');
@@ -506,10 +636,12 @@ export default function App() {
       }
       setIsRecording(false);
     }
+    const elapsed = readCardElapsedMs();
+    setRevealElapsedMs(elapsed);
     setRevealed(true);
     setRsvpPlaying(false);
     if (settings.autoSpeakOnReveal && settings.learningMode !== 'echo' && settings.learningMode !== 'shadow') {
-      speakText(currentItem.headword, settings.speechRate, lang);
+      speakText(currentItem.headword, settings.speechRate, lang, activeVoice);
     }
     if (settings.judgeMode === 'type' && typed.trim()) {
       const target =
@@ -530,19 +662,24 @@ export default function App() {
     if (!currentItem) return;
     cleanupRecording();
     stopSpeech();
-    const elapsed = Math.min(30000, Math.max(200, Date.now() - shownAtRef.current));
-    setSessionTimes((prev) => [...prev, elapsed]);
+    const measureLat = shouldMeasureLatency(settings.learningMode);
+    const elapsed = revealElapsedMs !== null ? revealElapsedMs : readCardElapsedMs();
+    if (measureLat) {
+      setSessionTimes((prev) => [...prev, elapsed]);
+    }
 
     const key = makeProgressKey(lang, currentItem.id);
     const { record, reinsertOffset } = computeNextProgress(
       getRec(currentItem.id),
       rating,
       elapsed,
-      settings.slowThresholdMs
+      settings.slowThresholdMs,
+      Date.now(),
+      measureLat
     );
     setProgress((prev) => ({ ...prev, [key]: record }));
 
-    if (rating === 'again' || rating === 'hard' || elapsed >= settings.slowThresholdMs) {
+    if (rating === 'again' || rating === 'hard' || (measureLat && elapsed >= settings.slowThresholdMs)) {
       setSessionWeak((prev) => (prev.includes(currentItem.id) ? prev : [...prev, currentItem.id]));
     }
     if (reinsertOffset !== null) {
@@ -551,16 +688,18 @@ export default function App() {
 
     setQIndex((prev) => prev + 1);
     setRevealed(false);
+    setRevealElapsedMs(null);
     setHintLevel(0);
     setTyped('');
     setTypeMatch('');
     setPatternSelected([]);
+    setShadowReps(0);
     setRsvpIdx(0);
     setRsvpPlaying(settings.learningMode === 'rsvp');
-    shownAtRef.current = Date.now();
+    resetCardTimer();
   }
 
-  // Touch swipe handlers (left = Again, right = Good when revealed), ignoring interactive controls
+  // Touch swipe handlers (ignoring interactive controls)
   function onTouchStart(e: React.TouchEvent) {
     if (!settings.swipeEnabled || !revealed) return;
     const target = e.target as HTMLElement | null;
@@ -585,57 +724,110 @@ export default function App() {
     touchStartRef.current = null;
   }
 
-  // Keyboard shortcuts (with modifier & IME guards)
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (view !== 'drill') return;
-      if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
-      const active = document.activeElement as HTMLElement | null;
-      const tag = (active?.tagName || '').toUpperCase();
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active?.isContentEditable) {
-        if (e.key === 'Enter' && tag === 'INPUT' && !revealed) {
-          e.preventDefault();
-          handleReveal();
-        }
-        return;
-      }
-      if (e.key === ' ' || e.key === 'Enter') {
-        e.preventDefault();
-        if (!revealed) handleReveal();
-      } else if (e.key.toLowerCase() === 'h' && !revealed) {
-        setHintLevel((h) => Math.min(2, h + 1));
-      } else if (e.key.toLowerCase() === 'r' && settings.learningMode === 'shadow') {
-        e.preventDefault();
-        void toggleShadowRecord();
-      } else if (e.key.toLowerCase() === 'a' && currentItem) {
-        const text =
-          settings.learningMode === 'echo' ||
-          settings.learningMode === 'rsvp' ||
-          settings.learningMode === 'pattern' ||
-          settings.learningMode === 'shadow'
-            ? currentItem.example || currentItem.headword
-            : revealed && currentItem.example
-            ? `${currentItem.headword}${lang === 'zh' ? '。' : '. '}${currentItem.example}`
-            : currentItem.headword;
-        speakText(text, settings.speechRate, lang);
-      } else if (revealed) {
-        if (e.key === '1') handleRate('again');
-        else if (e.key === '2') handleRate(settings.scale === '2' ? 'again' : 'hard');
-        else if (e.key === '3') handleRate('good');
-        else if (e.key === '4') handleRate(settings.scale === '2' ? 'good' : 'easy');
-      }
+  // Ref-backed single keyboard listener (handles Escape drawer close + focus guards)
+  const keyHandlerRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  keyHandlerRef.current = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      if (selectedImm) setSelectedImm(null);
+      else if (editingItem) setEditingItem(null);
+      else if (controlsOpen) setControlsOpen(false);
+      else if (pendingRestore) setPendingRestore(null);
+      return;
     }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  });
+    if (view !== 'drill' || selectedImm || editingItem) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+    const active = document.activeElement as HTMLElement | null;
+    const tag = (active?.tagName || '').toUpperCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active?.isContentEditable) {
+      if (e.key === 'Enter' && tag === 'INPUT' && !revealed) {
+        e.preventDefault();
+        handleReveal();
+      }
+      return;
+    }
+    if ((e.key === ' ' || e.key === 'Enter') && (tag === 'BUTTON' || tag === 'A')) {
+      return;
+    }
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      if (!revealed) handleReveal();
+    } else if (e.key.toLowerCase() === 'h' && !revealed) {
+      setHintLevel((h) => Math.min(2, h + 1));
+    } else if (e.key.toLowerCase() === 'r' && settings.learningMode === 'shadow') {
+      e.preventDefault();
+      void toggleShadowRecord();
+    } else if (e.key.toLowerCase() === 'a' && currentItem) {
+      const text =
+        settings.learningMode === 'echo' ||
+        settings.learningMode === 'rsvp' ||
+        settings.learningMode === 'pattern' ||
+        settings.learningMode === 'shadow'
+          ? currentItem.example || currentItem.headword
+          : revealed && currentItem.example
+          ? `${currentItem.headword}${lang === 'zh' ? '。' : '. '}${currentItem.example}`
+          : currentItem.headword;
+      speakText(text, settings.speechRate, lang, activeVoice);
+    } else if (revealed) {
+      if (e.key === '1') handleRate('again');
+      else if (e.key === '2') handleRate(settings.scale === '2' ? 'again' : 'hard');
+      else if (e.key === '3') handleRate('good');
+      else if (e.key === '4') handleRate(settings.scale === '2' ? 'good' : 'easy');
+    }
+  };
 
-  // Phase 4: Immersion analysis (memoized over submitted text + corpus + progress)
+  useEffect(() => {
+    const listener = (e: KeyboardEvent) => keyHandlerRef.current(e);
+    window.addEventListener('keydown', listener);
+    return () => window.removeEventListener('keydown', listener);
+  }, []);
+
+  // Immersion analysis & SLA strict 95-98% comprehensibility band
   const immersionAnalysis = useMemo(() => {
     if (!immSubmitted.trim()) return null;
     return analyzeImmersionText(immSubmitted, lang, allItems, progress, settings.slowThresholdMs);
   }, [immSubmitted, lang, allItems, progress, settings.slowThresholdMs]);
 
-  // Phase 5: Mastery Analytics (memoized per language)
+  const immersionBand = useMemo(
+    () => (immersionAnalysis ? getComprehensibilityBand(immersionAnalysis.stats.strictCoveragePct) : null),
+    [immersionAnalysis]
+  );
+
+  const topUnseenTokens = useMemo(() => {
+    if (!immersionAnalysis) return [];
+    const seen = new Set<string>();
+    const out: { text: string; sentenceText: string }[] = [];
+    for (const s of immersionAnalysis.sentences) {
+      for (const t of s.tokens) {
+        if (!t.isWord || t.status !== 'unseen') continue;
+        const key = t.normalized || t.text.toLowerCase();
+        if (seen.has(key) || (lang === 'en' && key.length < 4)) continue;
+        seen.add(key);
+        out.push({ text: t.text, sentenceText: s.text });
+        if (out.length >= 10) return out;
+      }
+    }
+    return out;
+  }, [immersionAnalysis, lang]);
+
+  const langSavedDocs = useMemo(
+    () => savedImmersion.filter((d) => d.lang === lang),
+    [savedImmersion, lang]
+  );
+
+  // Memoized saved-doc live coverage map (only computed on immerse view)
+  const savedDocStatsMap = useMemo(() => {
+    const map = new Map<string, ImmersionStats>();
+    if (view !== 'immerse') return map;
+    for (const doc of langSavedDocs) {
+      map.set(
+        doc.id,
+        analyzeImmersionText(doc.rawText, lang, allItems, progress, settings.slowThresholdMs).stats
+      );
+    }
+    return map;
+  }, [view, langSavedDocs, lang, allItems, progress, settings.slowThresholdMs]);
+
+  // Mastery Analytics
   const analytics = useMemo(
     () => computeLanguageAnalytics(lang, allItems, progress, settings.slowThresholdMs),
     [lang, allItems, progress, settings.slowThresholdMs]
@@ -660,7 +852,7 @@ export default function App() {
   );
 
   const libraryItems = useMemo(() => {
-    let items = getTrackItems(track);
+    let items = libFilter === 'custom' ? langCustomItems : getTrackItems(track);
     if (libFilter === 'due') items = items.filter((i) => isDue(getProgressForItem(progress, lang, i.id)));
     if (libFilter === 'weak')
       items = items.filter(
@@ -682,17 +874,17 @@ export default function App() {
     }
     return items;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [track, libFilter, search, progress, allItems, settings.slowThresholdMs, lang]);
+  }, [track, libFilter, search, progress, allItems, langCustomItems, settings.slowThresholdMs, lang]);
 
   function handleExportBackup() {
-    const json = buildBackupJson(progress, customItems, settings);
+    const json = buildBackupJson(progress, customItems, settings, savedImmersion);
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `lexis-v5-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `lexis-v6-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     notify('JSONバックアップを保存しました');
   }
 
@@ -706,27 +898,37 @@ export default function App() {
         notify('バックアップJSONの読み込みに失敗しました');
         return;
       }
-      setProgress(parsed.progress);
-      setCustomItems(parsed.customItems);
-      if (parsed.settings) {
-        const restoredLang: LanguageId =
-          parsed.settings.language === 'zh' || parsed.settings.language === 'en'
-            ? parsed.settings.language
-            : settings.language;
-        setSettings((prev) => ({
-          ...prev,
-          ...parsed.settings,
-          language: restoredLang,
-          direction: normalizeDirection(parsed.settings?.direction ?? prev.direction),
-        }));
-        const nextPack = LANGUAGE_PACKS[restoredLang];
-        setTrack(nextPack.defaultTrack);
-        setImportTrack(nextPack.defaultTrack);
-      }
-      notify(`復元完了（進捗 ${Object.keys(parsed.progress).length}件 / 追加 ${parsed.customItems.length}件）`);
+      setPendingRestore(parsed);
     };
     reader.readAsText(file);
     e.target.value = '';
+  }
+
+  function applyPendingRestore() {
+    if (!pendingRestore) return;
+    setProgress(pendingRestore.progress);
+    setCustomItems(pendingRestore.customItems);
+    if (pendingRestore.savedImmersion) setSavedImmersion(pendingRestore.savedImmersion);
+    if (pendingRestore.settings) {
+      const restoredLang: LanguageId =
+        pendingRestore.settings.language === 'zh' || pendingRestore.settings.language === 'en'
+          ? pendingRestore.settings.language
+          : settings.language;
+      setSettings((prev) => ({
+        ...prev,
+        ...pendingRestore.settings,
+        autoSpeakModes: { ...prev.autoSpeakModes, ...(pendingRestore.settings?.autoSpeakModes || {}) },
+        language: restoredLang,
+        direction: normalizeDirection(pendingRestore.settings?.direction ?? prev.direction),
+      }));
+      const nextPack = LANGUAGE_PACKS[restoredLang];
+      setTrack(nextPack.defaultTrack);
+      setImportTrack(nextPack.defaultTrack);
+    }
+    notify(
+      `復元完了（進捗 ${Object.keys(pendingRestore.progress).length} / カード ${pendingRestore.customItems.length} / 記事 ${pendingRestore.savedImmersion?.length || 0}）`
+    );
+    setPendingRestore(null);
   }
 
   function handleImport() {
@@ -742,20 +944,58 @@ export default function App() {
     notify(`${added.length}件を追加`);
   }
 
+  function handleSaveImmersionDoc(forceNew = false) {
+    if (!immSubmitted.trim() || !immersionAnalysis) return;
+    const now = new Date().toISOString();
+    const autoTitle =
+      immTitle.trim() ||
+      (immersionAnalysis.sentences[0]?.text || immSubmitted.trim()).slice(0, 32) + '…';
+
+    if (!forceNew && activeDocId && savedImmersion.some((d) => d.id === activeDocId)) {
+      setSavedImmersion((prev) =>
+        prev.map((d) =>
+          d.id === activeDocId ? { ...d, title: autoTitle, rawText: immSubmitted, updatedAt: now } : d
+        )
+      );
+      notify(`「${autoTitle}」を上書き更新しました`);
+      return;
+    }
+
+    const doc: SavedImmersionDoc = {
+      id: `doc_${lang}_${Date.now()}`,
+      lang,
+      title: autoTitle,
+      rawText: immSubmitted,
+      createdAt: now,
+      updatedAt: now,
+      initialCoveragePct: immersionAnalysis.stats.strictCoveragePct,
+    };
+    setSavedImmersion((prev) => [doc, ...prev]);
+    setActiveDocId(doc.id);
+    notify(`「${autoTitle}」を端末ライブラリに保存しました`);
+  }
+
+  function addMinedCard(term: string, sentence: string, meaningJa?: string) {
+    const norm = term.trim().toLowerCase();
+    if (!norm) return;
+    if (customHeadwordSet.has(norm)) {
+      notify(`「${term}」はすでに自作カードに登録済みです`);
+      return;
+    }
+    const card = buildImmersionCard(term, sentence, lang, packMeta.defaultTrack, meaningJa);
+    setCustomItems((prev) => (prev.some((i) => i.id === card.id) ? prev : [...prev, card]));
+    notify(`「${card.headword}」を穴埋めSRSカードとして追加しました`);
+  }
+
   function handleAddImmersionWord() {
     if (!selectedImm) return;
-    const targetTrack = packMeta.defaultTrack;
-    const card = buildImmersionCard(
+    addMinedCard(
       selectedImm.token.text,
       selectedImm.sentenceText,
-      lang,
-      targetTrack,
       immMeaningInput || selectedImm.token.item?.meaningJa || ''
     );
-    setCustomItems((prev) => [...prev, card]);
     setImmMeaningInput('');
     setSelectedImm(null);
-    notify(`「${card.headword}」を穴埋めSRSカードとして追加しました`);
   }
 
   function handleAddImmersionDeck(targetMode: LearningMode) {
@@ -776,6 +1016,53 @@ export default function App() {
     setSettings((s) => ({ ...s, learningMode: targetMode }));
     setView('drill');
     notify(`${deck.length}文を ${targetMode.toUpperCase()} 教材へ追加しました`);
+  }
+
+  function handleSaveEditedItem() {
+    if (!editingItem || !editingItem.headword.trim()) return;
+    const cleanHeadword = editingItem.headword.trim();
+    const cleanCloze = (editingItem.cloze || '').trim();
+    let cleanClozeAnswer = (editingItem.clozeAnswer || '').trim();
+    if (!cleanClozeAnswer || cleanClozeAnswer === (editingItem._origHeadword || '').trim()) {
+      cleanClozeAnswer = cleanHeadword;
+    }
+    if (cleanCloze && !/_{3,}/.test(cleanCloze)) {
+      notify('注意: 穴埋め文に ____ が含まれていません（そのまま保存しました）');
+    } else {
+      notify('カスタムカードを更新しました');
+    }
+    const { _origHeadword: _o, ...rest } = editingItem;
+    const cleaned: LexisItem = {
+      ...rest,
+      headword: cleanHeadword,
+      ipa: (editingItem.ipa || '').trim() || undefined,
+      stress: (editingItem.stress || '').trim() || undefined,
+      meaningJa: editingItem.meaningJa.trim(),
+      example: (editingItem.example || '').trim() || undefined,
+      cloze: cleanCloze || undefined,
+      clozeAnswer: cleanCloze ? cleanClozeAnswer : undefined,
+    };
+    setCustomItems((prev) => prev.map((it) => (it.id === cleaned.id ? cleaned : it)));
+    setEditingItem(null);
+  }
+
+  function handleDeleteCustomItem(id: string) {
+    setCustomItems((prev) => prev.filter((it) => it.id !== id));
+    const pKey = makeProgressKey(lang, id);
+    setProgress((prev) => {
+      if (!(pKey in prev)) return prev;
+      const next = { ...prev };
+      delete next[pKey];
+      return next;
+    });
+    if (editingItem?.id === id) setEditingItem(null);
+    notify('カスタムカードと関連進捗を削除しました');
+  }
+
+  function handleApplyPreset(presetId: StudyPresetId) {
+    setSettings((prev) => applyStudyPreset(prev, presetId));
+    const meta = STUDY_PRESETS.find((p) => p.id === presetId);
+    notify(`プリセット「${meta?.label || presetId}」を適用しました`);
   }
 
   function switchMode(mode: LearningMode) {
@@ -800,11 +1087,15 @@ export default function App() {
   const patternExact = Boolean(
     patternPuzzle && patternComplete && isPatternExactMatch(patternSelected, patternPuzzle.chunks)
   );
+  const revealLatencyBand =
+    revealElapsedMs !== null && shouldMeasureLatency(settings.learningMode)
+      ? getLatencyBand(revealElapsedMs, settings.slowThresholdMs)
+      : null;
 
   const controlsSummary = [
     `${settings.scale}択`,
     `${settings.sessionSize}問`,
-    settings.learningMode === 'rsvp' ? `${settings.rsvpWpm}WPM` : `${settings.speechRate}x`,
+    settings.autoSpeakModes?.[settings.learningMode] ? '自動音声ON' : '自動音声OFF',
     settings.swipeEnabled ? 'スワイプON' : 'スワイプOFF',
   ].join(' · ');
 
@@ -815,8 +1106,12 @@ export default function App() {
     analytics.velocity.fastCount + analytics.velocity.mediumCount + analytics.velocity.slowCount;
   const maxDayCount = Math.max(1, ...analytics.recent7Days.map((d) => d.reviewedCount));
 
+  const missingVoiceEn = Boolean(settings.voiceNameEn && !voicesEn.some((v) => v.name === settings.voiceNameEn));
+  const missingVoiceZh = Boolean(settings.voiceNameZh && !voicesZh.some((v) => v.name === settings.voiceNameZh));
+  const hasDrawerOpen = Boolean(selectedImm || editingItem);
+
   return (
-    <div className="wrap">
+    <div className={`wrap ${hasDrawerOpen ? 'has-drawer' : ''}`}>
       <input
         ref={restoreInputRef}
         type="file"
@@ -829,7 +1124,7 @@ export default function App() {
       <header className="header">
         <div className="brand">
           <span className="brand-title">LEXIS</span>
-          <span className="badge mono">v5.1</span>
+          <span className="badge mono header-ver">v6.1</span>
           <div className="lang-switch" role="group" aria-label="Language switcher">
             {SUPPORTED_LANGUAGES.map((l) => (
               <button
@@ -870,6 +1165,25 @@ export default function App() {
         ))}
       </nav>
 
+      {/* Pending Backup Restore Confirmation Banner */}
+      {pendingRestore && (
+        <div className="confirm-banner" style={{ marginBottom: 10 }}>
+          <div>
+            <strong>バックアップ復元を確認</strong>：進捗 {Object.keys(pendingRestore.progress).length}件 / カード{' '}
+            {pendingRestore.customItems.length}件 / 保存記事 {pendingRestore.savedImmersion?.length || 0}
+            件で現在のデータを上書きします。
+          </div>
+          <div className="row">
+            <button className="btn" onClick={() => setPendingRestore(null)}>
+              キャンセル
+            </button>
+            <button className="btn btn-danger" onClick={applyPendingRestore}>
+              上書き復元を実行
+            </button>
+          </div>
+        </div>
+      )}
+
       {packLoading ? (
         <div className="card" style={{ textAlign: 'center', padding: 32, color: 'var(--subtle)' }}>
           {packMeta.label} パックを読み込み中...
@@ -879,7 +1193,6 @@ export default function App() {
           {/* ===================== VIEW 1: DRILL ===================== */}
           {view === 'drill' && (
             <>
-              {/* Horizontal Mode Rail */}
               <section className="chip-rail" aria-label="Learning modes">
                 {MODE_LABELS.map(([m, label]) => (
                   <button
@@ -892,7 +1205,6 @@ export default function App() {
                 ))}
               </section>
 
-              {/* Horizontal Track Rail */}
               <section className="chip-rail" aria-label="Tracks">
                 {trackButtons.map((t) => (
                   <button
@@ -905,14 +1217,14 @@ export default function App() {
                 ))}
               </section>
 
-              {/* Fragmenta-style Collapsible Settings Accordion */}
+              {/* Compact Quick Settings Accordion */}
               <button
                 type="button"
                 className="controls-toggle"
                 aria-expanded={controlsOpen}
                 onClick={() => setControlsOpen((o) => !o)}
               >
-                <span>学習設定</span>
+                <span>クイック設定</span>
                 <span className="controls-summary">
                   <span>{controlsSummary}</span>
                   <span className="controls-plus" aria-hidden="true">
@@ -923,157 +1235,140 @@ export default function App() {
 
               {controlsOpen && (
                 <div className="controls-panel">
-                  <div>
-                    <div className="controls-section-label">Drill / 出題・判定</div>
-                    <div className="controls-grid">
-                      {(settings.learningMode === 'vocab' || settings.learningMode === 'cloze') && (
-                        <label className="controls-field">
-                          <span>判定方式</span>
-                          <select
-                            value={settings.judgeMode}
-                            onChange={(e) =>
-                              setSettings((s) => ({ ...s, judgeMode: e.target.value as 'self' | 'type' }))
-                            }
-                          >
-                            <option value="self">自己判定</option>
-                            <option value="type">入力確認</option>
-                          </select>
-                        </label>
-                      )}
+                  <div className="row" style={{ gap: 6 }}>
+                    {STUDY_PRESETS.map((p) => (
+                      <button
+                        key={p.id}
+                        className={`chip ${activePreset === p.id ? 'active' : ''}`}
+                        onClick={() => handleApplyPreset(p.id)}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                    <button className="btn" onClick={() => setView('settings')}>
+                      詳細設定 →
+                    </button>
+                  </div>
+                  <div className="controls-grid">
+                    {(settings.learningMode === 'vocab' || settings.learningMode === 'cloze') && (
                       <label className="controls-field">
-                        <span>評価ボタン</span>
+                        <span>判定方式</span>
                         <select
-                          value={settings.scale}
-                          onChange={(e) => setSettings((s) => ({ ...s, scale: e.target.value as '2' | '4' }))}
+                          value={settings.judgeMode}
+                          onChange={(e) =>
+                            setSettings((s) => ({ ...s, judgeMode: e.target.value as 'self' | 'type' }))
+                          }
                         >
-                          <option value="4">4択 (Again/Hard/Good/Easy)</option>
-                          <option value="2">2択 (Again/Good)</option>
+                          <option value="self">自己判定</option>
+                          <option value="type">入力確認</option>
                         </select>
                       </label>
-                      {settings.learningMode === 'vocab' && (
-                        <label className="controls-field">
-                          <span>出題方向</span>
-                          <select
-                            value={normalizedDirection}
-                            onChange={(e) =>
-                              setSettings((s) => ({
-                                ...s,
-                                direction: e.target.value as 'target-ja' | 'ja-target',
-                              }))
-                            }
-                          >
-                            <option value="target-ja">{packMeta.targetToJaLabel}</option>
-                            <option value="ja-target">{packMeta.jaToTargetLabel}</option>
-                          </select>
-                        </label>
-                      )}
-                      {settings.learningMode === 'rsvp' && (
-                        <label className="controls-field">
-                          <span>RSVP速度</span>
-                          <select
-                            value={String(settings.rsvpWpm)}
-                            onChange={(e) => setSettings((s) => ({ ...s, rsvpWpm: Number(e.target.value) }))}
-                          >
-                            {[180, 240, 280, 340, 420, 500].map((w) => (
-                              <option key={w} value={w}>
-                                {w} WPM
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                      )}
+                    )}
+                    <label className="controls-field">
+                      <span>評価ボタン</span>
+                      <select
+                        value={settings.scale}
+                        onChange={(e) => setSettings((s) => ({ ...s, scale: e.target.value as '2' | '4' }))}
+                      >
+                        <option value="4">4択</option>
+                        <option value="2">2択</option>
+                      </select>
+                    </label>
+                    {settings.learningMode === 'vocab' && (
                       <label className="controls-field">
-                        <span>出題数</span>
+                        <span>出題方向</span>
                         <select
-                          value={String(settings.sessionSize)}
-                          onChange={(e) => setSettings((s) => ({ ...s, sessionSize: Number(e.target.value) }))}
+                          value={normalizedDirection}
+                          onChange={(e) =>
+                            setSettings((s) => ({
+                              ...s,
+                              direction: e.target.value as 'target-ja' | 'ja-target',
+                            }))
+                          }
                         >
-                          {[10, 20, 30, 50].map((n) => (
-                            <option key={n} value={n}>
-                              {n}問
+                          <option value="target-ja">{packMeta.targetToJaLabel}</option>
+                          <option value="ja-target">{packMeta.jaToTargetLabel}</option>
+                        </select>
+                      </label>
+                    )}
+                    {settings.learningMode === 'rsvp' && (
+                      <label className="controls-field">
+                        <span>RSVP速度</span>
+                        <select
+                          value={String(settings.rsvpWpm)}
+                          onChange={(e) => setSettings((s) => ({ ...s, rsvpWpm: Number(e.target.value) }))}
+                        >
+                          {[180, 240, 280, 340, 420, 500].map((w) => (
+                            <option key={w} value={w}>
+                              {w} WPM
                             </option>
                           ))}
                         </select>
                       </label>
-                      <label className="controls-field">
-                        <span>遅延Weak基準</span>
-                        <select
-                          value={String(settings.slowThresholdMs)}
-                          onChange={(e) =>
-                            setSettings((s) => ({ ...s, slowThresholdMs: Number(e.target.value) }))
-                          }
-                        >
-                          <option value="3000">3.0秒</option>
-                          <option value="4000">4.0秒（推奨）</option>
-                          <option value="5000">5.0秒</option>
-                          <option value="6000">6.0秒</option>
-                        </select>
-                      </label>
-                    </div>
+                    )}
+                    <label className="controls-field">
+                      <span>音声速度</span>
+                      <select
+                        value={String(settings.speechRate)}
+                        onChange={(e) => setSettings((s) => ({ ...s, speechRate: Number(e.target.value) }))}
+                      >
+                        <option value="0.8">0.8x</option>
+                        <option value="1">1.0x</option>
+                        <option value="1.2">1.2x</option>
+                      </select>
+                    </label>
+                    <label className="controls-field">
+                      <span>出題数</span>
+                      <select
+                        value={String(settings.sessionSize)}
+                        onChange={(e) => setSettings((s) => ({ ...s, sessionSize: Number(e.target.value) }))}
+                      >
+                        {[10, 20, 30, 50].map((n) => (
+                          <option key={n} value={n}>
+                            {n}問
+                          </option>
+                        ))}
+                      </select>
+                    </label>
                   </div>
 
-                  <div>
-                    <div className="controls-section-label">Audio &amp; Controls / 音声・操作</div>
-                    <div className="row-between" style={{ gap: 10 }}>
-                      <div className="row" style={{ gap: 12 }}>
-                        <label className="row" style={{ gap: 6 }}>
-                          <span style={{ fontSize: 11, color: 'var(--subtle)' }}>速度</span>
-                          <select
-                            aria-label="Speech speed"
-                            value={String(settings.speechRate)}
-                            onChange={(e) =>
-                              setSettings((s) => ({ ...s, speechRate: Number(e.target.value) }))
-                            }
-                            style={{ minHeight: 32, padding: '4px 8px' }}
-                          >
-                            <option value="0.8">0.8x</option>
-                            <option value="1">1.0x</option>
-                            <option value="1.2">1.2x</option>
-                          </select>
-                        </label>
-                        <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
-                          <input
-                            type="checkbox"
-                            checked={settings.autoSpeakOnPrompt}
-                            onChange={(e) =>
-                              setSettings((s) => ({ ...s, autoSpeakOnPrompt: e.target.checked }))
-                            }
-                          />
-                          <span>出題時自動音声 (Echo/Shadow)</span>
-                        </label>
-                        <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
-                          <input
-                            type="checkbox"
-                            checked={settings.autoSpeakOnReveal}
-                            onChange={(e) =>
-                              setSettings((s) => ({ ...s, autoSpeakOnReveal: e.target.checked }))
-                            }
-                          />
-                          <span>解答時自動音声</span>
-                        </label>
-                        {(settings.learningMode === 'echo' || settings.learningMode === 'shadow') && (
-                          <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
-                            <input
-                              type="checkbox"
-                              checked={settings.echoHideJa}
-                              onChange={(e) => setSettings((s) => ({ ...s, echoHideJa: e.target.checked }))}
-                            />
-                            <span>原語のみ</span>
-                          </label>
-                        )}
-                        <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
-                          <input
-                            type="checkbox"
-                            checked={settings.swipeEnabled}
-                            onChange={(e) => setSettings((s) => ({ ...s, swipeEnabled: e.target.checked }))}
-                          />
-                          <span>スワイプ判定</span>
-                        </label>
-                      </div>
-                      <button className="btn" onClick={() => startSession()}>
-                        セッション再開
-                      </button>
+                  <div className="row-between">
+                    <div className="row" style={{ gap: 12 }}>
+                      <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
+                        <input
+                          type="checkbox"
+                          checked={Boolean(settings.autoSpeakModes?.[settings.learningMode])}
+                          onChange={(e) =>
+                            setSettings((s) => ({
+                              ...s,
+                              autoSpeakModes: { ...s.autoSpeakModes, [s.learningMode]: e.target.checked },
+                            }))
+                          }
+                        />
+                        <span>このモード出題時自動音声</span>
+                      </label>
+                      <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
+                        <input
+                          type="checkbox"
+                          checked={settings.autoSpeakOnReveal}
+                          onChange={(e) =>
+                            setSettings((s) => ({ ...s, autoSpeakOnReveal: e.target.checked }))
+                          }
+                        />
+                        <span>解答時自動音声</span>
+                      </label>
+                      <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
+                        <input
+                          type="checkbox"
+                          checked={settings.swipeEnabled}
+                          onChange={(e) => setSettings((s) => ({ ...s, swipeEnabled: e.target.checked }))}
+                        />
+                        <span>スワイプ</span>
+                      </label>
                     </div>
+                    <button className="btn" onClick={() => startSession()}>
+                      セッション再開
+                    </button>
                   </div>
                 </div>
               )}
@@ -1086,18 +1381,30 @@ export default function App() {
               </div>
 
               {!queue.length ? (
-                <div className="card" style={{ textAlign: 'center', padding: 32 }}>
+                <div className="card" style={{ textAlign: 'center', padding: 28, display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center' }}>
                   <div style={{ fontSize: 14, color: 'var(--muted)' }}>
-                    このモード × トラックに該当カードがありません。別のトラックまたはモードを選んでください。
+                    本日の復習期限カード・新規上限（本日新規 {introducedToday} /{' '}
+                    {settings.dailyNewLimit >= 999 ? '∞' : settings.dailyNewLimit}語）に到達したか、該当カードがありません。
                   </div>
+                  <button
+                    className="btn btn-primary"
+                    onClick={() => startSession(track, settings.learningMode, undefined, true)}
+                  >
+                    先取り復習・追加学習を始める（Ahead）
+                  </button>
                 </div>
               ) : qIndex >= queue.length ? (
                 <div className="card" style={{ textAlign: 'center', padding: 28 }}>
-                  <h2 style={{ margin: '0 0 12px', fontSize: 18 }}>セッション完了</h2>
+                  <h2 style={{ margin: '0 0 12px', fontSize: 18, fontFamily: 'var(--font-serif)' }}>
+                    セッション完了
+                  </h2>
                   <div className="row" style={{ justifyContent: 'center', gap: 10, marginBottom: 16 }}>
-                    <div className="subbox mono">Reviewed: {sessionTimes.length}</div>
+                    <div className="subbox mono">Reviewed: {queue.length}</div>
                     <div className="subbox mono">Avg: {avgSec}s/card</div>
                     <div className="subbox mono">Weak/Slow: {sessionWeak.length}</div>
+                    <div className="subbox mono">
+                      Today New: {introducedToday}/{settings.dailyNewLimit >= 999 ? '∞' : settings.dailyNewLimit}
+                    </div>
                   </div>
                   <div className="row" style={{ justifyContent: 'center' }}>
                     {sessionWeak.length > 0 && (
@@ -1151,7 +1458,8 @@ export default function App() {
                                   ? `${currentItem.headword}${lang === 'zh' ? '。' : '. '}${currentItem.example}`
                                   : currentItem.headword,
                                 settings.speechRate,
-                                lang
+                                lang,
+                                activeVoice
                               )
                             }
                           >
@@ -1160,7 +1468,7 @@ export default function App() {
                         </div>
                       </div>
 
-                      {/* MODE 1: VOCAB (Hides IPA/Pinyin & Stress/Tones until reveal) */}
+                      {/* MODE 1: VOCAB */}
                       {settings.learningMode === 'vocab' && (
                         <div>
                           <div className="prompt-main">
@@ -1273,17 +1581,33 @@ export default function App() {
 
                       {/* MODE 4: ECHO */}
                       {settings.learningMode === 'echo' && (
-                        <div style={{ padding: '16px 0' }}>
-                          <button
-                            className="btn btn-primary"
-                            style={{ padding: '12px 18px', fontSize: 14 }}
-                            onClick={() =>
-                              speakText(currentItem.example || currentItem.headword, settings.speechRate, lang)
-                            }
-                          >
-                            もう一度聴く ({settings.speechRate}x) [A]
-                          </button>
-                          <p style={{ fontSize: 13, color: 'var(--subtle)', marginTop: 10 }}>
+                        <div style={{ padding: '16px 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
+                          <div className="row">
+                            <button
+                              className="btn btn-primary"
+                              style={{ padding: '11px 16px', fontSize: 13 }}
+                              onClick={() =>
+                                speakText(
+                                  currentItem.example || currentItem.headword,
+                                  settings.speechRate,
+                                  lang,
+                                  activeVoice
+                                )
+                              }
+                            >
+                              もう一度聴く ({settings.speechRate}x) [A]
+                            </button>
+                            <button
+                              className="btn"
+                              style={{ padding: '11px 14px', fontSize: 13 }}
+                              onClick={() =>
+                                speakStepUp(currentItem.example || currentItem.headword, lang, activeVoice)
+                              }
+                            >
+                              0.8x → 1.0x 連続再生
+                            </button>
+                          </div>
+                          <p style={{ fontSize: 13, color: 'var(--subtle)', margin: 0 }}>
                             音だけを聴いて頭の中（または口頭）で再構成してから解答を開いてください。
                           </p>
                         </div>
@@ -1292,35 +1616,81 @@ export default function App() {
                       {/* MODE 5: SHADOW */}
                       {settings.learningMode === 'shadow' && (
                         <div style={{ padding: '14px 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
+                          <div className="row-between">
+                            <div className="row">
+                              <button
+                                className={`chip ${settings.shadowShowScript ? 'active' : ''}`}
+                                onClick={() => setSettings((s) => ({ ...s, shadowShowScript: true }))}
+                              >
+                                Scripted（文字あり）
+                              </button>
+                              <button
+                                className={`chip ${!settings.shadowShowScript ? 'active' : ''}`}
+                                onClick={() => setSettings((s) => ({ ...s, shadowShowScript: false }))}
+                              >
+                                Blind（音声のみ）
+                              </button>
+                            </div>
+                            <span
+                              className={`badge mono ${shadowReps >= 5 ? 'badge-ok' : ''}`}
+                              title="SLA研究（Shiki et al.）では1文4〜5回で再現精度がプラトーに達します"
+                            >
+                              Rep {shadowReps} / 5
+                            </span>
+                          </div>
+
+                          {settings.shadowShowScript && !revealed && (
+                            <div className="subbox" style={{ fontFamily: 'var(--font-serif)', fontSize: 17 }}>
+                              {currentItem.example || currentItem.headword}
+                            </div>
+                          )}
+
                           <div className="row">
                             <button
                               className="btn btn-primary"
-                              style={{ padding: '11px 16px', fontSize: 13 }}
-                              onClick={() =>
-                                speakText(currentItem.example || currentItem.headword, settings.speechRate, lang)
-                              }
+                              style={{ padding: '10px 14px', fontSize: 13 }}
+                              onClick={() => {
+                                setShadowReps((r) => r + 1);
+                                speakText(
+                                  currentItem.example || currentItem.headword,
+                                  settings.speechRate,
+                                  lang,
+                                  activeVoice
+                                );
+                              }}
                             >
                               モデル音声 ({settings.speechRate}x) [A]
                             </button>
                             <button
+                              className="btn"
+                              style={{ padding: '10px 13px', fontSize: 13 }}
+                              onClick={() => {
+                                setShadowReps((r) => r + 1);
+                                speakStepUp(currentItem.example || currentItem.headword, lang, activeVoice);
+                              }}
+                            >
+                              0.8x → 1.0x
+                            </button>
+                            <button
                               className={`btn ${isRecording ? 'btn-danger' : ''}`}
-                              style={{ padding: '11px 16px', fontSize: 13 }}
+                              style={{ padding: '10px 14px', fontSize: 13 }}
                               onClick={() => void toggleShadowRecord()}
                             >
-                              {isRecording ? '■ 録音停止 [R]' : '● 録音して比較 [R]'}
+                              {isRecording ? '■ 録音停止 [R]' : '● 録音比較 [R]'}
                             </button>
                             {recordedUrl && (
                               <button
                                 className="btn"
-                                style={{ padding: '11px 14px', fontSize: 13 }}
+                                style={{ padding: '10px 13px', fontSize: 13 }}
                                 onClick={playRecordedAudio}
                               >
-                                ▶ 自分の音声を再生
+                                ▶ 自分の音声
                               </button>
                             )}
                           </div>
-                          <p style={{ fontSize: 13, color: 'var(--subtle)', margin: 0 }}>
-                            モデル音声に重ねて発話し、自分の録音と聞き比べて声調・強勢・音声変化を確認してください。
+
+                          <p style={{ fontSize: 12.5, color: 'var(--subtle)', margin: 0 }}>
+                            まず Scripted（文字あり）でリズム・声調を掴み、慣れたら Blind（音声のみ）で4〜5回重ねて発話してください。
                           </p>
                           {micNote && (
                             <div className="subbox" style={{ color: 'var(--hard)' }}>
@@ -1418,20 +1788,41 @@ export default function App() {
                         <div className="reveal-box">
                           <div>
                             <div className="row-between">
-                              <span
-                                className="mono"
-                                style={{ fontSize: 10, textTransform: 'uppercase', color: 'var(--subtle)' }}
-                              >
-                                Answer · {packMeta.phoneticsLabel}
-                              </span>
-                              {settings.swipeEnabled && (
-                                <span className="mono" style={{ fontSize: 10, color: 'var(--subtle)' }}>
-                                  ← Again / Good →
-                                </span>
-                              )}
+                              <span className="kicker">Answer · {packMeta.phoneticsLabel}</span>
+                              <div className="row" style={{ gap: 6 }}>
+                                {hintLevel > 0 && (
+                                  <span className="badge badge-warn mono">ヒント{hintLevel}使用</span>
+                                )}
+                                {settings.showLatencyFeedback &&
+                                  revealElapsedMs !== null &&
+                                  revealLatencyBand &&
+                                  hintLevel === 0 && (
+                                    <span
+                                      className={`badge mono ${
+                                        revealLatencyBand === 'reflex'
+                                          ? 'badge-ok'
+                                          : revealLatencyBand === 'slow'
+                                          ? 'badge-warn'
+                                          : ''
+                                      }`}
+                                    >
+                                      {(revealElapsedMs / 1000).toFixed(1)}s{' '}
+                                      {revealLatencyBand === 'reflex'
+                                        ? '即答反射'
+                                        : revealLatencyBand === 'slow'
+                                        ? '遅延・要強化'
+                                        : '意識想起'}
+                                    </span>
+                                  )}
+                                {settings.swipeEnabled && (
+                                  <span className="mono" style={{ fontSize: 10, color: 'var(--subtle)' }}>
+                                    ← Again / Good →
+                                  </span>
+                                )}
+                              </div>
                             </div>
-                            <div className="row" style={{ alignItems: 'baseline', gap: 10, marginTop: 3 }}>
-                              <span style={{ fontSize: 20, fontWeight: 700 }}>
+                            <div className="row" style={{ alignItems: 'baseline', gap: 10, marginTop: 4 }}>
+                              <span style={{ fontSize: 20, fontWeight: 700, fontFamily: 'var(--font-serif)' }}>
                                 {settings.learningMode === 'echo' ||
                                 settings.learningMode === 'rsvp' ||
                                 settings.learningMode === 'pattern' ||
@@ -1579,29 +1970,35 @@ export default function App() {
             </>
           )}
 
-          {/* ===================== VIEW 2: IMMERSE (PHASE 4) ===================== */}
+          {/* ===================== VIEW 2: IMMERSE (PHASE 4 + v6.1) ===================== */}
           {view === 'immerse' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <div className="row-between">
                   <div>
-                    <strong>Immersion Reader（記事・SRT/VTT字幕マイニング）</strong>
-                    <div style={{ fontSize: 12, color: 'var(--subtle)', marginTop: 2 }}>
-                      ニュース記事・メモ・SRT/VTT字幕を貼り付けると既知/弱点/未知語を自動ハイライトし、1タップでSRS教材化します。
-                    </div>
+                    <div className="kicker">Comprehensible Input · i+1</div>
+                    <strong style={{ fontSize: 15 }}>Immersion Reader（記事・SRT/VTT字幕マイニング）</strong>
                   </div>
                   <button
                     className="btn"
                     onClick={() => {
                       const sample = SAMPLE_IMMERSION[lang];
+                      setActiveDocId(null);
                       setImmRawText(sample);
                       setImmSubmitted(sample);
+                      setImmTitle(lang === 'zh' ? 'サンプル字幕（ビジネス中国語）' : 'Sample SRT (Executive Briefing)');
                       setSelectedImm(null);
                     }}
                   >
                     サンプル読込
                   </button>
                 </div>
+                <input
+                  type="text"
+                  value={immTitle}
+                  onChange={(e) => setImmTitle(e.target.value)}
+                  placeholder="記事・字幕タイトル（保存用・任意）"
+                />
                 <textarea
                   rows={5}
                   value={immRawText}
@@ -1623,12 +2020,26 @@ export default function App() {
                     >
                       解析して読む
                     </button>
+                    {immersionAnalysis && immersionAnalysis.sentences.length > 0 && (
+                      <>
+                        <button className="btn" onClick={() => handleSaveImmersionDoc(false)}>
+                          {activeDocId ? '記事を更新' : '記事を保存'}
+                        </button>
+                        {activeDocId && (
+                          <button className="btn" onClick={() => handleSaveImmersionDoc(true)}>
+                            新規保存
+                          </button>
+                        )}
+                      </>
+                    )}
                     {immSubmitted && (
                       <button
                         className="btn"
                         onClick={() => {
+                          setActiveDocId(null);
                           setImmRawText('');
                           setImmSubmitted('');
+                          setImmTitle('');
                           setSelectedImm(null);
                         }}
                       >
@@ -1649,14 +2060,27 @@ export default function App() {
                 </div>
               </div>
 
-              {immersionAnalysis && immersionAnalysis.sentences.length > 0 && (
+              {immersionAnalysis && immersionAnalysis.sentences.length > 0 && immersionBand && (
                 <>
-                  {/* Coverage Summary */}
+                  {/* Strict Nation 95-98% Lexical Coverage */}
                   <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     <div className="row-between">
-                      <strong style={{ fontSize: 13 }}>語彙カバレッジ（{packMeta.shortLabel}）</strong>
-                      <span className="mono" style={{ fontSize: 12, color: 'var(--accent)', fontWeight: 700 }}>
-                        {immersionAnalysis.stats.coveragePct}% ({immersionAnalysis.stats.totalTokens} tokens)
+                      <div className="row" style={{ gap: 8 }}>
+                        <strong style={{ fontSize: 13 }}>厳格既知率（{packMeta.shortLabel}）</strong>
+                        <span
+                          className={`badge ${
+                            immersionBand.level === 'optimal' || immersionBand.level === 'sweet_spot'
+                              ? 'badge-ok'
+                              : immersionBand.level === 'stretch'
+                              ? 'badge-warn'
+                              : 'badge-err'
+                          }`}
+                        >
+                          {immersionBand.label}
+                        </span>
+                      </div>
+                      <span className="mono" style={{ fontSize: 13, color: 'var(--accent)', fontWeight: 700 }}>
+                        {immersionAnalysis.stats.strictCoveragePct.toFixed(1)}% ({immersionAnalysis.stats.totalTokens} tokens)
                       </span>
                     </div>
                     <div className="stacked-bar">
@@ -1684,9 +2108,34 @@ export default function App() {
                     </div>
                     <div className="row mono" style={{ fontSize: 11, color: 'var(--subtle)', gap: 10 }}>
                       <span>既知: {immersionAnalysis.stats.knownCount}</span>
-                      <span style={{ color: 'var(--again)' }}>弱点: {immersionAnalysis.stats.weakCount}</span>
-                      <span style={{ color: 'var(--accent)' }}>未知/未学習: {immersionAnalysis.stats.unseenCount}</span>
+                      <span style={{ color: 'var(--again)' }}>弱点(除外): {immersionAnalysis.stats.weakCount}</span>
+                      <span style={{ color: 'var(--accent)' }}>未知: {immersionAnalysis.stats.unseenCount}</span>
                     </div>
+                    <div style={{ fontSize: 12, color: 'var(--muted)' }}>{immersionBand.guidance}</div>
+
+                    {/* Deduplicated Unseen Mining Strip */}
+                    {topUnseenTokens.length > 0 && (
+                      <div style={{ borderTop: '1px solid var(--border)', paddingTop: 8, marginTop: 2 }}>
+                        <div className="mono" style={{ fontSize: 10, color: 'var(--subtle)', marginBottom: 6 }}>
+                          主な未知語（タップで即SRSカード化・重複防止）
+                        </div>
+                        <div className="row" style={{ gap: 5 }}>
+                          {topUnseenTokens.map((u, idx) => {
+                            const added = customHeadwordSet.has(u.text.trim().toLowerCase());
+                            return (
+                              <button
+                                key={idx}
+                                className={`chip ${added ? 'active' : ''}`}
+                                disabled={added}
+                                onClick={() => addMinedCard(u.text, u.sentenceText, '')}
+                              >
+                                {added ? `✓ ${u.text}` : `+ ${u.text}`}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* Interactive Token Reader */}
@@ -1725,13 +2174,78 @@ export default function App() {
                 </>
               )}
 
+              {/* Saved Immersion Library (Memoized + 2-tap delete) */}
+              {langSavedDocs.length > 0 && (
+                <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <div className="row-between">
+                    <strong style={{ fontSize: 13 }}>保存済み記事・字幕（{langSavedDocs.length}件）</strong>
+                    <span className="mono" style={{ fontSize: 11, color: 'var(--subtle)' }}>
+                      学習進捗に応じて既知率が自動更新
+                    </span>
+                  </div>
+                  {langSavedDocs.map((doc) => {
+                    const liveStats = savedDocStatsMap.get(doc.id);
+                    const livePct = liveStats ? liveStats.strictCoveragePct : doc.initialCoveragePct;
+                    const delta = Math.round((livePct - doc.initialCoveragePct) * 10) / 10;
+                    const delKey = `del_doc_${doc.id}`;
+                    return (
+                      <div
+                        key={doc.id}
+                        className="row-between"
+                        style={{ borderTop: '1px solid var(--border)', paddingTop: 8 }}
+                      >
+                        <div>
+                          <div style={{ fontWeight: 600, fontSize: 13 }}>
+                            {doc.title} {activeDocId === doc.id && <span className="badge">編集中</span>}
+                          </div>
+                          <div className="mono" style={{ fontSize: 11, color: 'var(--subtle)' }}>
+                            {doc.createdAt.slice(0, 10)} · 厳格既知率 {livePct.toFixed(1)}%
+                            {delta > 0 ? ` (+${delta.toFixed(1)}%)` : ''}
+                          </div>
+                        </div>
+                        <div className="row">
+                          <button
+                            className="btn"
+                            onClick={() => {
+                              setActiveDocId(doc.id);
+                              setImmTitle(doc.title);
+                              setImmRawText(doc.rawText);
+                              setImmSubmitted(doc.rawText);
+                              setSelectedImm(null);
+                              notify(`「${doc.title}」を開きました`);
+                            }}
+                          >
+                            開く
+                          </button>
+                          <button
+                            className={`btn ${armedKey === delKey ? 'btn-danger' : ''}`}
+                            style={{ color: 'var(--again)' }}
+                            onClick={() =>
+                              armOrRun(delKey, () => {
+                                setSavedImmersion((prev) => prev.filter((d) => d.id !== doc.id));
+                                if (activeDocId === doc.id) setActiveDocId(null);
+                                notify('保存記事を削除しました');
+                              })
+                            }
+                          >
+                            {armedKey === delKey ? '本当に削除？' : '削除'}
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
               {/* Bottom Token Drawer */}
               {selectedImm && (
                 <div className="imm-drawer" role="dialog" aria-label="Token inspector">
                   <div className="imm-drawer-inner">
                     <div className="row-between">
                       <div className="row" style={{ gap: 8, alignItems: 'baseline' }}>
-                        <strong style={{ fontSize: 18 }}>{selectedImm.token.text}</strong>
+                        <strong style={{ fontSize: 18, fontFamily: 'var(--font-serif)' }}>
+                          {selectedImm.token.text}
+                        </strong>
                         <span className={`badge ${selectedImm.token.status === 'weak' ? 'badge-err' : ''}`}>
                           {selectedImm.token.status}
                         </span>
@@ -1751,6 +2265,11 @@ export default function App() {
                         登録済み訳: {selectedImm.token.item.meaningJa}
                       </div>
                     )}
+                    {existingHeadwordSet.has(selectedImm.token.text.trim().toLowerCase()) && (
+                      <div className="mono" style={{ fontSize: 11, color: 'var(--hard)' }}>
+                        ※ この見出し語はすでに収録済みです（別例文の穴埋めとして追加したい場合のみ登録してください）
+                      </div>
+                    )}
 
                     <div className="subbox" style={{ fontSize: 12.5 }}>
                       {selectedImm.sentenceText}
@@ -1767,7 +2286,7 @@ export default function App() {
                     <div className="row">
                       <button
                         className="btn"
-                        onClick={() => speakText(selectedImm.sentenceText, settings.speechRate, lang)}
+                        onClick={() => speakText(selectedImm.sentenceText, settings.speechRate, lang, activeVoice)}
                       >
                         この文を読み上げ
                       </button>
@@ -1784,7 +2303,6 @@ export default function App() {
           {/* ===================== VIEW 3: STATS (PHASE 5) ===================== */}
           {view === 'stats' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {/* KPI Grid */}
               <div className="stats-grid">
                 <div className="stat-card">
                   <div className="stat-value">{masteryPct}%</div>
@@ -1814,12 +2332,11 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Mastery Bands */}
               <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <div className="row-between">
                   <strong style={{ fontSize: 13 }}>定着ステージ分布（{packMeta.label}）</strong>
                   <span className="mono" style={{ fontSize: 11, color: 'var(--subtle)' }}>
-                    学習済 {analytics.seenCount} / {analytics.totalItems}
+                    学習済 {analytics.seenCount} / {analytics.totalItems} · 本日新規 {introducedToday}
                   </span>
                 </div>
                 <div className="stacked-bar">
@@ -1842,7 +2359,7 @@ export default function App() {
                 </div>
                 <div className="row mono" style={{ fontSize: 11, color: 'var(--subtle)', gap: 12 }}>
                   <span style={{ color: 'var(--good)' }}>定着(step≥4): {analytics.masteryBands.mastered}</span>
-                  <span style={{ color: 'var(--accent)' }}>
+                  <span style={{ color: 'var(--easy)' }}>
                     強化中(step 2-3): {analytics.masteryBands.consolidating}
                   </span>
                   <span style={{ color: 'var(--hard)' }}>初期(step 0-1): {analytics.masteryBands.learning}</span>
@@ -1850,10 +2367,9 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Reaction Velocity + Weak Breakdown */}
               <div className="grid-2">
                 <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <strong style={{ fontSize: 13 }}>想起スピード分布</strong>
+                  <strong style={{ fontSize: 13 }}>想起スピード分布（2秒反射基準）</strong>
                   <div className="stacked-bar">
                     <div
                       className="bar-seg mastered"
@@ -1903,7 +2419,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Recent 7 Days Review Activity (Pure CSS Bar Chart) */}
               <div className="card">
                 <div className="row-between">
                   <strong style={{ fontSize: 13 }}>直近7日間の復習数</strong>
@@ -1936,7 +2451,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Track Breakdown */}
               <div className="card">
                 <strong style={{ fontSize: 13 }}>トラック別進捗</strong>
                 <div style={{ marginTop: 6 }}>
@@ -1974,8 +2488,12 @@ export default function App() {
                 {trackButtons.map((t) => (
                   <button
                     key={t.id}
-                    className={`chip ${track === t.id ? 'active' : ''}`}
-                    onClick={() => setTrack(t.id)}
+                    className={`chip ${track === t.id && libFilter !== 'custom' ? 'active' : ''}`}
+                    onClick={() => {
+                      setTrack(t.id);
+                      setLibLimit(120);
+                      if (libFilter === 'custom') setLibFilter('all');
+                    }}
                   >
                     {t.label}
                   </button>
@@ -1985,12 +2503,22 @@ export default function App() {
                 <input
                   type="search"
                   value={search}
-                  onChange={(e) => setSearch(e.target.value)}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setLibLimit(120);
+                  }}
                   placeholder="単語・ピンイン/発音・意味・タグで検索..."
                   style={{ flex: 1, minWidth: 180, padding: '8px 10px' }}
                 />
-                <select value={libFilter} onChange={(e) => setLibFilter(e.target.value as typeof libFilter)}>
+                <select
+                  value={libFilter}
+                  onChange={(e) => {
+                    setLibFilter(e.target.value as typeof libFilter);
+                    setLibLimit(120);
+                  }}
+                >
                   <option value="all">すべて</option>
+                  <option value="custom">自作 / Immersion ({langCustomItems.length})</option>
                   <option value="due">復習期限 (Due)</option>
                   <option value="weak">弱点 (誤答/遅延)</option>
                   <option value="slow">反応遅延 (≥{settings.slowThresholdMs / 1000}s)</option>
@@ -2004,17 +2532,19 @@ export default function App() {
                 </button>
               </div>
               <div className="mono" style={{ fontSize: 12, color: 'var(--subtle)' }}>
-                {packMeta.label} · {libraryItems.length} items
+                {packMeta.label} · {Math.min(libLimit, libraryItems.length)} / {libraryItems.length} items
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {libraryItems.slice(0, 120).map((it) => {
+                {libraryItems.slice(0, libLimit).map((it) => {
                   const p = getRec(it.id);
                   const reason = getWeakReason(p, settings.slowThresholdMs);
+                  const isCustom = customIdSet.has(it.id);
+                  const delKey = `del_card_${it.id}`;
                   return (
                     <div key={it.id} className="card" style={{ padding: 12 }}>
                       <div className="row-between">
                         <div className="row" style={{ gap: 8, alignItems: 'baseline' }}>
-                          <strong>{it.headword}</strong>
+                          <strong style={{ fontFamily: 'var(--font-serif)', fontSize: 15 }}>{it.headword}</strong>
                           {it.ipa && (
                             <span className="mono" style={{ fontSize: 12, color: 'var(--subtle)' }}>
                               {it.ipa}
@@ -2043,10 +2573,126 @@ export default function App() {
                       {it.meaningJa && (
                         <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>{it.meaningJa}</div>
                       )}
+                      {isCustom && (
+                        <div className="card-actions">
+                          <button
+                            className="btn"
+                            onClick={() => setEditingItem({ ...it, _origHeadword: it.headword })}
+                          >
+                            編集
+                          </button>
+                          <button
+                            className={`btn ${armedKey === delKey ? 'btn-danger' : ''}`}
+                            style={{ color: 'var(--again)' }}
+                            onClick={() => armOrRun(delKey, () => handleDeleteCustomItem(it.id))}
+                          >
+                            {armedKey === delKey ? '本当に削除？' : '削除'}
+                          </button>
+                        </div>
+                      )}
                     </div>
                   );
                 })}
               </div>
+
+              {libraryItems.length > libLimit && (
+                <div className="row-between card" style={{ padding: 12 }}>
+                  <span className="mono" style={{ fontSize: 12, color: 'var(--subtle)' }}>
+                    {libLimit} / {libraryItems.length} 件を表示中
+                  </span>
+                  <button className="btn" onClick={() => setLibLimit((n) => n + 120)}>
+                    さらに120件を表示
+                  </button>
+                </div>
+              )}
+
+              {/* Custom Card Editor Drawer */}
+              {editingItem && (
+                <div className="imm-drawer" role="dialog" aria-label="Edit custom card">
+                  <div className="imm-drawer-inner">
+                    <div className="row-between">
+                      <strong>カスタムカード編集</strong>
+                      <button className="btn" onClick={() => setEditingItem(null)}>
+                        閉じる
+                      </button>
+                    </div>
+                    <div className="controls-grid">
+                      <label className="controls-field">
+                        <span>見出し語</span>
+                        <input
+                          type="text"
+                          value={editingItem.headword}
+                          onChange={(e) => setEditingItem({ ...editingItem, headword: e.target.value })}
+                        />
+                      </label>
+                      <label className="controls-field">
+                        <span>{packMeta.phoneticsLabel}</span>
+                        <input
+                          type="text"
+                          value={editingItem.ipa || ''}
+                          onChange={(e) => setEditingItem({ ...editingItem, ipa: e.target.value })}
+                        />
+                      </label>
+                      <label className="controls-field">
+                        <span>日本語訳・メモ</span>
+                        <input
+                          type="text"
+                          value={editingItem.meaningJa}
+                          onChange={(e) => setEditingItem({ ...editingItem, meaningJa: e.target.value })}
+                        />
+                      </label>
+                      <label className="controls-field">
+                        <span>強勢 / 声調数字</span>
+                        <input
+                          type="text"
+                          value={editingItem.stress || ''}
+                          onChange={(e) => setEditingItem({ ...editingItem, stress: e.target.value })}
+                        />
+                      </label>
+                    </div>
+                    <label className="controls-field">
+                      <span>例文</span>
+                      <input
+                        type="text"
+                        value={editingItem.example || ''}
+                        onChange={(e) => setEditingItem({ ...editingItem, example: e.target.value })}
+                      />
+                    </label>
+                    <div className="controls-grid">
+                      <label className="controls-field">
+                        <span>穴埋め文（____）</span>
+                        <input
+                          type="text"
+                          value={editingItem.cloze || ''}
+                          onChange={(e) => setEditingItem({ ...editingItem, cloze: e.target.value })}
+                        />
+                      </label>
+                      <label className="controls-field">
+                        <span>穴埋め正答（空欄時は見出し語に自動同期）</span>
+                        <input
+                          type="text"
+                          value={editingItem.clozeAnswer || ''}
+                          onChange={(e) => setEditingItem({ ...editingItem, clozeAnswer: e.target.value })}
+                        />
+                      </label>
+                    </div>
+                    <div className="row-between">
+                      <button
+                        className={`btn ${armedKey === `del_edit_${editingItem.id}` ? 'btn-danger' : ''}`}
+                        style={{ color: 'var(--again)' }}
+                        onClick={() =>
+                          armOrRun(`del_edit_${editingItem.id}`, () => handleDeleteCustomItem(editingItem.id))
+                        }
+                      >
+                        {armedKey === `del_edit_${editingItem.id}` ? '本当に削除？' : 'このカードを削除'}
+                      </button>
+                      <button className="btn btn-primary" onClick={handleSaveEditedItem}>
+                        変更を保存
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -2118,39 +2764,316 @@ export default function App() {
                   </div>
                 )}
               </div>
+            </div>
+          )}
 
+          {/* ===================== VIEW 6: SETTINGS (v6.0 Personalization) ===================== */}
+          {view === 'settings' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {/* 1-Tap Study Presets */}
+              <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div>
+                  <div className="kicker">Presets</div>
+                  <strong>1タップ学習プリセット</strong>
+                </div>
+                <div className="grid-2">
+                  {STUDY_PRESETS.map((p) => {
+                    const isActive = activePreset === p.id;
+                    return (
+                      <div key={p.id} className="subbox" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                        <div className="row-between">
+                          <strong>{p.label}</strong>
+                          {isActive && <span className="badge badge-ok">適用中</span>}
+                        </div>
+                        <div style={{ fontSize: 11.5, color: 'var(--muted)' }}>{p.summary}</div>
+                        <button
+                          className={`btn ${isActive ? 'btn-primary' : ''}`}
+                          onClick={() => handleApplyPreset(p.id)}
+                        >
+                          {isActive ? '適用中' : 'このプリセットを適用'}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Audio & Voice Settings */}
+              <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div className="row-between">
+                  <div>
+                    <div className="kicker">Audio &amp; Speech</div>
+                    <strong>音声・自動再生ルール（モード別設定）</strong>
+                  </div>
+                  <button className="btn" onClick={refreshVoiceLists}>
+                    端末ボイス再取得
+                  </button>
+                </div>
+
+                <div>
+                  <div className="controls-section-label">出題時に自動音声再生するモード</div>
+                  <div className="row" style={{ gap: 12 }}>
+                    {MODE_LABELS.map(([m, label]) => (
+                      <label key={m} className="row" style={{ gap: 6, cursor: 'pointer' }}>
+                        <input
+                          type="checkbox"
+                          checked={Boolean(settings.autoSpeakModes?.[m])}
+                          onChange={(e) =>
+                            setSettings((s) => ({
+                              ...s,
+                              autoSpeakModes: { ...s.autoSpeakModes, [m]: e.target.checked },
+                            }))
+                          }
+                        />
+                        <span>{label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="row" style={{ gap: 14 }}>
+                  <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={settings.autoSpeakOnReveal}
+                      onChange={(e) => setSettings((s) => ({ ...s, autoSpeakOnReveal: e.target.checked }))}
+                    />
+                    <span>解答を開いた瞬間に自動再生</span>
+                  </label>
+                  <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={settings.echoHideJa}
+                      onChange={(e) => setSettings((s) => ({ ...s, echoHideJa: e.target.checked }))}
+                    />
+                    <span>Echo/Shadow 解答を原語のみにする</span>
+                  </label>
+                </div>
+
+                <div className="controls-grid">
+                  <label className="controls-field">
+                    <span>読み上げ速度</span>
+                    <select
+                      value={String(settings.speechRate)}
+                      onChange={(e) => setSettings((s) => ({ ...s, speechRate: Number(e.target.value) }))}
+                    >
+                      <option value="0.8">0.8x（ゆっくり）</option>
+                      <option value="1">1.0x（標準）</option>
+                      <option value="1.2">1.2x（高速）</option>
+                    </select>
+                  </label>
+
+                  <label className="controls-field">
+                    <span>英語ボイス ({voicesEn.length})</span>
+                    <select
+                      value={settings.voiceNameEn}
+                      onChange={(e) => setSettings((s) => ({ ...s, voiceNameEn: e.target.value }))}
+                    >
+                      <option value="">自動選択 (en-US優先)</option>
+                      {voicesEn.map((v) => (
+                        <option key={v.name} value={v.name}>
+                          {v.name} ({v.lang} · {v.localService ? 'ローカル' : 'オンライン'})
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="controls-field">
+                    <span>中国語ボイス ({voicesZh.length})</span>
+                    <select
+                      value={settings.voiceNameZh}
+                      onChange={(e) => setSettings((s) => ({ ...s, voiceNameZh: e.target.value }))}
+                    >
+                      <option value="">自動選択 (zh-CN優先)</option>
+                      {voicesZh.map((v) => (
+                        <option key={v.name} value={v.name}>
+                          {v.name} ({v.lang} · {v.localService ? 'ローカル' : 'オンライン'})
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <div className="controls-field" style={{ justifyContent: 'flex-end' }}>
+                    <span>ボイス試聴</span>
+                    <button
+                      className="btn"
+                      onClick={() =>
+                        speakText(
+                          lang === 'zh'
+                            ? '你好，欢迎使用中文语音测试。'
+                            : 'Hello, this is a voice clarity check.',
+                          settings.speechRate,
+                          lang,
+                          activeVoice
+                        )
+                      }
+                    >
+                      現在の言語で試聴
+                    </button>
+                  </div>
+                </div>
+                {(missingVoiceEn || missingVoiceZh) && (
+                  <div className="mono" style={{ fontSize: 11, color: 'var(--hard)' }}>
+                    ※ 選択済みのボイスがこの端末で見つからないため、自動選択へフォールバックします。
+                  </div>
+                )}
+              </div>
+
+              {/* SRS, Latency & Display Settings (Full Parity with Quick Accordion) */}
+              <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div>
+                  <div className="kicker">SRS &amp; Cognitive Load</div>
+                  <strong>記憶定着・出題・操作チューニング</strong>
+                </div>
+                <div className="controls-grid">
+                  <label className="controls-field">
+                    <span>1日の新規カード上限（本日 {introducedToday}語）</span>
+                    <select
+                      value={String(settings.dailyNewLimit)}
+                      onChange={(e) => setSettings((s) => ({ ...s, dailyNewLimit: Number(e.target.value) }))}
+                    >
+                      <option value="5">5語（復習最優先）</option>
+                      <option value="10">10語</option>
+                      <option value="15">15語（推奨）</option>
+                      <option value="20">20語</option>
+                      <option value="30">30語</option>
+                      <option value="999">無制限</option>
+                    </select>
+                  </label>
+                  <label className="controls-field">
+                    <span>1セッションの出題数</span>
+                    <select
+                      value={String(settings.sessionSize)}
+                      onChange={(e) => setSettings((s) => ({ ...s, sessionSize: Number(e.target.value) }))}
+                    >
+                      {[10, 20, 30, 50].map((n) => (
+                        <option key={n} value={n}>
+                          {n}問
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="controls-field">
+                    <span>遅延Weakしきい値</span>
+                    <select
+                      value={String(settings.slowThresholdMs)}
+                      onChange={(e) => setSettings((s) => ({ ...s, slowThresholdMs: Number(e.target.value) }))}
+                    >
+                      <option value="3000">3.0秒（厳格）</option>
+                      <option value="4000">4.0秒（推奨）</option>
+                      <option value="5000">5.0秒</option>
+                      <option value="6000">6.0秒</option>
+                    </select>
+                  </label>
+                  <label className="controls-field">
+                    <span>評価ボタン数</span>
+                    <select
+                      value={settings.scale}
+                      onChange={(e) => setSettings((s) => ({ ...s, scale: e.target.value as '2' | '4' }))}
+                    >
+                      <option value="4">4択 (Again/Hard/Good/Easy)</option>
+                      <option value="2">2択 (Again/Good)</option>
+                    </select>
+                  </label>
+                  <label className="controls-field">
+                    <span>判定方式 (Vocab/Cloze)</span>
+                    <select
+                      value={settings.judgeMode}
+                      onChange={(e) => setSettings((s) => ({ ...s, judgeMode: e.target.value as 'self' | 'type' }))}
+                    >
+                      <option value="self">自己判定</option>
+                      <option value="type">入力確認</option>
+                    </select>
+                  </label>
+                  <label className="controls-field">
+                    <span>出題方向 (Vocab)</span>
+                    <select
+                      value={normalizedDirection}
+                      onChange={(e) =>
+                        setSettings((s) => ({ ...s, direction: e.target.value as 'target-ja' | 'ja-target' }))
+                      }
+                    >
+                      <option value="target-ja">{packMeta.targetToJaLabel}</option>
+                      <option value="ja-target">{packMeta.jaToTargetLabel}</option>
+                    </select>
+                  </label>
+                  <label className="controls-field">
+                    <span>RSVP 速読スピード</span>
+                    <select
+                      value={String(settings.rsvpWpm)}
+                      onChange={(e) => setSettings((s) => ({ ...s, rsvpWpm: Number(e.target.value) }))}
+                    >
+                      {[180, 240, 280, 340, 420, 500].map((w) => (
+                        <option key={w} value={w}>
+                          {w} WPM
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+
+                <div className="row" style={{ gap: 14 }}>
+                  <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={settings.showLatencyFeedback}
+                      onChange={(e) => setSettings((s) => ({ ...s, showLatencyFeedback: e.target.checked }))}
+                    />
+                    <span>解答時に想起スピード評価（2秒反射）を表示</span>
+                  </label>
+                  <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={settings.shadowShowScript}
+                      onChange={(e) => setSettings((s) => ({ ...s, shadowShowScript: e.target.checked }))}
+                    />
+                    <span>Shadow 初期表示を Scripted（文字あり）にする</span>
+                  </label>
+                  <label className="row" style={{ gap: 6, cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={settings.swipeEnabled}
+                      onChange={(e) => setSettings((s) => ({ ...s, swipeEnabled: e.target.checked }))}
+                    />
+                    <span>スワイプ判定（←Again / Good→）</span>
+                  </label>
+                </div>
+              </div>
+
+              {/* Data Management (with 2-tap safety) */}
               <div className="card row-between" style={{ fontSize: 12 }}>
                 <div>
-                  <strong>遅延Weak判定しきい値 & ストレージ</strong>
+                  <strong>データ管理（IndexedDB ローカル保存）</strong>
                   <div style={{ color: 'var(--subtle)', marginTop: 2 }}>
-                    平均回答時間がこの秒数以上の語を自動で Weak へ抽出（IndexedDB保存・言語別名前空間）
+                    進捗・カスタムカード・保存記事をすべてJSONで書き出し/復元できます
                   </div>
                 </div>
                 <div className="row">
-                  <select
-                    value={String(settings.slowThresholdMs)}
-                    onChange={(e) => setSettings((s) => ({ ...s, slowThresholdMs: Number(e.target.value) }))}
-                  >
-                    <option value="3000">3.0秒</option>
-                    <option value="4000">4.0秒（推奨）</option>
-                    <option value="5000">5.0秒</option>
-                    <option value="6000">6.0秒</option>
-                  </select>
+                  <button className="btn" onClick={handleExportBackup}>
+                    JSON書出
+                  </button>
+                  <button className="btn" onClick={() => restoreInputRef.current?.click()}>
+                    JSON復元
+                  </button>
                   <button
-                    className="btn"
+                    className={`btn ${armedKey === `reset_${lang}` ? 'btn-danger' : ''}`}
                     style={{ color: 'var(--again)' }}
-                    onClick={() => {
-                      setProgress((prev) => {
-                        const next: Record<string, ProgressRecord> = {};
-                        for (const [k, v] of Object.entries(prev)) {
-                          if (!k.startsWith(`${lang}:`)) next[k] = v;
-                        }
-                        return next;
-                      });
-                      notify(`${packMeta.label} の学習進捗をリセットしました`);
-                    }}
+                    onClick={() =>
+                      armOrRun(`reset_${lang}`, () => {
+                        setProgress((prev) => {
+                          const next: Record<string, ProgressRecord> = {};
+                          for (const [k, v] of Object.entries(prev)) {
+                            if (!k.startsWith(`${lang}:`)) next[k] = v;
+                          }
+                          return next;
+                        });
+                        notify(`${packMeta.label} の学習進捗をリセットしました`);
+                      })
+                    }
                   >
-                    {packMeta.shortLabel}進捗リセット
+                    {armedKey === `reset_${lang}`
+                      ? `もう一度押して${packMeta.shortLabel}進捗を消去`
+                      : `${packMeta.shortLabel}進捗リセット`}
                   </button>
                 </div>
               </div>

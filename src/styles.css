@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LEXIS v5.1 — Fragmenta NEXT Editorial-Architectural System
+   LEXIS v6.1 — Fragmenta NEXT Editorial-Architectural System
    Sharp rectangular geometry (zero pill/capsule buttons) · Light & Dark · 0ms
    ========================================================================== */
 
@@ -17,7 +17,7 @@
   /* Ink */
   --text: #142823;
   --muted: #475951;
-  --subtle: #5c6e66;
+  --subtle: #4a5c54;
 
   /* Vermilion Editorial Accent */
   --accent: #b33318;
@@ -43,7 +43,7 @@
   --tone-3-bg: rgba(91, 59, 140, 0.12);
   --tone-4: #b33318;
   --tone-4-bg: rgba(179, 51, 24, 0.12);
-  --tone-5: #5c6e66;
+  --tone-5: #4a5c54;
   --tone-5-bg: #eae9df;
 
   /* Sharp architectural geometry (no pill/capsule radius) */
@@ -326,6 +326,9 @@ button {
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
+}
+html.dark .btn-primary:hover {
+  color: #101715;
 }
 .btn-danger {
   background: var(--again-soft);
@@ -811,4 +814,44 @@ html.dark .imm-drawer { box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.5); }
     border: 1px solid var(--text);
     border-top-width: 2px;
   }
+}
+
+.wrap.has-drawer {
+  padding-bottom: calc(60dvh + env(safe-area-inset-bottom, 0px));
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.card-actions .btn {
+  min-height: 38px;
+  padding: 6px 12px;
+}
+
+.confirm-banner {
+  background: var(--again-soft);
+  border: 1px solid var(--again);
+  border-left-width: 3px;
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .nav-rail { justify-content: space-between; gap: 0; }
+  .nav-tab { padding: 10px 6px 8px; font-size: 12px; letter-spacing: 0; }
+  .card-actions .btn { min-height: 44px; flex: 1; }
+}
+
+@media (max-width: 400px) {
+  .header-ver { display: none; }
 }
