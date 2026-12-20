@@ -1,5 +1,5 @@
 import { normalizeDirection, normalizeProgressMap } from './language';
-import type { AppSettings, LexisItem, ProgressRecord } from './types';
+import type { AppSettings, LexisItem, ProgressRecord, SavedImmersionDoc } from './types';
 
 export const LEGACY_STORAGE_KEY = 'lexis_pwa_v1';
 const FALLBACK_STATE_KEY = 'lexis_fallback_v4';
@@ -13,9 +13,19 @@ export interface PersistedState {
   schemaVersion: number;
   progress: Record<string, ProgressRecord>;
   customItems: LexisItem[];
+  savedImmersion: SavedImmersionDoc[];
   settings: AppSettings;
   updatedAt: string;
 }
+
+export const DEFAULT_AUTO_SPEAK_MODES = {
+  vocab: false,
+  cloze: false,
+  pattern: false,
+  echo: true,
+  shadow: true,
+  rsvp: false,
+};
 
 export const DEFAULT_SETTINGS: AppSettings = {
   language: 'en',
@@ -24,10 +34,15 @@ export const DEFAULT_SETTINGS: AppSettings = {
   scale: '4',
   direction: 'target-ja',
   sessionSize: 20,
+  dailyNewLimit: 15,
   speechRate: 1.0,
   echoHideJa: true,
-  autoSpeakOnPrompt: true,
   autoSpeakOnReveal: false,
+  autoSpeakModes: { ...DEFAULT_AUTO_SPEAK_MODES },
+  voiceNameEn: '',
+  voiceNameZh: '',
+  shadowShowScript: true,
+  showLatencyFeedback: true,
   swipeEnabled: true,
   slowThresholdMs: 4000,
   rsvpWpm: 280,
@@ -95,40 +110,51 @@ async function idbSet<T>(key: string, value: T): Promise<boolean> {
   });
 }
 
-function hydrateState(raw: Partial<PersistedState> | null): PersistedState {
-  const mergedSettings: AppSettings = {
-    ...DEFAULT_SETTINGS,
-    ...(raw?.settings || {}),
-    direction: normalizeDirection(raw?.settings?.direction),
-    language: raw?.settings?.language === 'zh' ? 'zh' : 'en',
+function hydrateSettings(rawSettings: Partial<AppSettings> | undefined): AppSettings {
+  const src = rawSettings || {};
+  const mergedModes = {
+    ...DEFAULT_AUTO_SPEAK_MODES,
+    ...(src.autoSpeakModes || {}),
   };
+  if (src.autoSpeakModes === undefined && typeof src.autoSpeakOnPrompt === 'boolean') {
+    mergedModes.echo = src.autoSpeakOnPrompt;
+    mergedModes.shadow = src.autoSpeakOnPrompt;
+  }
+  const { autoSpeakOnPrompt: _legacy, ...rest } = src;
+  return {
+    ...DEFAULT_SETTINGS,
+    ...rest,
+    autoSpeakModes: mergedModes,
+    language: src.language === 'zh' ? 'zh' : 'en',
+    direction: normalizeDirection(src.direction),
+  };
+}
+
+function hydrateState(raw: Partial<PersistedState> | null): PersistedState {
   const customItems = Array.isArray(raw?.customItems)
-    ? raw.customItems
-        .filter((it) => Boolean(it && it.id && it.headword))
-        .map((it) => ({ ...it, lang: it.lang === 'zh' ? ('zh' as const) : ('en' as const) }))
+    ? raw.customItems.map((it) => ({
+        ...it,
+        lang: it.lang === 'zh' ? ('zh' as const) : ('en' as const),
+      }))
+    : [];
+  const savedImmersion = Array.isArray(raw?.savedImmersion)
+    ? raw.savedImmersion.filter((d): d is SavedImmersionDoc => Boolean(d && d.id && d.rawText))
     : [];
   return {
-    schemaVersion: 4,
-    progress: normalizeProgressMap(raw?.progress),
+    schemaVersion: 6,
+    progress: normalizeProgressMap(raw?.progress || {}),
     customItems,
-    settings: mergedSettings,
+    savedImmersion,
+    settings: hydrateSettings(raw?.settings),
     updatedAt: raw?.updatedAt || new Date().toISOString(),
   };
 }
 
 export function loadBootSettingsSync(): AppSettings {
   try {
-    const bootRaw = localStorage.getItem(SETTINGS_BOOT_KEY);
-    if (bootRaw) {
-      return hydrateState({ settings: JSON.parse(bootRaw) }).settings;
-    }
-    const fallbackRaw = localStorage.getItem(FALLBACK_STATE_KEY);
-    if (fallbackRaw) {
-      return hydrateState(JSON.parse(fallbackRaw)).settings;
-    }
-    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (legacyRaw) {
-      return hydrateState(JSON.parse(legacyRaw)).settings;
+    const raw = localStorage.getItem(SETTINGS_BOOT_KEY);
+    if (raw) {
+      return hydrateSettings(JSON.parse(raw) as Partial<AppSettings>);
     }
   } catch {
     // ignore
@@ -136,21 +162,44 @@ export function loadBootSettingsSync(): AppSettings {
   return DEFAULT_SETTINGS;
 }
 
-export async function loadPersistedState(): Promise<{ state: PersistedState; migratedFromV3: boolean }> {
-  const fromIdb = await idbGet<PersistedState>(STATE_KEY);
-  if (fromIdb) {
-    return { state: hydrateState(fromIdb), migratedFromV3: false };
+export async function loadPersistedState(): Promise<{
+  state: PersistedState;
+  migratedFromV3: boolean;
+}> {
+  const existingIdb = await idbGet<PersistedState>(STATE_KEY);
+  let fallbackParsed: Partial<PersistedState> | null = null;
+  try {
+    const fallbackRaw = localStorage.getItem(FALLBACK_STATE_KEY);
+    if (fallbackRaw) fallbackParsed = JSON.parse(fallbackRaw) as Partial<PersistedState>;
+  } catch {
+    // ignore
+  }
+
+  // Reconcile IDB vs fallback by updatedAt to prevent split-brain
+  if (existingIdb && fallbackParsed) {
+    const idbTs = Date.parse(existingIdb.updatedAt || '') || 0;
+    const fbTs = Date.parse(fallbackParsed.updatedAt || '') || 0;
+    const winner = fbTs > idbTs ? fallbackParsed : existingIdb;
+    return { state: hydrateState(winner), migratedFromV3: false };
+  }
+  if (existingIdb) {
+    return { state: hydrateState(existingIdb), migratedFromV3: false };
+  }
+  if (fallbackParsed) {
+    return { state: hydrateState(fallbackParsed), migratedFromV3: false };
   }
 
   try {
-    const fallbackRaw = localStorage.getItem(FALLBACK_STATE_KEY);
-    if (fallbackRaw) {
-      return { state: hydrateState(JSON.parse(fallbackRaw)), migratedFromV3: false };
-    }
     const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
     if (legacyRaw) {
-      const migrated = hydrateState(JSON.parse(legacyRaw));
+      const parsed = JSON.parse(legacyRaw) as Partial<PersistedState>;
+      const migrated = hydrateState(parsed);
       await idbSet(STATE_KEY, migrated);
+      try {
+        localStorage.setItem(SETTINGS_BOOT_KEY, JSON.stringify(migrated.settings));
+      } catch {
+        // ignore
+      }
       return { state: migrated, migratedFromV3: true };
     }
   } catch {
@@ -163,28 +212,35 @@ export async function loadPersistedState(): Promise<{ state: PersistedState; mig
 export async function savePersistedState(
   progress: Record<string, ProgressRecord>,
   customItems: LexisItem[],
-  settings: AppSettings
+  settings: AppSettings,
+  savedImmersion: SavedImmersionDoc[] = []
 ): Promise<void> {
+  const now = new Date().toISOString();
   const payload: PersistedState = {
-    schemaVersion: 4,
+    schemaVersion: 6,
     progress,
     customItems,
-    settings: { ...settings, updatedAt: new Date().toISOString() },
-    updatedAt: new Date().toISOString(),
+    savedImmersion,
+    settings: { ...settings, updatedAt: now },
+    updatedAt: now,
   };
-
-  try {
-    localStorage.setItem(SETTINGS_BOOT_KEY, JSON.stringify(payload.settings));
-  } catch {
-    // ignore
-  }
-
-  const saved = await idbSet(STATE_KEY, payload);
-  if (!saved) {
+  const savedToIdb = await idbSet(STATE_KEY, payload);
+  if (savedToIdb) {
+    try {
+      localStorage.removeItem(FALLBACK_STATE_KEY);
+    } catch {
+      // ignore
+    }
+  } else {
     try {
       localStorage.setItem(FALLBACK_STATE_KEY, JSON.stringify(payload));
     } catch {
       // ignore quota errors
     }
+  }
+  try {
+    localStorage.setItem(SETTINGS_BOOT_KEY, JSON.stringify(payload.settings));
+  } catch {
+    // ignore
   }
 }

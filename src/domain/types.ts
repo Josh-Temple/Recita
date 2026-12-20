@@ -5,6 +5,7 @@ export type JudgeMode = 'self' | 'type';
 export type RatingScale = '2' | '4';
 export type Direction = 'target-ja' | 'ja-target' | 'en-ja' | 'ja-en';
 export type Rating = 'again' | 'hard' | 'good' | 'easy';
+export type StudyPresetId = 'commute' | 'home_speak' | 'weak_blitz';
 
 export interface LexisItem {
   id: string;
@@ -41,6 +42,7 @@ export interface ProgressRecord {
   streak: number;
   avgResponseMs?: number;
   slowCount?: number;
+  firstSeenAt?: string;
   dueAt: string;
   lastRatedAt: string;
   updatedAt?: string;
@@ -51,6 +53,16 @@ export interface SessionCard {
   reinserted: boolean;
 }
 
+export interface SavedImmersionDoc {
+  id: string;
+  lang: LanguageId;
+  title: string;
+  rawText: string;
+  createdAt: string;
+  updatedAt: string;
+  initialCoveragePct: number;
+}
+
 export interface AppSettings {
   language: LanguageId;
   learningMode: LearningMode;
@@ -58,10 +70,17 @@ export interface AppSettings {
   scale: RatingScale;
   direction: Direction;
   sessionSize: number;
+  dailyNewLimit: number;
   speechRate: number;
   echoHideJa: boolean;
-  autoSpeakOnPrompt: boolean;
+  /** @deprecated Legacy v5.1 field migrated into autoSpeakModes */
+  autoSpeakOnPrompt?: boolean;
   autoSpeakOnReveal: boolean;
+  autoSpeakModes: Record<LearningMode, boolean>;
+  voiceNameEn: string;
+  voiceNameZh: string;
+  shadowShowScript: boolean;
+  showLatencyFeedback: boolean;
   swipeEnabled: boolean;
   slowThresholdMs: number;
   rsvpWpm: number;
